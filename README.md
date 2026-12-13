@@ -1,0 +1,28 @@
+# 셀러 성장 도구 4종 · Free Seller Tools
+
+회원가입·설치·결제 없이 브라우저에서 바로 쓰는 실무 웹툴 모음입니다.
+모든 도구는 의존성 없는 단일 HTML 파일(HTML·CSS·JS)로 만들어졌고, 입력한 값은 서버로 전송되지 않습니다.
+
+**라이브 사이트 → https://skythink1-collab.github.io/seller-tools/**
+
+| 도구 | Live | 소스 |
+|---|---|---|
+| 쇼핑몰 마진 계산기 (한국어) | [/margin/](https://skythink1-collab.github.io/seller-tools/margin/) | `margin/index.html` |
+| Profit & Break-Even ROAS Calculator (English) | [/margin/en.html](https://skythink1-collab.github.io/seller-tools/margin/en.html) | `margin/en.html` |
+| AI 상세페이지 X-Ray 진단 | [/xray/](https://skythink1-collab.github.io/seller-tools/xray/) | `xray/index.html` |
+| 커머스 카피 스튜디오 (상품명·숏폼 대본) | [/copy/](https://skythink1-collab.github.io/seller-tools/copy/) | `copy/index.html` |
+| K-Pop 컴백·콘서트 트래커 | [/kpop/](https://skythink1-collab.github.io/seller-tools/kpop/) | `kpop/index.html` |
+
+## 각 도구가 하는 일
+
+- **마진 계산기** — 판매가·매입원가·배송비·플랫폼 수수료·반품률·광고비를 넣으면 개당 순이익, 마진율, 손익분기 ROAS, 1건당 한계 광고비, 목표 월순익 달성 필요 판매량을 계산합니다. 스마트스토어·쿠팡·자사몰 수수료 프리셋 포함.
+- **X-Ray** — 상품 정보와 상세페이지 카피를 넣으면 12블록 전환 프레임워크로 수익 누수 Top 5, 전환 점수, 리라이팅 훅, 월 추가 순이익 시뮬레이션을 보여 줍니다.
+- **카피 스튜디오** — 상품명·카테고리·핵심 혜택으로 네이버(50자)·쿠팡(100자)·릴스·틱톡 규격에 맞춘 제목 5개와 30초 숏폼 대본 3편을 만들고, 표시광고법 위험 표현을 점검합니다.
+- **K-Pop 트래커** — 컴백 카운트다운, 포토카드 컬렉션 진행률, 콘서트 준비 체크리스트. 데이터는 브라우저 localStorage에만 저장됩니다.
+
+## 배포
+
+GitHub Pages, `main` 브랜치 루트에서 서빙합니다. 빌드 단계나 외부 CDN·폰트 의존성은 없습니다.
+각 도구 안의 수익화 링크는 해당 HTML의 `LINKS` 객체에서 교체합니다.
+
+© 2026 권영돌 · 문의 skythink1@gmail.com
