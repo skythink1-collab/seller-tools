@@ -22,6 +22,10 @@
 | Shopify·DTC 마진 프레임워크 2026 | [/guides/shopify-dtc-margin-framework.html](https://skythink1-collab.github.io/seller-tools/guides/shopify-dtc-margin-framework.html) | `guides/shopify-dtc-margin-framework.html` |
 | Korea Pharmacy & Olive Young 2026 | [/guides/korea-pharmacy-oliveyoung-2026.html](https://skythink1-collab.github.io/seller-tools/guides/korea-pharmacy-oliveyoung-2026.html) | `guides/korea-pharmacy-oliveyoung-2026.html` |
 | Seoul & Busan K-Pop Pilgrimage 2026 | [/guides/seoul-busan-kpop-pilgrimage-2026.html](https://skythink1-collab.github.io/seller-tools/guides/seoul-busan-kpop-pilgrimage-2026.html) | `guides/seoul-busan-kpop-pilgrimage-2026.html` |
+| 롱테일 라이브러리 허브 (영문 20편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
+| K-뷰티 소싱 8편 (PDRN·올리브영·약국·레티날·선크림·헤트라스·무신사·두쫀쿠) | `/p/pdrn-serum-korea-sourcing.html` 등 | `../pseo-generator/pages/kbeauty_a.py`·`kbeauty_b.py` |
+| K-Pop 성지순례 6편 (성수·홍대·강남·부산·티머니·폐업) | `/p/seoul-seongsu-kpop-spots.html` 등 | `../pseo-generator/pages/kpop.py` |
+| 해외 판매 규제·수수료 6편 (FDA·약기법·ROAS·FBA·MoCRA·숏폼) | `/p/amazon-us-cosmetics-fda-prohibited-claims.html` 등 | `../pseo-generator/pages/seller.py` |
 
 ## 각 도구가 하는 일
 
@@ -32,6 +36,15 @@
 - **카피 스튜디오** — 상품명·카테고리·핵심 혜택으로 네이버(50자)·쿠팡(100자)·릴스·틱톡 규격에 맞춘 제목 5개와 30초 숏폼 대본 3편을 만들고, 표시광고법 위험 표현을 점검합니다.
 - **K-Pop 트래커** — 컴백 카운트다운, 포토카드 컬렉션 진행률, 콘서트 준비 체크리스트. 데이터는 브라우저 localStorage에만 저장됩니다.
 - **오늘의 최저가** — 카테고리(생활·겨울가전 / 테크 / K-뷰티 / 글로벌 직구) 필터, 검색, 할인율 정렬을 갖춘 핫딜 큐레이션. 상품 데이터는 `deals/index.html`의 `deals-data` JSON 블록에 들어가고, 제휴 ID·리다이렉트는 같은 파일의 `CONFIG` 객체 하나만 고치면 전체 링크에 반영됩니다. 원본 데이터는 `../deals-curation/deals.json`이며 `../deals-curation/build_deals.py`가 주입합니다.
+
+## 롱테일 라이브러리 (`/p/`) — 2026-12-14
+
+영문 pSEO 20편입니다. 페이지마다 고유 `<title>`·`<meta description>`·`canonical`·`og:*`·Twitter 카드, JSON-LD `Article`+`FAQPage`+`BreadcrumbList`, 목차, 관련 내부 링크 3+1개, 출처·확인일 표, 그리고 Gumroad 상품으로 바로 이어지는 결제 버튼(`class="gumroad-button"`, `gumroad.com/js/gumroad.js` 오버레이)이 들어갑니다. 결제 버튼 옆에는 같은 URL을 새 탭으로 여는 직접 링크를 함께 두어 스크립트가 막혀도 전환이 끊기지 않습니다.
+
+- 생성: `python3 ../pseo-generator/build_pseo.py` → `p/*.html`, `p/index.html`, `sitemap.xml`(35 URL)을 다시 씁니다. 문구는 `../pseo-generator/pages/*.py`, 공통 렌더러·헬퍼는 `../pseo-generator/build_pseo.py`·`sitekit.py`.
+- OG 이미지: `python3 ../pseo-generator/make_pseo_og.py` (`../og-build/make_og.py`의 그리기 코드 재사용, 1200×630 4장).
+- 새 페이지를 추가할 때: `pages/` 의 `PAGES`에 dict 하나를 넣고 `build_pseo.py`의 `NAV`에 짧은 제목을 추가한 뒤 재생성합니다. slug가 20개가 아니면 빌드가 실패하도록 검사해 두었습니다(`ALL_PAGES` 개수 = 20).
+- 문구 원칙: 모든 수치는 `business/new-trend-weekly/issue-01-…md`, `new-6-kbeauty-pharma/pharmacy-oliveyoung-guide.md`, `kpop-fandom/seoul-busan-kpop-pilgrimage-guide.md`, `localize/index.html`의 규제 사전, `guides/*.html`, `gumroad-expansion/*`에서만 가져왔고, 페이지 하단 출처 표에 확인 날짜를 적었습니다.
 
 ## 배포
 
