@@ -691,7 +691,7 @@
     $('o-sales').textContent = money(needSales);
     $('o-roas').textContent = Math.round(needRoas) + '%';
     $('o-delta').textContent = '+' + Math.round(delta) + 'pp';
-    $('o-say').innerHTML = 'At ₩' + Math.round(ad / 10000).toLocaleString('en-US') + '0,000 in monthly ad spend, <b>' +
+    $('o-say').innerHTML = 'At ' + won(ad) + ' in monthly ad spend, <b>' +
       needOrders.toFixed(1) + ' more orders (about ' + money(needSales) + ')</b> cover the ' +
       won(fee) + ' fee. That needs a ROAS lift of ' + Math.round(delta) + ' percentage points.';
   }
