@@ -101,15 +101,15 @@ strong{color:var(--ink); font-weight:700}
 .hero::before,.hero::after{content:""; position:absolute; border-radius:50%; pointer-events:none}
 .hero::before{width:640px; height:640px; right:-180px; top:-320px; background:radial-gradient(circle,rgba(45,212,191,.20),transparent 62%)}
 .hero::after{width:520px; height:520px; left:-220px; bottom:-300px; background:radial-gradient(circle,rgba(13,148,136,.16),transparent 65%)}
-.hero-in{position:relative; display:grid; grid-template-columns:1.24fr .76fr; gap:44px; align-items:center; padding:64px 0 68px}
-@media (max-width:860px){ .hero-in{grid-template-columns:1fr; gap:30px; padding:44px 0 48px} }
+.hero-in{position:relative; display:grid; grid-template-columns:1.24fr .76fr; gap:44px; align-items:center; padding-top:64px; padding-bottom:68px}
+@media (max-width:860px){ .hero-in{grid-template-columns:1fr; gap:30px; padding-top:44px; padding-bottom:48px} }
 .eyebrow{
   display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; letter-spacing:.09em;
   text-transform:uppercase; color:#7fe3d3; background:rgba(45,212,191,.12);
   border:1px solid rgba(45,212,191,.3); border-radius:999px; padding:6px 14px;
 }
 .eyebrow.on-light{color:var(--brand); background:var(--brand-soft); border-color:var(--line)}
-.hero h1{color:#fff; font-size:clamp(30px,5.2vw,50px); margin:18px 0 16px; letter-spacing:-.035em; line-height:1.2}
+.hero h1{color:#fff; font-size:clamp(26px,6vw,50px); margin:18px 0 16px; letter-spacing:-.035em; line-height:1.2}
 .hero h1 em{font-style:normal; color:#7fe3d3}
 .hero .lead{color:var(--hero-sub); font-size:clamp(15px,2vw,17.5px); max-width:33em}
 .hero .lead strong{color:#dff5f0}
