@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 최저가 · 생활가전·테크·K뷰티·직구 10선 (2026-12-14)</title>
+<meta name="description" content="매일 아침 직접 가격을 확인한 최저가·핫딜 10선. 겨울가전, 테크 액세서리, K-뷰티, 해외 직구를 카테고리·검색으로 골라 보세요. 확인 시점과 판매처를 상품마다 표기합니다.">
+<link rel="canonical" href="https://skythink1-collab.github.io/seller-tools/deals/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오늘의 최저가 · 10선">
+<meta property="og:description" content="직접 확인한 가격만. 겨울가전·테크·K뷰티·직구 최저가 10선, 매일 아침 업데이트.">
+<meta property="og:url" content="https://skythink1-collab.github.io/seller-tools/deals/">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Cpath d='M9 17.5l4.2 4.2L23 12' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f7f4; --card:#ffffff; --ink:#111815; --sub:#5c6b65; --line:#e4e8e3;
+    --brand:#0f766e; --brand2:#0d9488; --hot:#e11d48; --soft:#e9f4f1; --radius:16px;
+    --shadow:0 1px 2px rgba(17,24,21,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1211; --card:#131c1a; --ink:#e9f1ee; --sub:#9db0aa; --line:#23322e;
+           --soft:#14302b; --shadow:0 1px 2px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 18px}
+
+  /* ── header ───────────────────────────── */
+  header.top{
+    padding:34px 0 22px;
+    background:linear-gradient(180deg, var(--soft), transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800;
+    letter-spacing:.04em; color:var(--brand); background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:6px 12px; margin:0 0 14px}
+  .eyebrow i{width:7px; height:7px; border-radius:50%; background:var(--brand2); display:inline-block}
+  h1{font-size:clamp(25px,6vw,38px); line-height:1.18; margin:0 0 10px; letter-spacing:-.025em}
+  h1 .d{font-size:.55em; font-weight:700; color:var(--sub); letter-spacing:0; vertical-align:middle; margin-left:6px}
+  .lead{margin:0; color:var(--sub); font-size:14.5px; max-width:640px}
+  .stats{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:16px; font-size:12.5px; color:var(--sub)}
+  .stats b{color:var(--ink); font-weight:800}
+
+  /* ── disclosure ───────────────────────── */
+  .disclosure{margin:16px auto 0; padding:12px 14px; border:1px solid var(--line); border-left:3px solid var(--brand2);
+    border-radius:10px; background:var(--card); font-size:12.5px; color:var(--sub); line-height:1.5}
+  .disclosure b{color:var(--ink)}
+
+  /* ── controls ─────────────────────────── */
+  .controls{position:sticky; top:0; z-index:9; padding:14px 0 10px; background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line); margin-bottom:18px}
+  .search{position:relative}
+  .search input{
+    width:100%; padding:13px 44px 13px 15px; font-size:15px; color:var(--ink); background:var(--card);
+    border:1px solid var(--line); border-radius:12px; outline:none; font-family:inherit;
+  }
+  .search input:focus{border-color:var(--brand2); box-shadow:0 0 0 3px color-mix(in srgb, var(--brand2) 18%, transparent)}
+  .search svg{position:absolute; right:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; opacity:.45}
+  .chips{display:flex; gap:7px; overflow-x:auto; padding:11px 0 2px; scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto; font-size:13px; font-weight:700; color:var(--sub); background:var(--card);
+    border:1px solid var(--line); border-radius:999px; padding:8px 14px; cursor:pointer; font-family:inherit;
+    transition:background .15s, color .15s, border-color .15s}
+  .chip:hover{border-color:var(--brand2); color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff}
+  .chip .n{opacity:.65; font-weight:600; margin-left:4px}
+  .sortrow{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:9px}
+  .sortrow select{font-family:inherit; font-size:12.5px; font-weight:700; color:var(--ink); background:var(--card);
+    border:1px solid var(--line); border-radius:9px; padding:7px 9px}
+  .sortrow .count{font-size:12px; color:var(--sub)}
+
+  /* ── grid / cards ─────────────────────── */
+  .grid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media (min-width:660px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (min-width:1000px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .card{position:relative; display:flex; flex-direction:column; gap:9px; background:var(--card);
+    border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 15px; box-shadow:var(--shadow);
+    transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease}
+  .card:hover{transform:translateY(-2px); border-color:var(--brand2); box-shadow:0 10px 24px rgba(15,118,110,.10)}
+  .card-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .rank{font-size:11px; font-weight:900; letter-spacing:.08em; color:var(--brand);
+    background:var(--soft); border-radius:7px; padding:3px 8px}
+  .cat{font-size:11px; font-weight:700; color:var(--sub); letter-spacing:.02em}
+  .title{font-size:15.5px; line-height:1.38; margin:0; letter-spacing:-.01em; font-weight:800}
+  .title a::after{content:""; position:absolute; inset:0; border-radius:var(--radius)}
+  .tags{display:flex; flex-wrap:wrap; gap:5px}
+  .tags span{font-size:11px; font-weight:700; color:var(--brand); background:var(--soft); border-radius:6px; padding:3px 7px}
+  .tags span.hot{color:var(--hot); background:color-mix(in srgb, var(--hot) 10%, transparent)}
+  .priceline{display:flex; align-items:baseline; flex-wrap:wrap; gap:7px; margin-top:2px}
+  .now{font-size:23px; font-weight:900; letter-spacing:-.02em}
+  .now small{font-size:13px; font-weight:800; margin-left:1px}
+  .was{font-size:12.5px; color:var(--sub); text-decoration:line-through}
+  .off{font-size:11.5px; font-weight:900; color:var(--hot); background:color-mix(in srgb, var(--hot) 11%, transparent);
+    border-radius:6px; padding:2px 6px}
+  .basis{margin:0; font-size:11.5px; color:var(--sub); line-height:1.45}
+  .reason{margin:2px 0 0; font-size:13px; color:var(--ink); line-height:1.5; opacity:.92}
+  .meta{margin-top:auto; padding-top:10px; font-size:11.5px; color:var(--sub); display:flex; flex-wrap:wrap; gap:4px 10px}
+  .cta{position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:6px;
+    width:100%; margin-top:6px; padding:11px 12px; border-radius:10px; background:var(--brand); color:#fff;
+    font-size:13.5px; font-weight:800; font-family:inherit}
+  .cta:hover{background:var(--brand2)}
+  .cta .arw{transition:transform .15s}
+  .cta:hover .arw{transform:translateX(3px)}
+  .empty{text-align:center; color:var(--sub); font-size:14px; padding:40px 0 24px}
+
+  /* ── how / footer ─────────────────────── */
+  .how{margin:34px 0 0; padding:20px 18px; border:1px solid var(--line); border-radius:var(--radius); background:var(--card)}
+  .how h2{font-size:15px; margin:0 0 10px; letter-spacing:-.01em}
+  .how ol{margin:0; padding-left:18px; color:var(--sub); font-size:13px; line-height:1.7}
+  .how li::marker{color:var(--brand); font-weight:800}
+  .how .warn{margin:12px 0 0; font-size:12px; color:var(--sub); border-top:1px dashed var(--line); padding-top:11px}
+  footer{padding:30px 0 44px; color:var(--sub); font-size:12.5px; text-align:center}
+  footer p{margin:5px 0}
+  footer a{color:var(--brand); font-weight:600}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>매일 아침 8시 업데이트 · 무료</p>
+    <h1>오늘의 최저가 <span class="d" id="hdrDate"></span></h1>
+    <p class="lead">가격을 직접 확인한 상품만 올립니다. 순서는 광고비가 아니라 실제 가격과 구성으로 정합니다.</p>
+    <div class="stats">
+      <span><b id="statCount">10</b>개 상품</span>
+      <span><b>4</b>개 카테고리</span>
+      <span>가격 확인 <b id="statTime">—</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="disclosure"><b>대가성 안내</b> — 이 페이지의 구매 링크는 제휴(어필리에이트) 링크입니다. 링크를 거쳐 구매하시면 판매처가 저에게 일정 수수료를 지급하며, <b>구매 가격은 달라지지 않습니다.</b> 수수료는 상품 선정·순서에 영향을 주지 않습니다.</p>
+</div>
+
+<main class="wrap">
+  <div class="controls">
+    <div class="search">
+      <label class="sr" for="q">상품 검색</label>
+      <input id="q" type="search" inputmode="search" placeholder="상품·브랜드 검색 (예: 가습기, 삼성, 세럼)" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="카테고리 필터"></div>
+    <div class="sortrow">
+      <select id="sort" aria-label="정렬">
+        <option value="rank">추천순</option>
+        <option value="price">낮은 가격순</option>
+        <option value="discount">할인율 높은순</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>조건에 맞는 상품이 없습니다. 검색어를 줄이거나 카테고리를 ‘전체’로 바꿔 보세요.</p>
+
+  <section class="how">
+    <h2>이 목록은 이렇게 만듭니다</h2>
+    <ol>
+      <li>매일 오전, 카테고리별로 가격 비교 사이트와 판매처를 직접 확인합니다.</li>
+      <li>실제 판매가를 확인한 상품만 남깁니다. 확인하지 못한 정가·할인율은 쓰지 않습니다.</li>
+      <li>가격뿐 아니라 리뷰 수·구성·소모품 비용을 같이 봅니다. 싸도 3개월 뒤 못 쓰는 물건은 빼거나 이유에 적습니다.</li>
+      <li>링크에는 제휴 코드가 붙지만, 순서는 가격과 구성으로만 정합니다.</li>
+    </ol>
+    <p class="warn">가격·재고는 확인 시점 기준이며 판매처 사정으로 수시로 바뀝니다. 결제 전 판매처 페이지에서 최종 가격과 배송비를 꼭 확인하세요. 본문의 가격 정보는 투자·의료 조언이 아닙니다.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 권영돌 · 오늘의 최저가</p>
+  <p>문의 <a href="mailto:skythink1@gmail.com">skythink1@gmail.com</a> · 010-4559-6197</p>
+</footer>
+
+<!-- 상품 데이터: 아래 블록은 build_deals.py 가 deals.json 으로 자동 교체합니다. 직접 고치지 마세요. -->
+<!-- DEALS_DATA_START -->
+<script id="deals-data" type="application/json">{"title":"오늘의 최저가 · 2026-12-14","generatedAt":"2026-12-14T02:05:00+09:00","editor":"권영돌","method":"검색·가격비교 페이지에서 실제 판매가를 직접 확인한 상품만 수록. 확인하지 못한 정가·할인율은 비워 두고 '최저가'로만 표기.","sources":{"danawa":"다나와 통합검색(몰별 최저가)","iherb":"iHerb 한국몰(kr.iherb.com)"},"deals":[{"id":"fromb-heaterfan-fc189","rank":1,"title":"프롬비 히터팬 전기온풍기 FC189","brand":"프롬비","category":"living","categoryLabel":"생활·겨울가전","price":69800,"listPrice":80000,"currency":"KRW","priceBasis":"다나와 판매가 80,000원 → 69,800원(12% 할인), 무료배송","priceSource":"danawa","seller":"fromb 공식몰 외","features":["PTC 온풍기","3단 풍량","화이트","리뷰 999+"],"tags":["12% 할인","리뷰 1천건","무료배송"],"reason":"리뷰가 1,000건 가까이 쌓인 스테디셀러가 12% 내려 7만원 아래로. 난방비를 아끼려는 1인 가구 책상·주방용으로 가장 무난한 선택.","rating":4.75,"reviewCount":"999+","url":"https://search.danawa.com/dsearch.php?query=%ED%94%84%EB%A1%AC%EB%B9%84%20%ED%9E%88%ED%84%B0%ED%8C%AC%20FC189","urlLabel":"다나와 최저가 보기","affiliateProgram":"coupang","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"다나와 검색 결과에서 판매가·할인율·리뷰수 확인"},{"id":"winix-humidifier-wlte750","rank":2,"title":"위닉스 올바른 가습기 WLTE750-JKK","brand":"위닉스","category":"living","categoryLabel":"생활·겨울가전","price":49450,"listPrice":null,"currency":"KRW","priceBasis":"다나와 몰별 최저가 49,450원(162몰 비교), 무료배송. 확인된 정가·할인율 없음","priceSource":"danawa","seller":"다나와 최저가 몰","features":["7.5L 대용량","복합식","최장 120시간","Warm&Cool","상부급수"],"tags":["5만원 이하","7.5L","무료배송"],"reason":"가습기 중 가격 경쟁이 가장 심한 모델. 7.5L면 밤새 물 보충 없이 쓰고, 복합식이라 가열·초음파 단점을 반씩 덜어냄. 5만원 이하 대용량 1순위.","rating":4.7,"reviewCount":"320","url":"https://search.danawa.com/dsearch.php?query=%EC%9C%84%EB%8B%89%EC%8A%A4%20%EC%98%AC%EB%B0%94%EB%A5%B8%20%EA%B0%80%EC%8A%B5%EA%B8%B0%20WLTE750-JKK","urlLabel":"다나와 최저가 보기","affiliateProgram":"coupang","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"다나와 검색 결과에서 최저가·스펙·리뷰수 확인"},{"id":"hanil-electric-blanket-hi401f","rank":3,"title":"한일의료기 시그니처 헤링본 탄소 전기요 HI-401F","brand":"한일의료기","category":"living","categoryLabel":"생활·겨울가전","price":55330,"listPrice":null,"currency":"KRW","priceBasis":"싱글(95×180cm) 55,330원(62몰 비교) / 더블(135×180cm) 53,680원(54몰 비교). 더블이 1,650원 더 저렴","priceSource":"danawa","seller":"다나와 최저가 몰","features":["탄소열선","전자파차단 EMF 인증","6단 온도조절","12시간 자동차단","드럼세탁"],"tags":["EMF 인증","더블이 더 저렴","드럼세탁"],"reason":"전기요는 크기보다 안전 인증이 먼저. EMF 인증·12시간 자동차단·드럼세탁까지 갖추고 5만원대. 이상하게 더블이 싱글보다 1,650원 싸서 2인용이 이 가격이면 이쪽이 이득.","rating":4.4,"reviewCount":"89","url":"https://search.danawa.com/dsearch.php?query=%ED%95%9C%EC%9D%BC%EC%9D%98%EB%A3%8C%EA%B8%B0%20HI-401F%20%EC%A0%84%EA%B8%B0%EC%9A%94","urlLabel":"다나와 최저가 보기","affiliateProgram":"coupang","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"다나와 상품 상세에서 사이즈별 최저가·인증·리뷰수 확인"},{"id":"lumena-mist-tower-pro","rank":4,"title":"루메나 MIST TOWER PRO 복합식 가습기","brand":"루메나","category":"living","categoryLabel":"생활·겨울가전","price":119000,"listPrice":null,"currency":"KRW","priceBasis":"다나와 판매가 119,000원(129,000원 표기 몰도 있음), 무료배송","priceSource":"danawa","seller":"루메나 공식몰 외","features":["복합식","6.0L","최장 75시간","UV살균","자동건조","40㎡(12평형)"],"tags":["UV살균","자동건조","12평형"],"reason":"가열식·초음파 논쟁을 피하고 싶을 때의 답. 6L·UV살균·자동건조로 관리 부담을 줄였고 12평형까지 커버. 위닉스보다 2배지만 청소·건조 자동화가 값어치를 함.","rating":null,"reviewCount":null,"url":"https://search.danawa.com/dsearch.php?query=%EB%A3%A8%EB%A9%94%EB%82%98%20MIST%20TOWER%20PRO","urlLabel":"다나와 최저가 보기","affiliateProgram":"coupang","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"다나와 상품 상세에서 판매가·스펙 확인"},{"id":"samsung-eb-p4520","rank":5,"title":"삼성전자 PD PPS 45W 보조배터리 EB-P4520 20,000mAh","brand":"삼성전자","category":"tech","categoryLabel":"테크·액세서리","price":39150,"listPrice":null,"currency":"KRW","priceBasis":"다나와 최저가 39,150원(169몰 비교). 출시가 66,000원 대비 41% 낮은 가격이며 현재 정가는 표기 없음","priceSource":"danawa","seller":"다나와 최저가 몰","features":["20,000mAh","45W PPS","C타입 3포트","패스스루","잔량 표시","402g"],"tags":["출시가 6.6만→3.9만","45W PPS","3포트"],"reason":"출시가 6.6만원짜리가 3.9만원대. 갤럭시 45W 초고속·PPS를 지원하는 2만mAh 3포트 중 최저가급이고, 아이폰도 PD로 충분히 빠름.","rating":4.7,"reviewCount":"883","url":"https://prod.danawa.com/info/?pcode=42284972","urlLabel":"다나와 상품·최저가 보기","affiliateProgram":"coupang","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"다나와 상품 페이지에서 최저가·출시가·스펙·리뷰수 확인"},{"id":"vension-powerhive-165w","rank":6,"title":"벤션 POWERHIVE PD PPS 165W 보조배터리 20,000mAh","brand":"벤션","category":"tech","categoryLabel":"테크·액세서리","price":88900,"listPrice":120000,"currency":"KRW","priceBasis":"다나와 판매가 120,000원 → 88,900원(25% 할인), 무료배송","priceSource":"danawa","seller":"벤션 샵","features":["165W 출력","노트북 충전","20,000mAh","PPS/PD","3C CCC 인증"],"tags":["25% 할인","165W","노트북 충전"],"reason":"노트북까지 한 번에. 165W면 맥북프로·게이밍 노트북도 충전되고, 2만mAh·165W급에서 9만원 아래는 흔치 않음. 출장·카페 작업용.","rating":4.94,"reviewCount":"18","url":"https://search.danawa.com/dsearch.php?query=%EB%B2%A4%EC%85%98%20POWERHIVE%20165W%2020000mAh","urlLabel":"다나와 최저가 보기","affiliateProgram":"coupang","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"다나와 검색 결과에서 판매가·할인율·리뷰수 확인"},{"id":"roundlab-dokdo-toner-500","rank":7,"title":"라운드랩 1025 독도 토너 500ml","brand":"라운드랩","category":"beauty","categoryLabel":"K-뷰티","price":10780,"listPrice":null,"currency":"KRW","priceBasis":"다나와 최저가 10,780원(580몰 비교, 10ml당 216원). 올리브영 공식몰은 15,000원 → 13,500원(10%)","priceSource":"danawa","seller":"다나와 최저가 몰","features":["500ml 대용량","각질·보습","민감성 사용 가능","친환경 패키지"],"tags":["10ml당 216원","올리브영보다 2,700원↓","대용량"],"reason":"500ml가 1만원대 초반이면 10ml당 216원. 닦토·스킨팩으로 아무렇게 써도 부담이 없고, 올리브영 공식몰보다 2,720원 저렴.","rating":4.8,"reviewCount":"999+","url":"https://search.danawa.com/dsearch.php?query=%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%9E%A9%201025%20%EB%8F%85%EB%8F%84%20%ED%86%A0%EB%84%88","urlLabel":"다나와 최저가 보기","affiliateProgram":"oliveyoung_global","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"다나와 상품 상세에서 최저가·용량당 단가 확인, 올리브영 공식몰 판매가 별도 확인"},{"id":"torriden-divein-serum","rank":8,"title":"토리든 다이브인 저분자 히알루론산 세럼 50ml","brand":"토리든","category":"beauty","categoryLabel":"K-뷰티","price":12040,"listPrice":22000,"currency":"KRW","priceBasis":"정가 22,000원, 다나와 최저가 12,040원(301몰 비교). 25% 할인 판매 몰은 16,500원","priceSource":"danawa","seller":"다나와 최저가 몰","features":["저분자 히알루론산","수분·진정","50ml","모든 피부"],"tags":["정가 -45%","301몰 비교","겨울 수분"],"reason":"국민 수분 세럼이 1.2만원. 정가 2.2만원 기준 45% 낮은 가격이라, 난방으로 건조해진 실내에서 아끼지 않고 쓸 수 있음.","rating":4.8,"reviewCount":"810","url":"https://search.danawa.com/dsearch.php?query=%ED%86%A0%EB%A6%AC%EB%93%A0%20%EB%8B%A4%EC%9D%B4%EB%B8%8C%EC%9D%B8%20%EC%84%B8%EB%9F%BC","urlLabel":"다나와 최저가 보기","affiliateProgram":"oliveyoung_global","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"다나와 상품 상세에서 최저가·정가·리뷰수 확인"},{"id":"iherb-vitamin-d3-2000","rank":9,"title":"California Gold Nutrition 비타민 D3 2,000IU 90정","brand":"California Gold Nutrition","category":"global","categoryLabel":"글로벌 직구","price":6799,"listPrice":null,"currency":"KRW","priceBasis":"iHerb 한국몰 6,799원(90정, 1정당 64원). 미국몰 표기는 $4.92","priceSource":"iherb","seller":"iHerb","features":["2,000IU","90일분","1일 1정","4.9점 15만 리뷰"],"tags":["하루 76원","90일분","재고 2만+"],"reason":"90일분이 6,799원이면 하루 76원. 겨울철 실내 생활이 길어질 때 가장 가성비 좋은 D3. 15만 리뷰 4.9점으로 실패 확률이 낮음.","rating":4.9,"reviewCount":"152,677","url":"https://kr.iherb.com/pr/california-gold-nutrition-vitamin-d3-50-mcg-2-000-iu-90-fish-gelatin-softgels/77548","urlLabel":"iHerb에서 보기","affiliateProgram":"iherb","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"iHerb 한국몰 상품 페이지에서 판매가·재고·리뷰수 확인"},{"id":"iherb-omega3-1000","rank":10,"title":"California Gold Nutrition Omega-3 피시오일 1,000mg 90정","brand":"California Gold Nutrition","category":"global","categoryLabel":"글로벌 직구","price":29908,"listPrice":null,"currency":"KRW","priceBasis":"iHerb 한국몰 29,908원(90정, 1정당 332원)","priceSource":"iherb","seller":"iHerb","features":["TG형","EPA 400mg·DHA 200mg","90일분","Vivomega 원료"],"tags":["EPA 400","90일분","TG형"],"reason":"값싼 EE형 대신 TG형(흡수율 유리)에 EPA 400·DHA 200. 90일분 3만원으로, 같은 성분량 국내 제품보다 단가가 낮은 편.","rating":4.8,"reviewCount":"12,549","url":"https://kr.iherb.com/pr/california-gold-nutrition-omega-3-fish-oil-vivomega-triglyceride-1-000-mg-90-fish-gelatin-softgels/111467","urlLabel":"iHerb에서 보기","affiliateProgram":"iherb","verifiedAt":"2026-12-14T02:05:00+09:00","verifiedVia":"iHerb 한국몰 상품 페이지에서 판매가·성분·리뷰수 확인"}]}</script>
+<!-- DEALS_DATA_END -->
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   중앙 설정 — 제휴 ID·리다이렉트는 여기만 고치면 전체에 반영됩니다.
+   1) 가입한 프로그램의 enabled 를 true 로
+   2) 링크를 붙이는 방식 두 가지
+      · links[상품id] 에 파트너 단축링크를 직접 붙여넣기 (쿠팡·올리브영·예스스타일)
+      · tag / trackingId 만 넣으면 상품 원본 URL 에 자동으로 붙임 (아마존·알리)
+   3) 도메인 리다이렉트를 쓰면 redirect.enabled = true, base 에 주소
+   ══════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  updated: "2026-12-14",
+  affiliate: {
+    coupang: {
+      enabled: false,
+      note: "쿠팡파트너스 승인 후 대시보드에서 상품별 단축링크를 만들어 links 에 붙여넣기(자동 생성 금지 정책)",
+      links: { "fromb-heaterfan-fc189": "", "winix-humidifier-wlte750": "" }
+    },
+    naver: { enabled: false, note: "네이버 쇼핑커넥트 — 스마트스토어 상품 링크", links: {} },
+    aliexpress: { enabled: false, trackingId: "", note: "s.click.aliexpress.com 추적 링크 또는 aff 파라미터" },
+    amazon: { enabled: false, tag: "", note: "예: yourtag-20 — 원본 URL 에 ?tag= 자동 부착" },
+    oliveyoung_global: {
+      enabled: false,
+      note: "올리브영 글로벌 제휴 — 상품별 고유 링크를 links 에 붙여넣기",
+      links: { "roundlab-dokdo-toner-500": "", "torriden-divein-serum": "" }
+    },
+    yesstyle: { enabled: false, links: {}, note: "Awin/Commission Factory 경유 30일 쿠키" },
+    iherb: { enabled: false, code: "", note: "iHerb 제휴 코드(파트너 승인 후)" }
+  },
+  redirect: { enabled: false, base: "" }
+};
+
+const DATA = JSON.parse(document.getElementById('deals-data').textContent);
+const DEALS = (DATA.deals || []).slice().sort((a, b) => (a.rank || 99) - (b.rank || 99));
+
+const CATS = [
+  { id: "all", label: "전체" },
+  { id: "living", label: "생활·겨울가전" },
+  { id: "tech", label: "테크·액세서리" },
+  { id: "beauty", label: "K-뷰티" },
+  { id: "global", label: "글로벌 직구" }
+];
+
+const won = n => (n == null ? "" : n.toLocaleString("ko-KR"));
+const discountOf = d => (d.listPrice && d.price && d.listPrice > d.price)
+  ? Math.round((1 - d.price / d.listPrice) * 100) : null;
+const timeLabel = iso => {
+  if (!iso) return "—";
+  const t = new Date(iso);
+  const p = n => String(n).padStart(2, "0");
+  return `${p(t.getMonth() + 1)}.${p(t.getDate())} ${p(t.getHours())}:${p(t.getMinutes())}`;
+};
+
+/* 제휴 링크 해석: 파트너 링크 → 태그 자동 부착 → 원본 URL */
+function resolveUrl(deal) {
+  const cfg = CONFIG.affiliate[deal.affiliateProgram];
+  if (cfg) {
+    const direct = cfg.links && cfg.links[deal.id];
+    if (cfg.enabled && direct) return direct;
+    if (cfg.enabled && cfg.tag && /amazon\./i.test(deal.url)) {
+      const u = new URL(deal.url);
+      u.searchParams.set("tag", cfg.tag);
+      return u.toString();
+    }
+    if (cfg.enabled && cfg.trackingId && /aliexpress\./i.test(deal.url)) {
+      const u = new URL(deal.url);
+      u.searchParams.set("aff_trace_key", cfg.trackingId);
+      return u.toString();
+    }
+    if (cfg.enabled && cfg.code && /iherb\./i.test(deal.url)) {
+      const u = new URL(deal.url);
+      u.searchParams.set("rcode", cfg.code);
+      return u.toString();
+    }
+  }
+  if (CONFIG.redirect.enabled && CONFIG.redirect.base) {
+    return CONFIG.redirect.base.replace(/\/$/, "") + "/?d=" + encodeURIComponent(deal.id);
+  }
+  return deal.url;
+}
+
+/* 상태 */
+let state = { cat: "all", q: "", sort: "rank" };
+
+/* 헤더 */
+(function initHeader() {
+  const d = DATA.generatedAt ? new Date(DATA.generatedAt) : new Date();
+  const days = ["일", "월", "화", "수", "목", "금", "토"];
+  document.getElementById("hdrDate").textContent =
+    `${d.getMonth() + 1}.${d.getDate()} (${days[d.getDay()]})`;
+  document.getElementById("statCount").textContent = DEALS.length;
+  document.getElementById("statTime").textContent = timeLabel(DATA.generatedAt);
+})();
+
+/* 카테고리 칩 */
+(function initChips() {
+  const box = document.getElementById("cats");
+  CATS.forEach(c => {
+    const n = c.id === "all" ? DEALS.length : DEALS.filter(d => d.category === c.id).length;
+    if (c.id !== "all" && n === 0) return;
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(c.id === state.cat));
+    b.dataset.cat = c.id;
+    b.innerHTML = `${c.label}<span class="n">${n}</span>`;
+    b.addEventListener("click", () => {
+      state.cat = c.id;
+      box.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.cat === c.id)));
+      render();
+    });
+    box.appendChild(b);
+  });
+})();
+
+function matches(deal) {
+  if (state.cat !== "all" && deal.category !== state.cat) return false;
+  const q = state.q.trim().toLowerCase();
+  if (!q) return true;
+  const hay = [deal.title, deal.brand, deal.categoryLabel, deal.reason, ...(deal.features || []), ...(deal.tags || [])]
+    .join(" ").toLowerCase();
+  return q.split(/\s+/).every(w => hay.includes(w));
+}
+
+function sorted(list) {
+  const arr = list.slice();
+  if (state.sort === "price") arr.sort((a, b) => a.price - b.price);
+  else if (state.sort === "discount") arr.sort((a, b) => (discountOf(b) ?? -1) - (discountOf(a) ?? -1));
+  else arr.sort((a, b) => (a.rank || 99) - (b.rank || 99));
+  return arr;
+}
+
+function card(deal) {
+  const off = discountOf(deal);
+  const tags = (deal.tags || []).map((t, i) =>
+    `<span${i === 0 && off ? ' class="hot"' : ""}>${t}</span>`).join("");
+  const rating = deal.rating
+    ? `<span>★ ${deal.rating}</span>${deal.reviewCount ? `<span>리뷰 ${deal.reviewCount}</span>` : ""}`
+    : "";
+  const el = document.createElement("article");
+  el.className = "card";
+  el.dataset.cat = deal.category;
+  el.innerHTML = `
+    <div class="card-top">
+      <span class="rank">${String(deal.rank || "").padStart(2, "0")}</span>
+      <span class="cat">${deal.categoryLabel || ""}</span>
+    </div>
+    <h2 class="title"><a href="${resolveUrl(deal)}" target="_blank" rel="nofollow sponsored noopener">${deal.title}</a></h2>
+    <div class="tags">${tags}</div>
+    <div class="priceline">
+      <span class="now">${won(deal.price)}<small>원</small></span>
+      ${deal.listPrice ? `<span class="was">${won(deal.listPrice)}원</span>` : ""}
+      ${off ? `<span class="off">-${off}%</span>` : ""}
+    </div>
+    <p class="basis">${deal.priceBasis || ""}</p>
+    <p class="reason">${deal.reason || ""}</p>
+    <div class="meta">${rating}<span>확인 ${timeLabel(deal.verifiedAt)}</span></div>
+    <a class="cta" href="${resolveUrl(deal)}" target="_blank" rel="nofollow sponsored noopener">${deal.urlLabel || "최저가 확인"} <span class="arw">→</span></a>
+  `;
+  return el;
+}
+
+function render() {
+  const list = sorted(DEALS.filter(matches));
+  const grid = document.getElementById("grid");
+  grid.replaceChildren();
+  list.forEach(d => grid.appendChild(card(d)));
+  document.getElementById("empty").hidden = list.length > 0;
+  document.getElementById("count").textContent = `${list.length} / ${DEALS.length}개 표시`;
+}
+
+document.getElementById("q").addEventListener("input", e => {
+  state.q = e.target.value;
+  render();
+});
+document.getElementById("sort").addEventListener("change", e => {
+  state.sort = e.target.value;
+  render();
+});
+render();
+</script>
+</body>
+</html>
