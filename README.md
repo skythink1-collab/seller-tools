@@ -13,6 +13,10 @@
 | 커머스 카피 스튜디오 (상품명·숏폼 대본) | [/copy/](https://skythink1-collab.github.io/seller-tools/copy/) | `copy/index.html` |
 | K-Pop 컴백·콘서트 트래커 | [/kpop/](https://skythink1-collab.github.io/seller-tools/kpop/) | `kpop/index.html` |
 | 오늘의 최저가 · 핫딜 큐레이션 (매일 업데이트) | [/deals/](https://skythink1-collab.github.io/seller-tools/deals/) | `deals/index.html` |
+| 영문 가이드 허브 (SEO) | [/guides/](https://skythink1-collab.github.io/seller-tools/guides/) | `guides/index.html` |
+| Shopify·DTC 마진 프레임워크 2026 | [/guides/shopify-dtc-margin-framework.html](https://skythink1-collab.github.io/seller-tools/guides/shopify-dtc-margin-framework.html) | `guides/shopify-dtc-margin-framework.html` |
+| Korea Pharmacy & Olive Young 2026 | [/guides/korea-pharmacy-oliveyoung-2026.html](https://skythink1-collab.github.io/seller-tools/guides/korea-pharmacy-oliveyoung-2026.html) | `guides/korea-pharmacy-oliveyoung-2026.html` |
+| Seoul & Busan K-Pop Pilgrimage 2026 | [/guides/seoul-busan-kpop-pilgrimage-2026.html](https://skythink1-collab.github.io/seller-tools/guides/seoul-busan-kpop-pilgrimage-2026.html) | `guides/seoul-busan-kpop-pilgrimage-2026.html` |
 
 ## 각 도구가 하는 일
 
@@ -25,6 +29,7 @@
 ## 배포
 
 GitHub Pages, `main` 브랜치 루트에서 서빙합니다. 빌드 단계나 외부 CDN·폰트 의존성은 없습니다.
+검색엔진용 `sitemap.xml`·`robots.txt`는 사이트 루트에 있고, 새 페이지를 추가하면 `sitemap.xml`에 URL도 함께 넣습니다.
 각 도구 안의 수익화 링크는 해당 HTML의 `LINKS` 객체에서 교체합니다.
 
 © 2026 권영돌 · 문의 skythink1@gmail.com

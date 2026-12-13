@@ -1,0 +1,7 @@
+# robots.txt — https://skythink1-collab.github.io/seller-tools/
+# Everything on this site is public and may be indexed.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://skythink1-collab.github.io/seller-tools/sitemap.xml
