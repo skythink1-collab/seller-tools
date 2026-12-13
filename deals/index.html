@@ -230,7 +230,7 @@ const CATS = [
 
 const won = n => (n == null ? "" : n.toLocaleString("ko-KR"));
 const discountOf = d => (d.listPrice && d.price && d.listPrice > d.price)
-  ? Math.round((1 - d.price / d.listPrice) * 100) : null;
+  ? Math.floor((1 - d.price / d.listPrice) * 100) : null;
 const timeLabel = iso => {
   if (!iso) return "—";
   const t = new Date(iso);
