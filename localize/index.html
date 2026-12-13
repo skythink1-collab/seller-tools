@@ -51,6 +51,7 @@
     margin:0; background:var(--bg); color:var(--body);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     font-size:15px; line-height:1.62; -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:break-word;
   }
   h1,h2,h3,h4,p,ul,ol,pre{margin:0}
   a{color:var(--v); text-decoration:none}
@@ -82,7 +83,7 @@
     padding:5px 11px; border-radius:999px; background:rgba(255,255,255,.13);
     border:1px solid rgba(255,255,255,.22); margin-bottom:14px;
   }
-  .hero h1{font-size:clamp(25px,4.6vw,41px); line-height:1.22; letter-spacing:-.9px; font-weight:850; max-width:22em}
+  .hero h1{font-size:clamp(25px,4.6vw,41px); line-height:1.22; letter-spacing:-.9px; font-weight:850; max-width:24em; text-wrap:balance}
   .hero h1 em{font-style:normal; color:#a5f3fc}
   .lede{margin-top:12px; font-size:15.5px; color:rgba(255,255,255,.82); max-width:46em}
   .chips{display:flex; flex-wrap:wrap; gap:7px; margin:18px 0 0; padding:0; list-style:none}
