@@ -71,6 +71,27 @@
   footer p{margin:6px 0}
   .note{margin-top:26px; padding:16px 18px; border:1px dashed var(--line); border-radius:12px;
     font-size:13px; color:var(--sub); text-align:left}
+  /* B2B 배너 */
+  .b2b{display:flex; align-items:center; gap:16px; margin:0 0 24px; padding:18px 20px;
+    border-radius:16px; border:1px solid #1c4f4a;
+    background:linear-gradient(135deg,#0b3f3b 0%,#071a22 78%); color:#eaf6f3;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease}
+  .b2b:hover{transform:translateY(-2px); border-color:#2dd4bf;
+    box-shadow:0 12px 30px -12px rgba(11,63,59,.6)}
+  .b2b-tag{flex:none; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:#7fe3d3; background:rgba(45,212,191,.13); border:1px solid rgba(45,212,191,.34);
+    border-radius:999px; padding:5px 11px}
+  .b2b-body{flex:1; min-width:0; display:grid; gap:3px}
+  .b2b-body strong{font-size:16.5px; color:#fff; letter-spacing:-.01em}
+  .b2b-body span{font-size:13px; color:#a9c8c1; line-height:1.5}
+  .b2b-cta{flex:none; background:#0f766e; color:#fff; font-weight:700; font-size:14px;
+    padding:10px 16px; border-radius:10px; white-space:nowrap}
+  @media (max-width:700px){
+    .b2b{flex-wrap:wrap; gap:10px 12px; padding:16px 16px}
+    .b2b-body{flex:1 1 100%; order:2}
+    .b2b-cta{order:3; width:100%; text-align:center}
+    .b2b-tag{order:1}
+  }
 </style>
 </head>
 <body>
@@ -85,6 +106,15 @@
       <span>로그인 없음</span><span>서버 전송 없음</span><span>모바일 지원</span><span>100% 무료</span>
     </div>
   </header>
+
+  <a class="b2b" href="./agency/" aria-label="B2B 에이전시·기업 도입 문의 페이지로 이동">
+    <span class="b2b-tag">B2B · 기업 도입</span>
+    <span class="b2b-body">
+      <strong>B2B 에이전시 · 기업 도입 문의</strong>
+      <span>상세페이지 전환 설계 · AI 숏폼 광고소재 · 해외 크리에이터 중개 · 리스팅 로컬라이징 — 가격표와 계약 조건까지 공개했습니다.</span>
+    </span>
+    <span class="b2b-cta">B2B 페이지 보기 →</span>
+  </a>
 
   <main>
     <div class="grid">
