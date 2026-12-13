@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profit Margin &amp; Break-Even ROAS Calculator (Shopify, Amazon FBA)</title>
+<meta name="description" content="Enter price, cost, shipping, platform fees, returns and ad spend to get per-unit profit, margin, break-even ROAS/ACOS and the units you need to hit a monthly profit target. Free, no sign-up.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0f766e">
+<link rel="alternate" hreflang="ko" href="./index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Crect x='8' y='17' width='4' height='7' rx='1.2' fill='%2399f6e4'/%3E%3Crect x='14' y='12' width='4' height='12' rx='1.2' fill='%235eead4'/%3E%3Crect x='20' y='8' width='4' height='16' rx='1.2' fill='%23ffffff'/%3E%3C/svg%3E">
+<!-- After deploying, point these at your real domain
+<link rel="canonical" href="https://skythink1-collab.github.io/seller-tools/margin/en.html">
+<meta property="og:url" content="https://skythink1-collab.github.io/seller-tools/margin/en.html">
+-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Profit Margin &amp; Break-Even ROAS Calculator">
+<meta property="og:description" content="Ads look fine, profit doesn't? Check the math. Per-unit profit, margin, break-even ROAS and units to target.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://skythink1-collab.github.io/seller-tools/margin/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://skythink1-collab.github.io/seller-tools/margin/og-en.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Profit Margin & Break-Even ROAS Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "en",
+  "description": "Free calculator for ecommerce sellers: per-unit profit, margin, break-even ROAS and ACOS, and the units required to reach a monthly profit target. Built for Shopify, Amazon FBA, Etsy and TikTok Shop.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#0f172a; --body:#334155; --muted:#64748b; --faint:#94a3b8;
+    --line:#e2e8f0; --line-2:#d7dee8; --bg:#f6f7f9; --card:#ffffff;
+    --accent:#0d9488; --accent-dark:#0f766e; --accent-soft:#ecfdf5;
+    --danger:#dc2626; --amber-soft:#fffbeb;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -22px rgba(15,23,42,.35);
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--body); background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:420px; z-index:-1;
+    background:radial-gradient(120% 100% at 50% 0%, #ffffff 0%, #f1f6f5 55%, var(--bg) 100%);
+    border-bottom:1px solid rgba(226,232,240,.7);
+  }
+  a{color:var(--accent-dark); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0 6px}
+  .brand{display:inline-flex; align-items:center; gap:9px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .brand svg{width:26px; height:26px; flex:0 0 auto}
+  .brand small{font-weight:600; color:var(--faint); font-size:12px; letter-spacing:0}
+  .topbar .top-note{font-size:12.5px; color:var(--muted); font-weight:600; white-space:nowrap}
+  .hero{padding:26px 0 22px}
+  .hero h1{margin:0 0 10px; color:var(--ink); font-size:clamp(1.72rem,4.3vw,2.55rem); line-height:1.22; letter-spacing:-.03em; font-weight:800; max-width:20em}
+  .hero h1 em{font-style:normal; color:var(--accent-dark)}
+  .hero p{margin:0; color:var(--muted); font-size:clamp(.95rem,1.6vw,1.06rem); max-width:46em}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px}
+  .chips span{font-size:12px; font-weight:700; color:#0f766e; background:#fff; border:1px solid #cfeeea; border-radius:999px; padding:4px 10px}
+  .layout{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:18px; align-items:start; padding-bottom:8px}
+  @media (max-width:900px){ .layout{grid-template-columns:1fr} }
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
+  .panel-title{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 4px}
+  .panel-title h2{margin:0; font-size:15px; font-weight:800; color:var(--ink)}
+  .panel-title .hint{font-size:11.5px; color:var(--faint); font-weight:600}
+  .group{border:0; padding:0; margin:18px 0 0}
+  .group:first-of-type{margin-top:10px}
+  .group legend{display:flex; align-items:center; gap:7px; padding:0; margin-bottom:10px; font-size:11.5px; font-weight:800; color:#0f766e; letter-spacing:.06em; text-transform:uppercase}
+  .group legend .n{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:6px; background:var(--accent-soft); color:var(--accent-dark); font-size:11px; letter-spacing:0}
+  .field{margin-bottom:11px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:13px; font-weight:700; color:var(--ink); margin-bottom:5px}
+  .field label .opt{font-size:11px; font-weight:600; color:var(--faint)}
+  .input-row{position:relative}
+  input[type=number]{width:100%; padding:11px 42px 11px 12px; border:1px solid var(--line-2); border-radius:11px; background:#fff; color:var(--ink); font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; font-family:inherit; transition:border-color .15s, box-shadow .15s; appearance:textfield; -moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  input[type=number]:focus{outline:0; border-color:var(--accent); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .input-row .unit{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:700; color:var(--faint); pointer-events:none}
+  .presets{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 11px}
+  .chip{appearance:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; color:#475569; background:#fff; border:1px solid #dfe5ec; border-radius:999px; padding:6px 11px; transition:.15s}
+  .chip:hover{border-color:#b9c6d6; color:var(--ink)}
+  .chip.is-on{background:var(--accent-soft); border-color:#8fe3d6; color:var(--accent-dark)}
+  .chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  details.adv{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px}
+  details.adv summary{cursor:pointer; font-size:12px; font-weight:700; color:var(--muted); list-style:none; display:flex; align-items:center; gap:6px}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::before{content:"+"; display:inline-grid; place-items:center; width:16px; height:16px; border-radius:5px; background:#f1f5f9; color:#64748b; font-weight:800; font-size:12px}
+  details.adv[open] summary::before{content:"–"}
+  details.adv .adv-body{padding-top:10px}
+  .seg{display:inline-flex; padding:3px; background:#f1f5f9; border-radius:10px; gap:3px; margin-bottom:10px}
+  .seg label{position:relative; margin:0; cursor:pointer}
+  .seg input{position:absolute; opacity:0; pointer-events:none}
+  .seg span{display:block; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:700; color:#64748b}
+  .seg input:checked + span{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  .seg input:focus-visible + span{outline:2px solid var(--accent); outline-offset:1px}
+  .switch{display:flex; align-items:flex-start; gap:10px; padding:11px 12px; background:#f8fafc; border:1px solid var(--line); border-radius:11px}
+  .switch input{appearance:none; -webkit-appearance:none; flex:0 0 auto; width:38px; height:22px; border-radius:999px; background:#cbd5e1; position:relative; cursor:pointer; transition:background .15s; margin:2px 0 0}
+  .switch input::after{content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 2px rgba(15,23,42,.25)}
+  .switch input:checked{background:var(--accent)}
+  .switch input:checked::after{transform:translateX(16px)}
+  .switch input:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .switch label{font-size:12.5px; font-weight:700; color:var(--ink); margin:0; display:block; cursor:pointer; line-height:1.45}
+  .switch .sub{display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-top:2px}
+  .actions{display:flex; gap:8px; margin-top:16px}
+  .btn{appearance:none; cursor:pointer; font-family:inherit; font-size:13px; font-weight:800; border-radius:11px; padding:10px 14px; border:1px solid var(--line-2); background:#fff; color:var(--ink); transition:.15s}
+  .btn:hover{background:#f8fafc}
+  .btn.primary{background:var(--accent-dark); border-color:var(--accent-dark); color:#fff}
+  .btn.primary:hover{background:#115e59}
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .result{position:sticky; top:14px}
+  @media (max-width:900px){ .result{position:static} }
+  .result-hero{background:linear-gradient(140deg,#0f766e 0%,#115e59 62%,#134e4a 100%); border-radius:var(--radius); padding:20px 20px 18px; color:#ecfdf5; box-shadow:0 18px 40px -26px rgba(15,118,110,.9); position:relative; overflow:hidden}
+  .result-hero::after{content:""; position:absolute; right:-40px; top:-60px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.06)}
+  .result-hero .eyebrow{margin:0 0 4px; font-size:11.5px; font-weight:800; letter-spacing:.08em; color:#99f6e4; text-transform:uppercase}
+  .result-hero .big{margin:0; font-size:clamp(2.1rem,6.4vw,2.9rem); line-height:1.1; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:#fff}
+  .result-hero .big.is-neg{color:#fecaca}
+  .result-hero .sub{margin:8px 0 0; font-size:13px; color:#ccfbf1; font-weight:600; min-height:1.4em}
+  .result-hero .badge{display:inline-block; margin-top:11px; font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; background:rgba(255,255,255,.16); color:#f0fdfa; border:1px solid rgba(255,255,255,.22)}
+  .result-hero .badge.warn{background:rgba(254,202,202,.16); border-color:rgba(254,202,202,.35); color:#fecaca}
+  .metrics{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+  .metric{background:#fff; border:1px solid var(--line); border-radius:13px; padding:11px 12px}
+  .metric .k{display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:2px}
+  .metric .v{display:block; font-size:clamp(1.05rem,3.2vw,1.3rem); font-weight:800; color:var(--ink); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .metric .v.is-neg{color:var(--danger)}
+  .metric .u{font-size:11px; font-weight:700; color:var(--faint); margin-left:2px}
+  .metric small{display:block; font-size:10.5px; color:var(--faint); font-weight:600; margin-top:2px}
+  .block-title{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:18px 0 9px}
+  .block-title h3{margin:0; font-size:13px; font-weight:800; color:var(--ink)}
+  .block-title .hint{font-size:11px; color:var(--faint); font-weight:600}
+  .bar{display:flex; height:15px; border-radius:999px; overflow:hidden; background:#eef2f7; border:1px solid #e6ebf2}
+  .bar .s{height:100%; transition:width .25s ease}
+  .legend{display:grid; grid-template-columns:1fr 1fr; gap:3px 12px; margin-top:9px}
+  .legend div{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--body); font-weight:600; min-width:0}
+  .legend i{width:8px; height:8px; border-radius:2px; flex:0 0 auto}
+  .legend b{margin-left:auto; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:700}
+  .legend .neg b{color:var(--danger)}
+  table.t{width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums}
+  table.t th,table.t td{padding:6px 0; border-top:1px solid #eef2f7; text-align:right}
+  table.t th:first-child,table.t td:first-child{text-align:left; font-weight:600; color:var(--body)}
+  table.t thead th{border-top:0; font-size:11px; color:var(--faint); font-weight:700; padding-bottom:5px}
+  table.t tr.total td{border-top:1.5px solid #dbe3ec; font-weight:800; color:var(--ink); padding-top:8px}
+  table.t tr.total td:last-child{font-size:13.5px}
+  table.t td.neg{color:#b91c1c}
+  table.t td.pos{color:#047857}
+  .goal{border:1px solid var(--line); border-radius:13px; overflow:hidden}
+  .goal .row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; font-size:12.5px; border-top:1px solid #eef2f7}
+  .goal .row:first-child{border-top:0; background:#f8fafc}
+  .goal .row span{color:var(--muted); font-weight:600}
+  .goal .row b{color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums}
+  .goal .row.head span{color:var(--ink); font-weight:800; font-size:12px}
+  .footnote{font-size:11px; color:var(--faint); line-height:1.55; margin:10px 0 0}
+  .offers{display:grid; gap:12px; margin-top:26px}
+  .offer{border-radius:16px; padding:18px; border:1px solid var(--line); background:#fff; display:grid; gap:6px}
+  .offer .tag{font-size:10.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-dark)}
+  .offer h3{margin:0; font-size:clamp(1rem,2.4vw,1.16rem); font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.35}
+  .offer p{margin:0; font-size:12.8px; color:var(--muted); line-height:1.6}
+  .offer .cta{justify-self:start; margin-top:6px}
+  .offer .price{font-weight:800; color:var(--ink)}
+  .offer.kit{background:linear-gradient(180deg,#ffffff,#f0fdfa); border-color:#c6f0ea}
+  .offer.b2b{background:linear-gradient(150deg,#0f172a,#1e293b); border-color:#1e293b}
+  .offer.b2b .tag{color:#5eead4}
+  .offer.b2b h3{color:#fff}
+  .offer.b2b p{color:#cbd5e1}
+  .offer.b2b .cta{background:#14b8a6; border-color:#14b8a6; color:#042f2e}
+  .offer.b2b .cta:hover{background:#2dd4bf}
+  .offer.aff{background:#f8fafc}
+  .disclosure{font-size:10.5px; color:var(--faint); margin:2px 0 0}
+  .section{margin-top:34px}
+  .section > h2{font-size:clamp(1.1rem,2.6vw,1.35rem); color:var(--ink); margin:0 0 4px; letter-spacing:-.02em; font-weight:800}
+  .section > p.lead{margin:0 0 14px; color:var(--muted); font-size:13.5px}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr} }
+  .step{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px}
+  .step .n{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:8px; background:var(--accent-soft); color:var(--accent-dark); font-weight:800; font-size:12px; margin-bottom:8px}
+  .step h3{margin:0 0 4px; font-size:13.5px; color:var(--ink); font-weight:800}
+  .step p{margin:0; font-size:12px; color:var(--muted); line-height:1.6}
+  .faq{display:grid; gap:8px; margin-top:6px}
+  .faq details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .faq summary{cursor:pointer; font-size:13px; font-weight:800; color:var(--ink); list-style:none; display:flex; justify-content:space-between; gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; color:var(--faint); font-weight:700}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:8px 0 0; font-size:12.5px; color:var(--body); line-height:1.7}
+  footer{margin:36px 0 30px; padding-top:18px; border-top:1px solid var(--line); font-size:11.5px; color:var(--faint); line-height:1.7}
+  footer strong{color:var(--muted)}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,16px); opacity:0; pointer-events:none; background:#0f172a; color:#fff; font-size:12.5px; font-weight:700; padding:10px 16px; border-radius:999px; transition:.22s; z-index:50; box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+  .mobilebar{display:none}
+  @media (max-width:900px){
+    body{padding-bottom:78px}
+    .mobilebar{
+      display:flex; position:fixed; left:0; right:0; bottom:0; z-index:40; align-items:center;
+      justify-content:space-between; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(15,23,42,.97); border-top:1px solid rgba(255,255,255,.13); color:#fff;
+      box-shadow:0 -8px 24px -18px rgba(0,0,0,.8);
+    }
+    .mobilebar .mb-k{display:block; font-size:10.5px; color:#94a3b8; font-weight:700}
+    .mobilebar b{font-size:19px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em; line-height:1.25; display:block}
+    .mobilebar b.is-neg{color:#fca5a5}
+    .mobilebar .mb-btn{background:#14b8a6; color:#042f2e; font-weight:800; font-size:12.5px; padding:10px 14px; border-radius:999px; text-decoration:none; white-space:nowrap}
+    .mobilebar .mb-btn:hover{text-decoration:none; background:#2dd4bf}
+    .toast{bottom:86px}
+  }
+  .result{scroll-margin-top:12px}
+  @media print{ body::before{display:none} .result{position:static} .actions,.offers,.topbar .top-note{display:none} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="./en.html" aria-label="Seller Margin Calculator home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#0f766e"/>
+        <rect x="8" y="17" width="4" height="7" rx="1.2" fill="#99f6e4"/>
+        <rect x="14" y="12" width="4" height="12" rx="1.2" fill="#5eead4"/>
+        <rect x="20" y="8" width="4" height="16" rx="1.2" fill="#ffffff"/>
+      </svg>
+      Seller Margin Calculator <small>free</small>
+    </a>
+    <span class="top-note"><a href="./index.html" hreflang="ko" lang="ko">한국어</a> · no sign-up · runs in your browser</span>
+  </header>
+
+  <section class="hero">
+    <h1>Ads look fine, profit doesn't.<br><em>Check the math</em> first.</h1>
+    <p>Enter your price, cost, shipping, platform fees, returns and ad spend. You get per-unit profit, margin, the <strong>break-even ROAS</strong> your ads must beat, and the units needed to hit a monthly profit target — on one screen.</p>
+    <div class="chips"><span>Shopify</span><span>Amazon FBA</span><span>Etsy</span><span>TikTok Shop</span><span>Works on mobile</span></div>
+  </section>
+
+  <main class="layout">
+    <form class="panel" id="calcForm" novalidate autocomplete="off">
+      <div class="panel-title">
+        <h2>Your numbers</h2>
+        <span class="hint">Updates as you type</span>
+      </div>
+
+      <fieldset class="group">
+        <legend><span class="n">1</span> Price and cost</legend>
+        <div class="field">
+          <label for="price">Sale price <span class="opt">what the buyer pays</span></label>
+          <div class="input-row"><input type="number" id="price" value="39.99" min="0" step="0.01" inputmode="decimal"><span class="unit">USD</span></div>
+        </div>
+        <div class="field">
+          <label for="cost">Product cost <span class="opt">landed cost per unit</span></label>
+          <div class="input-row"><input type="number" id="cost" value="12" min="0" step="0.01" inputmode="decimal"><span class="unit">USD</span></div>
+        </div>
+        <div class="field">
+          <label for="ship">Shipping to customer <span class="opt">per order, you pay</span></label>
+          <div class="input-row"><input type="number" id="ship" value="4.5" min="0" step="0.01" inputmode="decimal"><span class="unit">USD</span></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="n">2</span> Channel fees</legend>
+        <div class="presets" role="group" aria-label="Channel presets">
+          <button type="button" class="chip is-on" data-rate="15" data-fixed="0" data-fulfil="3.5">Amazon FBA 15%</button>
+          <button type="button" class="chip" data-rate="2.9" data-fixed="0.3" data-fulfil="0">Shopify 2.9%+30¢</button>
+          <button type="button" class="chip" data-rate="9.5" data-fixed="0.25" data-fulfil="0">Etsy 9.5%+25¢</button>
+          <button type="button" class="chip" data-rate="8" data-fixed="0" data-fulfil="0">TikTok Shop 8%</button>
+          <button type="button" class="chip" data-rate="0" data-fixed="0" data-fulfil="0">Custom</button>
+        </div>
+        <div class="field">
+          <label for="feeRate">Referral / platform fee <span class="opt">% of sale price</span></label>
+          <div class="input-row"><input type="number" id="feeRate" value="15" min="0" max="100" step="0.01" inputmode="decimal"><span class="unit">%</span></div>
+        </div>
+        <details class="adv">
+          <summary>Advanced</summary>
+          <div class="adv-body">
+            <div class="field">
+              <label for="fulfillment">Fulfillment fee <span class="opt">FBA pick &amp; pack, per unit</span></label>
+              <div class="input-row"><input type="number" id="fulfillment" value="3.5" min="0" step="0.01" inputmode="decimal"><span class="unit">USD</span></div>
+            </div>
+            <div class="field">
+              <label for="feeFixed">Fixed fee per order <span class="opt">payment flat fee</span></label>
+              <div class="input-row"><input type="number" id="feeFixed" value="0" min="0" step="0.01" inputmode="decimal"><span class="unit">USD</span></div>
+            </div>
+          </div>
+        </details>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="n">3</span> Ads and returns</legend>
+        <div class="field">
+          <label>Ad spend input</label>
+          <div class="seg" role="radiogroup" aria-label="Ad spend input mode">
+            <label><input type="radio" name="adMode" value="roas" checked><span>ROAS</span></label>
+            <label><input type="radio" name="adMode" value="acos"><span>ACOS</span></label>
+            <label><input type="radio" name="adMode" value="cost"><span>$ / order</span></label>
+          </div>
+        </div>
+        <div class="field" id="roasField">
+          <label for="roas">Current ROAS <span class="opt">revenue ÷ ad spend</span></label>
+          <div class="input-row"><input type="number" id="roas" value="4" min="0" step="0.1" inputmode="decimal"><span class="unit">×</span></div>
+        </div>
+        <div class="field" id="acosField" hidden>
+          <label for="acos">Current ACOS <span class="opt">ad spend ÷ ad revenue</span></label>
+          <div class="input-row"><input type="number" id="acos" value="25" min="0" step="1" inputmode="decimal"><span class="unit">%</span></div>
+        </div>
+        <div class="field" id="adCostField" hidden>
+          <label for="adCost">Ad spend per order</label>
+          <div class="input-row"><input type="number" id="adCost" value="8" min="0" step="0.01" inputmode="decimal"><span class="unit">USD</span></div>
+        </div>
+        <div class="field">
+          <label for="returnRate">Return rate <span class="opt">share of orders returned</span></label>
+          <div class="input-row"><input type="number" id="returnRate" value="5" min="0" max="100" step="0.5" inputmode="decimal"><span class="unit">%</span></div>
+        </div>
+        <details class="adv">
+          <summary>Advanced</summary>
+          <div class="adv-body">
+            <div class="field">
+              <label for="returnCost">Cost per return <span class="opt">return shipping, restocking</span></label>
+              <div class="input-row"><input type="number" id="returnCost" value="6" min="0" step="0.5" inputmode="decimal"><span class="unit">USD</span></div>
+            </div>
+          </div>
+        </details>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="n">4</span> Target</legend>
+        <div class="field">
+          <label for="target">Monthly profit target <span class="opt">after tax</span></label>
+          <div class="input-row"><input type="number" id="target" value="5000" min="0" step="100" inputmode="decimal"><span class="unit">USD</span></div>
+        </div>
+        <details class="adv">
+          <summary>Advanced</summary>
+          <div class="adv-body">
+            <div class="field">
+              <label for="fixed">Monthly fixed costs <span class="opt">apps, storage, subscriptions</span></label>
+              <div class="input-row"><input type="number" id="fixed" value="200" min="0" step="10" inputmode="decimal"><span class="unit">USD</span></div>
+            </div>
+            <div class="field">
+              <label for="taxRate">Sales tax / VAT in price <span class="opt">0 if not registered</span></label>
+              <div class="input-row"><input type="number" id="taxRate" value="0" min="0" max="50" step="0.5" inputmode="decimal"><span class="unit">%</span></div>
+            </div>
+          </div>
+        </details>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="copyBtn">Copy result</button>
+        <button type="button" class="btn" id="resetBtn">Reset</button>
+      </div>
+    </form>
+
+    <div>
+      <section class="result" id="resultArea" aria-label="Results">
+        <div class="result-hero" role="status" aria-live="polite">
+          <p class="eyebrow">Profit per unit sold</p>
+          <p class="big" id="netProfit">—</p>
+          <p class="sub" id="verdict"></p>
+          <span class="badge" id="badge">—</span>
+        </div>
+
+        <div class="metrics" id="metrics"></div>
+
+        <div class="panel" style="padding:16px 18px 18px">
+          <div class="block-title" style="margin-top:0">
+            <h3>What it takes to hit the target</h3>
+            <span class="hint" id="goalHint"></span>
+          </div>
+          <div class="goal" id="goalBox"></div>
+          <div class="block-title"><h3>Where the price goes</h3><span class="hint">price = 100%</span></div>
+          <div class="bar" id="bar" role="img" aria-label="Cost breakdown bar"></div>
+          <div class="legend" id="legend"></div>
+          <details class="adv" style="margin-top:14px">
+            <summary>Show line items</summary>
+            <div class="adv-body">
+              <table class="t" id="detailTable"></table>
+              <p class="footnote">Assumes returned units are resellable and platform fees on returns are credited. Tax is estimated as a share of the remaining margin.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel" style="padding:16px 18px 18px">
+          <div class="block-title" style="margin-top:0">
+            <h3>If price or cost moves</h3>
+            <span class="hint">same setup, one change</span>
+          </div>
+          <table class="t" id="sensTable"></table>
+          <p class="footnote">Raising price 5% only helps if units still sell. Use this to see how much room you actually have.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="offers" aria-label="Next step">
+    <article class="offer kit">
+      <span class="tag">Digital product</span>
+      <h3>The PDP Profit Kit — plan the page before you design it</h3>
+      <p>If the numbers work and the page still doesn't convert, the problem is what you say, in what order. A 12-block product page framework, 60 AI copy prompts, a planning worksheet and this same margin sheet.</p>
+      <p><span class="price">$29</span> · instant download · PDF + prompts + CSV</p>
+      <a class="btn primary cta" id="linkKit" href="#" data-link="kit" rel="noopener">See what's inside →</a>
+    </article>
+
+    <article class="offer b2b">
+      <span class="tag">1:1 audit</span>
+      <h3>Get your product page audited</h3>
+      <p>One product, reviewed against the first 3,000px and the 12-block structure. You get a written teardown: what to cut, what to move up, what to prove. Reply within 3 business days.</p>
+      <a class="btn primary cta" id="linkB2B" href="#" data-link="b2b" rel="noopener">Request a teardown →</a>
+    </article>
+
+    <article class="offer aff">
+      <span class="tag">Seller tools</span>
+      <h3>Tools that bring buyers back</h3>
+      <p>Newsletter, automation and landing page tools sellers actually keep paying for. Several have a free tier — start there.</p>
+      <a class="btn cta" id="linkAff" href="#" data-link="aff" rel="noopener sponsored">See the tools →</a>
+      <p class="disclosure">As an affiliate I may earn a commission if you sign up through these links, at no extra cost to you.</p>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2>How it's calculated</h2>
+    <p class="lead">No hidden lines. The same order of operations your payout report uses.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Profit per unit</h3><p>Price minus product cost, platform fee, shipping, fulfillment, return loss, ad spend and tax. Returns enter as an expected value.</p></div>
+      <div class="step"><span class="n">2</span><h3>Break-even ROAS</h3><p>Price divided by what you keep per unit before ads. If your ROAS is below it, ads are costing you money, not making it.</p></div>
+      <div class="step"><span class="n">3</span><h3>Units to target</h3><p>Monthly profit target plus fixed costs, divided by profit per unit and rounded up. Revenue and ad spend needed come with it.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>Is the sale price tax-inclusive?</summary><p>It's whatever the buyer pays. If you're VAT/GST-registered and the price includes tax, set the tax rate and the calculator removes the tax share from your margin. In the US, marketplace sales tax is usually collected by the platform, so leave it at 0.</p></details>
+      <details><summary>Why is the Amazon preset 15% plus a fulfillment fee?</summary><p>Amazon charges a category referral fee (15% for most categories, 8% for some) and, with FBA, a pick-and-pack fee that depends on size and weight. Both are in the preset; edit them to match your fee schedule.</p></details>
+      <details><summary>What's the difference between break-even ROAS and ACOS?</summary><p>They're inverses. If break-even ROAS is 3.1, break-even ACOS is about 32%. Above 3.1 ROAS (or below 32% ACOS) you're profitable on ads; the calculator shows both so you can compare with whichever metric your platform reports.</p></details>
+      <details><summary>How should I enter return rate and return cost?</summary><p>Use the last 60–90 days of orders. The model assumes returned units can be resold and that platform fees on refunded orders are credited, so the real loss is the return shipping and handling you never get back — put that in "cost per return".</p></details>
+      <details><summary>Why is the units-to-target figure blank?</summary><p>Because profit per unit is zero or negative — no volume gets you to the target. Raise the price or cut cost, fees or ad spend, then check again.</p></details>
+      <details><summary>Is my data sent anywhere?</summary><p>No. Everything runs in your browser. There's no account, no server call. The only place your inputs go is the URL, so you can bookmark or share the scenario.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Seller Margin Calculator</strong> · free tool · © 2026 Kwon Yeong-dol</p>
+    <p>For planning only. Actual payouts vary with seller tier, category, promotions, payout timing and tax treatment. Fee schedules change — confirm rates in your seller center. No liability is accepted for decisions made from these figures.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<div class="mobilebar">
+  <div>
+    <span class="mb-k">Profit per unit</span>
+    <b id="mbProfit">—</b>
+  </div>
+  <a class="mb-btn" href="#resultArea">See results</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ═══════════════════════════════════════════════════════════
+     LINKS — replace these three before you deploy.
+     ═══════════════════════════════════════════════════════════ */
+  var LINKS = {
+    kit: "#",   // e.g. "https://yourname.gumroad.com/l/pdp-profit-kit?utm_source=margin_calc"
+    b2b: "#",   // e.g. "https://your-form-link.com/pdp-audit?utm_source=margin_calc"
+    aff: "#"    // e.g. "https://systeme.io/?sa=sa0000000"
+  };
+
+  /* CORE:START */
+  function toNum(v, d){
+    if (v === null || v === undefined || v === "") return (d === undefined ? 0 : d);
+    var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+    return isFinite(n) ? n : (d === undefined ? 0 : d);
+  }
+  function usd(n){
+    if (n === null || n === undefined || !isFinite(n)) return "—";
+    var neg = n < 0, v = Math.abs(n);
+    var s = v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "−$" : "$") + s;
+  }
+  function usd0(n){
+    if (n === null || n === undefined || !isFinite(n)) return "—";
+    var neg = n < 0, v = Math.round(Math.abs(n));
+    var s = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "−$" : "$") + s;
+  }
+  function num(n, digits){
+    if (n === null || n === undefined || !isFinite(n)) return "—";
+    var d = (digits === undefined) ? 1 : digits;
+    var p = Math.pow(10, d);
+    var s = (Math.round(n * p) / p).toFixed(d);
+    if (d > 0) s = s.replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1");
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function pct(n){ return (n === null || !isFinite(n)) ? "—" : num(n, 1) + "%"; }
+
+  function calcMargin(i){
+    var P = Math.max(0, toNum(i.price));
+    var C = Math.max(0, toNum(i.cost));
+    var S = Math.max(0, toNum(i.ship));
+    var feeRate = Math.min(100, Math.max(0, toNum(i.feeRate)));
+    var feeFixed = Math.max(0, toNum(i.feeFixed));
+    var F = Math.max(0, toNum(i.fulfillment));
+    var rr = Math.min(100, Math.max(0, toNum(i.returnRate))) / 100;
+    var rc = Math.max(0, toNum(i.returnCost));
+    var keep = 1 - rr;
+    var taxRate = Math.min(50, Math.max(0, toNum(i.taxRate)));
+
+    var fee = P * feeRate / 100 + feeFixed;
+    var roas = toNum(i.roas), acos = toNum(i.acos);
+    var adCost;
+    if (i.adMode === "cost") adCost = Math.max(0, toNum(i.adCost));
+    else if (i.adMode === "acos") adCost = P * Math.max(0, acos) / 100;
+    else adCost = roas > 0 ? P / roas : 0;
+
+    var netRev = P * keep;
+    var cogs = C * keep;
+    var feePart = fee * keep;
+    var fulfilPart = F * keep;
+    var returnLoss = rc * rr;
+
+    var contribution = netRev - cogs - feePart - S - fulfilPart - returnLoss;
+    var preTax = contribution - adCost;
+    var taxFactor = taxRate / (100 + taxRate);
+    var tax = taxRate > 0 ? Math.max(0, preTax) * taxFactor : 0;
+    var net = preTax - tax;
+
+    var contributionAfterTax = contribution - (taxRate > 0 ? Math.max(0, contribution) * taxFactor : 0);
+    var marginRate = P > 0 ? net / P * 100 : 0;
+    var bepRoas = contributionAfterTax > 0 ? P / contributionAfterTax : null;
+    var bepAcos = contributionAfterTax > 0 ? contributionAfterTax / P * 100 : null;
+
+    var target = Math.max(0, toNum(i.target));
+    var fixed = Math.max(0, toNum(i.fixed));
+    var units = net > 0 ? Math.ceil((target + fixed) / net) : null;
+
+    var segments = [
+      { key:"refund", label:"Refunds", value:P * rr, color:"#cbd5e1" },
+      { key:"cogs", label:"Product cost", value:cogs, color:"#0f766e" },
+      { key:"fee", label:"Platform fee", value:feePart, color:"#14b8a6" },
+      { key:"ship", label:"Shipping", value:S, color:"#5eead4" },
+      { key:"fulfil", label:"Fulfillment", value:fulfilPart, color:"#22d3ee" },
+      { key:"ret", label:"Returns", value:returnLoss, color:"#f59e0b" },
+      { key:"ad", label:"Ad spend", value:adCost, color:"#6366f1" },
+      { key:"tax", label:"Tax", value:tax, color:"#a78bfa" },
+      { key:"net", label:"Profit", value:net, color:"#0284c7", profit:true }
+    ];
+
+    return {
+      P:P, C:C, S:S, F:F, feeRate:feeRate, feeFixed:feeFixed, fee:fee, adCost:adCost, roas:roas, acos:acos,
+      rr:rr, returnRate:rr*100, rc:rc, returnLoss:returnLoss, keep:keep,
+      netRev:netRev, cogs:cogs, feePart:feePart, fulfilPart:fulfilPart,
+      contribution:contribution, contributionAfterTax:contributionAfterTax,
+      preTax:preTax, tax:tax, taxRate:taxRate, net:net, marginRate:marginRate,
+      bepRoas:bepRoas, bepAcos:bepAcos,
+      target:target, fixed:fixed, units:units,
+      revenueForTarget: units === null ? null : units * P,
+      adForTarget: units === null ? null : units * adCost,
+      segments:segments
+    };
+  }
+
+  function sensitivity(base){
+    var cases = [
+      { label:"Current", mod:{} },
+      { label:"Price +5%", mod:{ price: base.P * 1.05 } },
+      { label:"Price −5%", mod:{ price: base.P * 0.95 } },
+      { label:"Cost +10%", mod:{ cost: base.C * 1.10 } },
+      { label:"Cost −10%", mod:{ cost: base.C * 0.90 } },
+      { label:"Ad spend +50%", mod:{ adCost: base.adCost * 1.5 } }
+    ];
+    var input = {
+      price:base.P, cost:base.C, ship:base.S, feeRate:base.feeRate, feeFixed:base.feeFixed,
+      fulfillment:base.F, returnRate:base.returnRate, returnCost:base.rc,
+      adMode:"cost", adCost:base.adCost, roas:base.roas, acos:base.acos,
+      taxRate:base.taxRate, target:base.target, fixed:base.fixed
+    };
+    return cases.map(function(c){
+      var inp = {};
+      for (var k in input) inp[k] = input[k];
+      for (var m in c.mod) inp[m] = c.mod[m];
+      var r = calcMargin(inp);
+      return { label:c.label, net:r.net, marginRate:r.marginRate, delta:r.net - base.net };
+    });
+  }
+  /* CORE:END */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $("calcForm");
+  var DEFAULTS = { price:39.99, cost:12, ship:4.5, feeRate:15, feeFixed:0, fulfillment:3.5,
+                   returnRate:5, returnCost:6, adMode:"roas", roas:4, acos:25, adCost:8,
+                   target:5000, fixed:200, taxRate:0 };
+  var toastTimer = null;
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+
+  function readState(){
+    var mode = form.querySelector('input[name="adMode"]:checked');
+    return {
+      price:$("price").value, cost:$("cost").value, ship:$("ship").value,
+      feeRate:$("feeRate").value, feeFixed:$("feeFixed").value, fulfillment:$("fulfillment").value,
+      returnRate:$("returnRate").value, returnCost:$("returnCost").value,
+      adMode: mode ? mode.value : "roas", roas:$("roas").value, acos:$("acos").value, adCost:$("adCost").value,
+      taxRate:$("taxRate").value, target:$("target").value, fixed:$("fixed").value
+    };
+  }
+
+  function paint(r){
+    var np = $("netProfit");
+    np.textContent = usd(r.net);
+    np.classList.toggle("is-neg", r.net < 0);
+    var mb = $("mbProfit");
+    if (mb){ mb.textContent = usd(r.net); mb.classList.toggle("is-neg", r.net < 0); }
+
+    var verdict = $("verdict");
+    if (r.P <= 0) verdict.textContent = "Enter a sale price to start.";
+    else if (r.net > 0) verdict.textContent = "You keep " + usd(r.net) + " per unit — " + pct(r.marginRate) + " of the price.";
+    else if (Math.abs(r.net) < 0.005) verdict.textContent = "Right at break-even. Any small cost increase turns this negative.";
+    else verdict.textContent = "At these numbers you lose " + usd(Math.abs(r.net)) + " on every unit sold.";
+
+    var badge = $("badge");
+    badge.classList.remove("warn");
+    if (r.net <= 0){ badge.textContent = "Losing money"; badge.classList.add("warn"); }
+    else if (r.marginRate < 5){ badge.textContent = "Thin margin · under 5%"; badge.classList.add("warn"); }
+    else if (r.marginRate < 15){ badge.textContent = "Watch closely · under 15%"; }
+    else { badge.textContent = "Healthy margin"; }
+
+    var metrics = [
+      { k:"Margin", v:pct(r.marginRate), u:"", s:"of sale price", neg:r.marginRate < 0 },
+      { k:"Break-even ROAS", v:(r.bepRoas === null ? "n/a" : num(r.bepRoas, 2)), u:(r.bepRoas === null ? "" : "×"), s:(r.bepRoas === null ? "ads can't pay back" : "beat this to profit"), neg:r.bepRoas === null },
+      { k:"Units to target", v:(r.units === null ? "—" : num(r.units, 0)), u:(r.units === null ? "" : "/mo"), s:"target " + usd0(r.target), neg:false },
+      { k:"Break-even ACOS", v:(r.bepAcos === null ? "n/a" : num(r.bepAcos, 1)), u:(r.bepAcos === null ? "" : "%"), s:"stay below this", neg:r.bepAcos === null }
+    ];
+    $("metrics").innerHTML = metrics.map(function(m){
+      return '<div class="metric"><span class="k">' + m.k + '</span><span class="v' + (m.neg ? " is-neg" : "") + '">' +
+             m.v + (m.u ? '<span class="u">' + m.u + '</span>' : "") + '</span><small>' + m.s + '</small></div>';
+    }).join("");
+
+    var goalHint = $("goalHint");
+    if (r.units === null){
+      goalHint.textContent = "profit per unit ≤ 0";
+      $("goalBox").innerHTML = '<div class="row head"><span>Not reachable</span><b>—</b></div>' +
+        '<div class="row"><span>Reason</span><b>Profit per unit is $0 or less</b></div>' +
+        '<div class="row"><span>Try first</span><b>Raise price, cut cost or ad spend</b></div>';
+    } else {
+      goalHint.textContent = "target " + usd0(r.target) + " / month";
+      $("goalBox").innerHTML =
+        '<div class="row head"><span>Units needed</span><b>' + num(r.units, 0) + ' / month</b></div>' +
+        '<div class="row"><span>Per day</span><b>' + num(r.units / 30, 1) + ' / day</b></div>' +
+        '<div class="row"><span>Revenue needed</span><b>' + usd0(r.revenueForTarget) + '</b></div>' +
+        '<div class="row"><span>Ad spend needed</span><b>' + usd0(r.adForTarget) + '</b></div>' +
+        '<div class="row"><span>Profit per unit</span><b>' + usd(r.net) + '</b></div>';
+    }
+
+    var scale = r.P > 0 ? r.P : 1;
+    var positive = r.segments.reduce(function(a, s){ return a + Math.max(0, s.value); }, 0);
+    if (positive > scale) scale = positive;
+    $("bar").innerHTML = r.segments.map(function(s){
+      if (Math.abs(s.value) < 0.005) return "";
+      var w = Math.max(0, s.value) / scale * 100;
+      if (w < 0.6) return "";
+      return '<span class="s" style="width:' + w.toFixed(2) + '%;background:' + s.color + '" title="' + s.label + " " + usd(s.value) + '"></span>';
+    }).join("");
+
+    $("legend").innerHTML = r.segments.filter(function(s){ return Math.abs(s.value) >= 0.005; }).map(function(s){
+      var share = r.P > 0 ? s.value / r.P * 100 : 0;
+      return '<div class="' + (s.value < 0 ? "neg" : "") + '"><i style="background:' + s.color + '"></i>' + s.label + ' <b>' + pct(share) + '</b></div>';
+    }).join("");
+
+    var rows = [
+      ["Sale price", r.P, false, true],
+      ["Refunded revenue (−)", -r.P * r.rr, true],
+      ["Product cost (−)", -r.cogs, true],
+      ["Platform fee (−)", -r.feePart, true],
+      ["Shipping (−)", -r.S, true],
+      ["Fulfillment (−)", -r.fulfilPart, true],
+      ["Returns (−)", -r.returnLoss, true],
+      ["Ad spend (−)", -r.adCost, true],
+      ["Tax (−)", -r.tax, true]
+    ];
+    var html = '<thead><tr><th>Line</th><th>Amount</th><th>% of price</th></tr></thead><tbody>';
+    rows.forEach(function(row){
+      var v = row[1], share = r.P > 0 ? v / r.P * 100 : 0;
+      html += '<tr><td' + (row[3] ? ' style="font-weight:800;color:#0f172a"' : '') + '>' + row[0] + '</td><td class="' + (v < 0 ? "neg" : "") + '">' + usd(v) + '</td><td>' + pct(share) + '</td></tr>';
+    });
+    html += '<tr class="total"><td>Profit after tax</td><td class="' + (r.net < 0 ? "neg" : "pos") + '">' + usd(r.net) + '</td><td>' + pct(r.marginRate) + '</td></tr></tbody>';
+    $("detailTable").innerHTML = html;
+
+    var sens = sensitivity(r);
+    var s = '<thead><tr><th>Scenario</th><th>Profit</th><th>Change</th></tr></thead><tbody>';
+    sens.forEach(function(c){
+      var d = c.delta;
+      var dtxt = Math.abs(d) < 0.005 ? "—" : (d > 0 ? "+" : "−") + usd(Math.abs(d));
+      s += '<tr><td' + (c.label === "Current" ? ' style="font-weight:800;color:#0f172a"' : '') + '>' + c.label + '</td>' +
+           '<td class="' + (c.net < 0 ? "neg" : "") + '">' + usd(c.net) + '</td>' +
+           '<td class="' + (d > 0 ? "pos" : (d < 0 ? "neg" : "")) + '">' + (c.label === "Current" ? "base" : dtxt) + '</td></tr>';
+    });
+    $("sensTable").innerHTML = s + "</tbody>";
+  }
+
+  function setAdModeUI(mode){
+    $("roasField").hidden = (mode !== "roas");
+    $("acosField").hidden = (mode !== "acos");
+    $("adCostField").hidden = (mode !== "cost");
+  }
+
+  function syncURL(st){
+    try {
+      var q = new URLSearchParams();
+      q.set("p", st.price); q.set("c", st.cost); q.set("s", st.ship);
+      q.set("f", st.feeRate); q.set("ff", st.feeFixed); q.set("fu", st.fulfillment);
+      q.set("r", st.returnRate); q.set("rc", st.returnCost);
+      q.set("am", st.adMode); q.set("roas", st.roas); q.set("acos", st.acos); q.set("ad", st.adCost);
+      q.set("tx", st.taxRate); q.set("t", st.target); q.set("fx", st.fixed);
+      history.replaceState(null, "", location.pathname + "?" + q.toString());
+    } catch (e) {}
+  }
+
+  function loadURL(){
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    if (!q || !q.has("p")) return;
+    if (q.has("p")) $("price").value = q.get("p");
+    if (q.has("c")) $("cost").value = q.get("c");
+    if (q.has("s")) $("ship").value = q.get("s");
+    if (q.has("f")) $("feeRate").value = q.get("f");
+    if (q.has("ff")) $("feeFixed").value = q.get("ff");
+    if (q.has("fu")) $("fulfillment").value = q.get("fu");
+    if (q.has("r")) $("returnRate").value = q.get("r");
+    if (q.has("rc")) $("returnCost").value = q.get("rc");
+    if (q.has("roas")) $("roas").value = q.get("roas");
+    if (q.has("acos")) $("acos").value = q.get("acos");
+    if (q.has("ad")) $("adCost").value = q.get("ad");
+    if (q.has("tx")) $("taxRate").value = q.get("tx");
+    if (q.has("t")) $("target").value = q.get("t");
+    if (q.has("fx")) $("fixed").value = q.get("fx");
+    if (q.has("am")){
+      var el = form.querySelector('input[name="adMode"][value="' + q.get("am") + '"]');
+      if (el) el.checked = true;
+    }
+  }
+
+  function clearPreset(){
+    var chips = form.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove("is-on");
+  }
+
+  function update(){
+    var st = readState();
+    setAdModeUI(st.adMode);
+    paint(calcMargin(st));
+    syncURL(st);
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("change", function(e){ if (e.target && e.target.name === "adMode") update(); });
+
+  form.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      clearPreset(); chip.classList.add("is-on");
+      $("feeRate").value = chip.getAttribute("data-rate");
+      $("feeFixed").value = chip.getAttribute("data-fixed");
+      $("fulfillment").value = chip.getAttribute("data-fulfil");
+      update();
+    });
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    $("price").value = DEFAULTS.price; $("cost").value = DEFAULTS.cost; $("ship").value = DEFAULTS.ship;
+    $("feeRate").value = DEFAULTS.feeRate; $("feeFixed").value = DEFAULTS.feeFixed;
+    $("fulfillment").value = DEFAULTS.fulfillment;
+    $("returnRate").value = DEFAULTS.returnRate; $("returnCost").value = DEFAULTS.returnCost;
+    $("roas").value = DEFAULTS.roas; $("acos").value = DEFAULTS.acos; $("adCost").value = DEFAULTS.adCost;
+    $("taxRate").value = DEFAULTS.taxRate; $("target").value = DEFAULTS.target; $("fixed").value = DEFAULTS.fixed;
+    form.querySelector('input[name="adMode"][value="roas"]').checked = true;
+    clearPreset(); form.querySelector('.chip[data-rate="15"]').classList.add("is-on");
+    update(); toast("Reset to defaults");
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var r = calcMargin(readState());
+    var lines = [
+      "[Seller Margin Calculator]",
+      "Price " + usd(r.P) + " / cost " + usd(r.C) + " / shipping " + usd(r.S) +
+        " / fee " + num(r.feeRate, 2) + "% + " + usd(r.feeFixed),
+      "Returns " + num(r.returnRate, 1) + "% / ad spend " + usd(r.adCost) + " per order",
+      "→ Profit per unit " + usd(r.net) + " (" + pct(r.marginRate) + ")",
+      "→ Break-even ROAS " + (r.bepRoas === null ? "n/a" : num(r.bepRoas, 2) + "x") +
+        " / ACOS " + (r.bepAcos === null ? "n/a" : num(r.bepAcos, 1) + "%"),
+      "→ Target " + usd0(r.target) + ": " + (r.units === null ? "not reachable" : num(r.units, 0) + " units/month"),
+      location.href
+    ].join("\n");
+    var done = function(){ toast("Copied"); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lines).then(done, function(){ fallbackCopy(lines, done); });
+    } else fallbackCopy(lines, done);
+  });
+
+  function fallbackCopy(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { toast("Copy blocked by browser"); }
+    document.body.removeChild(ta);
+  }
+
+  ["kit","b2b","aff"].forEach(function(k){
+    var el = document.querySelector('[data-link="' + k + '"]');
+    if (el && LINKS[k] && LINKS[k] !== "#") el.setAttribute("href", LINKS[k]);
+    if (el && (!LINKS[k] || LINKS[k] === "#")){
+      el.addEventListener("click", function(ev){ ev.preventDefault(); toast("Link coming soon"); });
+    }
+  });
+
+  loadURL();
+  var am = form.querySelector('input[name="adMode"]:checked');
+  setAdModeUI(am ? am.value : "roas");
+  update();
+})();
+</script>
+</body>
+</html>

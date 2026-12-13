@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Pop Comeback, Photocard &amp; Concert Prep Tracker</title>
+<meta name="description" content="A free fan tool: comeback countdown, photocard collection progress and a concert packing checklist. Your data stays in your browser.">
+<style>
+  :root{
+    --accent:#6B4E9B;
+    --accent-soft:#B9A7D6;
+    --ink:#14131a;
+    --paper:#fbf9ff;
+    --card:#ffffff;
+    --line:#e6e1f0;
+    --muted:#6d6879;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+  header.hero{
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-soft) 100%);
+    color:#fff;padding:34px 0 26px;margin-bottom:22px;
+  }
+  header.hero .wrap{padding-bottom:0}
+  .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+  h1{font-size:27px;line-height:1.2;margin:8px 0 6px;font-weight:800}
+  .sub{font-size:13.5px;opacity:.92;margin:0 0 18px;max-width:56ch}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .controls label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  select,input[type=text],input[type=number],input[type=datetime-local],input[type=date]{
+    font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);min-width:0;
+  }
+  header.hero select,header.hero input[type=color]{
+    border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;
+  }
+  header.hero select option{color:#14131a}
+  input[type=color]{width:42px;height:36px;padding:2px;border-radius:10px;background:#fff}
+  .section{margin:0 0 26px}
+  .section h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;color:var(--accent)}
+  .section p.lede{font-size:13.5px;color:var(--muted);margin:0 0 14px;max-width:62ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card + .card{margin-top:12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row > .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .grow{flex:1 1 180px}
+  button{
+    font:inherit;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;
+    border:1px solid var(--accent);background:var(--accent);color:#fff;padding:9px 14px;
+  }
+  button.ghost{background:#fff;color:var(--accent)}
+  button.tiny{font-size:12px;padding:5px 9px;border-radius:8px}
+  button.link{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:4px}
+  .count{font-variant-numeric:tabular-nums;font-weight:800;font-size:34px;letter-spacing:-.02em;margin:4px 0 0}
+  .count small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .event{display:flex;justify-content:space-between;gap:10px;align-items:center;
+    border-top:1px solid var(--line);padding:10px 0;font-size:13.5px}
+  .event:first-child{border-top:0}
+  .event .when{color:var(--muted);font-size:12px}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+  .member{display:grid;grid-template-columns:96px 1fr 76px 76px 32px;gap:8px;align-items:center;padding:7px 0}
+  .member .nm{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .member input{padding:6px 8px;font-size:13px;text-align:center}
+  .pct{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .overall{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px;font-size:13px}
+  .overall b{font-size:19px}
+  .checkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:14px}
+  .checkgroup h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .chk{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:13.5px;cursor:pointer}
+  .chk input{margin:3px 0 0;accent-color:var(--accent)}
+  .chk.done span{text-decoration:line-through;color:var(--muted)}
+  .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .offer{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:14px;text-decoration:none;color:inherit}
+  .offer:hover{border-color:var(--accent)}
+  .offer .tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .offer strong{font-size:14.5px}
+  .offer span.desc{font-size:12.5px;color:var(--muted)}
+  .offer .price{font-size:12px;font-weight:700;color:var(--ink);margin-top:4px}
+  .disc{font-size:11.5px;color:var(--muted);margin-top:10px}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:11.5px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+    background:#14131a;color:#fff;font-size:12.5px;padding:9px 14px;border-radius:99px;opacity:0;
+    transition:opacity .2s,transform .2s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .empty{font-size:13px;color:var(--muted);padding:6px 0}
+  @media (max-width:520px){
+    .member{grid-template-columns:72px 1fr 62px 62px 28px;gap:6px}
+    h1{font-size:23px}
+  }
+  @media print{header.hero{background:#fff;color:#000}button{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Free fan tool · nothing leaves your browser</div>
+    <h1>Comeback, photocard &amp; concert prep — in one screen</h1>
+    <p class="sub">Set your group and your bias, count down to the next comeback, track which photocards you still need, and pack for the show without forgetting the lightstick batteries.</p>
+    <div class="controls">
+      <label for="groupSel">Group</label>
+      <select id="groupSel" aria-label="Choose your group"></select>
+      <label for="biasInput">Bias</label>
+      <input id="biasInput" type="text" placeholder="e.g. Jimin" maxlength="24" aria-label="Bias name">
+      <label for="accentPick">Theme</label>
+      <input id="accentPick" type="color" value="#6B4E9B" aria-label="Theme colour">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="comebackSec">
+    <h2>Comeback countdown</h2>
+    <p class="lede">Add the next release with its date and time in your own timezone. The timer runs locally, so it works offline.</p>
+    <div class="card">
+      <div class="row">
+        <div class="field grow">
+          <label for="cbTitle">Release</label>
+          <input id="cbTitle" type="text" placeholder="Single · title track · anniversary" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="cbWhen">Date &amp; time</label>
+          <input id="cbWhen" type="datetime-local">
+        </div>
+        <button id="cbAdd" type="button">Add</button>
+      </div>
+      <div id="cbNext" style="margin-top:16px"></div>
+      <div id="cbList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section class="section" id="pocaSec">
+    <h2>Photocard collection</h2>
+    <p class="lede">Count what you own against what exists. Percentages are per member and overall — the honest number, not the hopeful one.</p>
+    <div class="card">
+      <div id="memberList"></div>
+      <div class="overall"><span>Collection complete</span><b id="overallPct">0%</b></div>
+      <div class="bar" aria-hidden="true"><i id="overallBar"></i></div>
+      <div class="row" style="margin-top:14px">
+        <div class="field grow">
+          <label for="newMember">Add a member</label>
+          <input id="newMember" type="text" placeholder="Name" maxlength="20">
+        </div>
+        <button id="addMember" class="ghost" type="button">Add</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prepSec">
+    <h2>Concert &amp; trip checklist</h2>
+    <p class="lede">The list that saves the trip: documents first, then tech, money, fan gear and health. Tick as you pack — it is saved as you go.</p>
+    <div class="card">
+      <div class="overall"><span>Packed</span><b id="prepPct">0%</b></div>
+      <div class="bar" aria-hidden="true"><i id="prepBar"></i></div>
+      <div class="checkgrid" id="checkGrid" style="margin-top:16px"></div>
+      <div class="row" style="margin-top:14px">
+        <div class="field grow">
+          <label for="newItem">Add your own item</label>
+          <input id="newItem" type="text" placeholder="e.g. fan-letter envelope" maxlength="60">
+        </div>
+        <button id="addItem" class="ghost" type="button">Add</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shopSec">
+    <h2>Trip toolkit</h2>
+    <p class="lede">Everything else the trip needs. Two of these are ours; the rest are partner links, and the price you pay is the same either way.</p>
+    <div class="shop">
+      <a class="offer" data-aff="guide" href="https://gumroad.com/l/seoul-busan-kpop-pilgrimage" target="_blank" rel="noopener sponsored">
+        <span class="tag">Our guide</span>
+        <strong>Seoul &amp; Busan: The K-Pop Pilgrimage</strong>
+        <span class="desc">42 verified places, station exits, opening days, and the two venues that have already closed.</span>
+        <span class="price">$19 · instant PDF</span>
+      </a>
+      <a class="offer" data-aff="klook-dance" href="https://www.klook.com/en-US/search/?query=kpop%20dance%20class" target="_blank" rel="noopener sponsored">
+        <span class="tag">Klook</span>
+        <strong>K-pop dance class in Seoul</strong>
+        <span class="desc">Learn a chorus in two hours, in English, in Hongdae or Gangnam.</span>
+        <span class="price">from ₩35,000</span>
+      </a>
+      <a class="offer" data-aff="gyg-hanbok" href="https://www.getyourguide.com/s/?q=seoul%20hanbok" target="_blank" rel="noopener sponsored">
+        <span class="tag">GetYourGuide</span>
+        <strong>Hanbok rental &amp; palace day</strong>
+        <span class="desc">Hanbok wearers enter Gyeongbokgung free — the photo costs less than the ticket.</span>
+        <span class="price">from ₩15,000</span>
+      </a>
+      <a class="offer" data-aff="weverse" href="https://shop.weverse.io/en" target="_blank" rel="noopener">
+        <span class="tag">Official</span>
+        <strong>Weverse Shop</strong>
+        <span class="desc">Albums, lightsticks and official merch — the only place an "official" claim is true.</span>
+        <span class="price">official store</span>
+      </a>
+      <a class="offer" data-aff="amazon" href="https://www.amazon.com/s?k=kpop+album" target="_blank" rel="noopener sponsored">
+        <span class="tag">Amazon</span>
+        <strong>Albums, sleeves &amp; binders</strong>
+        <span class="desc">Photocard sleeves, a binder that fits A5 pages, and the album you missed.</span>
+        <span class="price">check price</span>
+      </a>
+    </div>
+    <p class="disc">Disclosure: the guide is our own product. Klook, GetYourGuide and Amazon links are affiliate links — if you book or buy through them, we may earn a commission at no extra cost to you. The Amazon link carries no tracking tag in this prototype; add your own Associates tag before publishing. Weverse Shop is linked without any affiliate arrangement, because it should be.</p>
+  </section>
+
+  <footer>
+    <p><strong>Your data.</strong> Everything you type is stored in this browser only (localStorage). No account, no server, no analytics.</p>
+    <p style="margin-top:8px"><button class="link" id="exportBtn" type="button">Export my data</button> ·
+      <button class="link" id="resetBtn" type="button">Reset everything</button></p>
+    <p style="margin-top:10px">Not affiliated with, endorsed by or licensed by HYBE, Source Music, YG Entertainment, BTS, BLACKPINK, LE SSERAFIM or any label. Group names are used descriptively; colours are chosen by you.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORE_KEY = "idolpick.tracker.v1";
+
+  var GROUPS = [
+    { id: "bts",  name: "BTS",          accent: "#6B4E9B", members: ["RM", "Jin", "Suga", "J-Hope", "Jimin", "V", "Jungkook"] },
+    { id: "bp",   name: "BLACKPINK",    accent: "#C2185B", members: ["Jisoo", "Jennie", "Rosé", "Lisa"] },
+    { id: "lsrf", name: "LE SSERAFIM",  accent: "#1E4BD8", members: ["Chaewon", "Sakura", "Yunjin", "Kazuha", "Eunchae"] },
+    { id: "mine", name: "My group",     accent: "#2E7D6B", members: ["Bias"] }
+  ];
+
+  var CHECK = [
+    { group: "Documents", items: ["Passport (6+ months validity)", "Visa / K-ETA if required", "Flight and KTX tickets", "Concert ticket (screenshot + app)", "Hotel confirmation"] },
+    { group: "Tech",      items: ["Power bank (charged)", "Adapter — Korea uses Type C/F", "eSIM installed before landing", "Camera + spare battery", "Charging cable"] },
+    { group: "Money",     items: ["T-money card", "₩100,000 cash for small shops", "Card with no FX fee", "Receipts folder for tax refund"] },
+    { group: "Fan gear",  items: ["Lightstick + spare batteries", "Photocard sleeves", "Banner / slogan", "Bias-coloured outfit"] },
+    { group: "Health",    items: ["Masks", "Pain relief", "Reusable water bottle", "Snacks for the queue"] }
+  ];
+
+  function slug(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  var DEFAULTS = {
+    groupId: "bts",
+    bias: "",
+    accent: "#6B4E9B",
+    comebacks: [],
+    members: null,
+    checks: {},
+    custom: []
+  };
+
+  function defaultMembers(groupId) {
+    var g = findGroup(groupId);
+    return g.members.map(function (m) { return { name: m, owned: 0, total: 0 }; });
+  }
+
+  function findGroup(id) {
+    for (var i = 0; i < GROUPS.length; i++) { if (GROUPS[i].id === id) { return GROUPS[i]; } }
+    return GROUPS[0];
+  }
+
+  var state = null;
+
+  function load() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(STORE_KEY); } catch (e) { raw = null; }
+    var s = null;
+    if (raw) { try { s = JSON.parse(raw); } catch (e) { s = null; } }
+    if (!s || typeof s !== "object") { s = {}; }
+    var out = {
+      groupId: typeof s.groupId === "string" ? s.groupId : DEFAULTS.groupId,
+      bias: typeof s.bias === "string" ? s.bias : DEFAULTS.bias,
+      accent: typeof s.accent === "string" ? s.accent : DEFAULTS.accent,
+      comebacks: Array.isArray(s.comebacks) ? s.comebacks.filter(isEvent) : [],
+      members: Array.isArray(s.members) && s.members.length ? s.members.filter(isMember) : defaultMembers(s.groupId || DEFAULTS.groupId),
+      checks: (s.checks && typeof s.checks === "object") ? s.checks : {},
+      custom: Array.isArray(s.custom) ? s.custom.filter(function (x) { return typeof x === "string" && x; }) : []
+    };
+    if (!out.members.length) { out.members = defaultMembers(out.groupId); }
+    return out;
+  }
+
+  function isEvent(e) {
+    return e && typeof e.title === "string" && typeof e.when === "string" && !isNaN(new Date(e.when).getTime());
+  }
+  function isMember(m) {
+    if (!m || typeof m.name !== "string" || !m.name) { return false; }
+    m.owned = clampInt(m.owned, 0, 9999);
+    m.total = clampInt(m.total, 0, 9999);
+    return true;
+  }
+  function clampInt(v, lo, hi) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) { n = lo; }
+    if (n < lo) { n = lo; }
+    if (n > hi) { n = hi; }
+    return n;
+  }
+
+  function save() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast("Saved for this session only — storage is blocked."); }
+  }
+
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) { return; }
+    t.textContent = msg;
+    t.className = "toast show";
+    window.setTimeout(function () { t.className = "toast"; }, 1900);
+  }
+
+  // ---------- pure helpers (tested) ----------
+  function splitDuration(ms) {
+    if (ms < 0) { ms = 0; }
+    var total = Math.floor(ms / 1000);
+    var d = Math.floor(total / 86400);
+    var h = Math.floor((total % 86400) / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    return { days: d, hours: h, minutes: m, seconds: s, total: total };
+  }
+
+  function pct(owned, total) {
+    if (!total || total <= 0) { return 0; }
+    var p = (owned / total) * 100;
+    if (p > 100) { p = 100; }
+    if (p < 0) { p = 0; }
+    return Math.round(p);
+  }
+
+  function overallMembers(members) {
+    var o = 0, t = 0;
+    for (var i = 0; i < members.length; i++) { o += members[i].owned; t += members[i].total; }
+    return { owned: o, total: t, percent: pct(o, t) };
+  }
+
+  function nextEvent(comebacks, now) {
+    var best = null;
+    for (var i = 0; i < comebacks.length; i++) {
+      var when = new Date(comebacks[i].when).getTime();
+      if (when >= now && (best === null || when < new Date(best.when).getTime())) { best = comebacks[i]; }
+    }
+    return best;
+  }
+
+  function formatWhen(isoString) {
+    var d = new Date(isoString);
+    if (isNaN(d.getTime())) { return "—"; }
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var hh = d.getHours(), mm = d.getMinutes();
+    var ap = hh < 12 ? "AM" : "PM";
+    var h12 = hh % 12; if (h12 === 0) { h12 = 12; }
+    return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + " · " +
+      h12 + ":" + (mm < 10 ? "0" + mm : mm) + " " + ap;
+  }
+
+  function checklistTotals(stateObj) {
+    var total = 0, done = 0;
+    for (var g = 0; g < CHECK.length; g++) {
+      for (var i = 0; i < CHECK[g].items.length; i++) {
+        total++;
+        if (stateObj.checks[slug(CHECK[g].items[i])]) { done++; }
+      }
+    }
+    for (var c = 0; c < stateObj.custom.length; c++) {
+      total++;
+      if (stateObj.checks["custom:" + slug(stateObj.custom[c])]) { done++; }
+    }
+    return { done: done, total: total, percent: pct(done, total) };
+  }
+
+  // ---------- DOM ----------
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text !== undefined && text !== null) { n.textContent = String(text); }
+    return n;
+  }
+
+  function applyTheme() {
+    var g = findGroup(state.groupId);
+    var accent = state.accent || g.accent;
+    document.documentElement.style.setProperty("--accent", accent);
+    document.documentElement.style.setProperty("--accent-soft", shade(accent, 0.55));
+    var pick = document.getElementById("accentPick");
+    if (pick && /^#[0-9a-fA-F]{6}$/.test(accent)) { pick.value = accent; }
+  }
+
+  function shade(hex, amount) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex)) { return "#cccccc"; }
+    var r = parseInt(hex.substr(1, 2), 16), g = parseInt(hex.substr(3, 2), 16), b = parseInt(hex.substr(5, 2), 16);
+    r = Math.round(r + (255 - r) * amount);
+    g = Math.round(g + (255 - g) * amount);
+    b = Math.round(b + (255 - b) * amount);
+    return "#" + [r, g, b].map(function (v) { var h = v.toString(16); return h.length === 1 ? "0" + h : h; }).join("");
+  }
+
+  function renderGroups() {
+    var sel = document.getElementById("groupSel");
+    sel.textContent = "";
+    for (var i = 0; i < GROUPS.length; i++) {
+      var o = el("option", null, GROUPS[i].name);
+      o.value = GROUPS[i].id;
+      sel.appendChild(o);
+    }
+    sel.value = state.groupId;
+  }
+
+  function renderNext() {
+    var box = document.getElementById("cbNext");
+    box.textContent = "";
+    var nxt = nextEvent(state.comebacks, Date.now());
+    if (!nxt) {
+      box.appendChild(el("div", "empty", "No upcoming release yet. Add one above — the countdown starts the moment you save it."));
+      return;
+    }
+    var d = splitDuration(new Date(nxt.when).getTime() - Date.now());
+    var big = el("div", "count");
+    big.appendChild(document.createTextNode(d.days + " days " + d.hours + "h " + d.minutes + "m"));
+    var small = el("small", null, "  ·  " + nxt.title + "  ·  " + formatWhen(nxt.when));
+    big.appendChild(small);
+    box.appendChild(big);
+  }
+
+  function renderList() {
+    var list = document.getElementById("cbList");
+    list.textContent = "";
+    var sorted = state.comebacks.slice().sort(function (a, b) { return new Date(a.when) - new Date(b.when); });
+    if (!sorted.length) { return; }
+    for (var i = 0; i < sorted.length; i++) {
+      (function (ev) {
+        var row = el("div", "event");
+        var left = el("div");
+        left.appendChild(el("div", null, ev.title));
+        left.appendChild(el("div", "when", formatWhen(ev.when)));
+        var del = el("button", "tiny ghost", "Remove");
+        del.type = "button";
+        del.addEventListener("click", function () {
+          state.comebacks = state.comebacks.filter(function (x) { return !(x.title === ev.title && x.when === ev.when); });
+          save(); renderNext(); renderList();
+        });
+        row.appendChild(left); row.appendChild(del);
+        list.appendChild(row);
+      })(sorted[i]);
+    }
+  }
+
+  function renderMembers() {
+    var box = document.getElementById("memberList");
+    box.textContent = "";
+    for (var i = 0; i < state.members.length; i++) {
+      (function (m, idx) {
+        var row = el("div", "member");
+        row.appendChild(el("div", "nm", m.name));
+        var barWrap = el("div", "bar");
+        var fill = el("i");
+        fill.style.width = pct(m.owned, m.total) + "%";
+        barWrap.appendChild(fill);
+        row.appendChild(barWrap);
+        var owned = el("input");
+        owned.type = "number"; owned.min = "0"; owned.max = "9999"; owned.value = String(m.owned);
+        owned.setAttribute("aria-label", m.name + " owned");
+        var total = el("input");
+        total.type = "number"; total.min = "0"; total.max = "9999"; total.value = String(m.total);
+        total.setAttribute("aria-label", m.name + " total available");
+        owned.addEventListener("input", function () {
+          state.members[idx].owned = clampInt(owned.value, 0, 9999); save(); renderMembers();
+        });
+        total.addEventListener("input", function () {
+          state.members[idx].total = clampInt(total.value, 0, 9999); save(); renderMembers();
+        });
+        row.appendChild(owned); row.appendChild(total);
+        var rm = el("button", "tiny ghost", "×");
+        rm.type = "button";
+        rm.setAttribute("aria-label", "Remove " + m.name);
+        rm.addEventListener("click", function () {
+          state.members.splice(idx, 1); save(); renderMembers();
+        });
+        row.appendChild(rm);
+        box.appendChild(row);
+      })(state.members[i], i);
+    }
+    if (!state.members.length) { box.appendChild(el("div", "empty", "No members yet — add one below.")); }
+    var sum = overallMembers(state.members);
+    document.getElementById("overallPct").textContent = sum.percent + "%";
+    document.getElementById("overallBar").style.width = sum.percent + "%";
+  }
+
+  function renderChecks() {
+    var grid = document.getElementById("checkGrid");
+    grid.textContent = "";
+    var groups = CHECK.slice();
+    if (state.custom.length) { groups = groups.concat([{ group: "Your own", items: state.custom, isCustom: true }]); }
+    for (var g = 0; g < groups.length; g++) {
+      var wrap = el("div", "checkgroup");
+      wrap.appendChild(el("h3", null, groups[g].group));
+      for (var i = 0; i < groups[g].items.length; i++) {
+        (function (label, isCustom) {
+          var key = isCustom ? "custom:" + slug(label) : slug(label);
+          var lab = el("label", "chk");
+          var cb = el("input");
+          cb.type = "checkbox";
+          cb.checked = !!state.checks[key];
+          if (state.checks[key]) { lab.className = "chk done"; }
+          cb.addEventListener("change", function () {
+            state.checks[key] = cb.checked;
+            lab.className = cb.checked ? "chk done" : "chk";
+            save(); renderPrepProgress();
+          });
+          lab.appendChild(cb);
+          lab.appendChild(el("span", null, label));
+          wrap.appendChild(lab);
+        })(groups[g].items[i], !!groups[g].isCustom);
+      }
+      grid.appendChild(wrap);
+    }
+    renderPrepProgress();
+  }
+
+  function renderPrepProgress() {
+    var t = checklistTotals(state);
+    document.getElementById("prepPct").textContent = t.percent + "%";
+    document.getElementById("prepBar").style.width = t.percent + "%";
+  }
+
+  function bind() {
+    var sel = document.getElementById("groupSel");
+    sel.addEventListener("change", function () {
+      state.groupId = sel.value;
+      state.members = defaultMembers(sel.value);
+      state.accent = findGroup(sel.value).accent;
+      applyTheme(); save(); renderMembers();
+    });
+
+    var bias = document.getElementById("biasInput");
+    bias.value = state.bias;
+    bias.addEventListener("input", function () { state.bias = bias.value.slice(0, 24); save(); });
+
+    var pick = document.getElementById("accentPick");
+    pick.addEventListener("input", function () { state.accent = pick.value; applyTheme(); save(); });
+
+    document.getElementById("cbAdd").addEventListener("click", function () {
+      var title = document.getElementById("cbTitle").value.trim();
+      var when = document.getElementById("cbWhen").value;
+      if (!title || !when) { toast("Give it a name and a date first."); return; }
+      if (isNaN(new Date(when).getTime())) { toast("That date did not parse — try again."); return; }
+      state.comebacks.push({ title: title.slice(0, 60), when: when });
+      save();
+      document.getElementById("cbTitle").value = "";
+      renderNext(); renderList(); toast("Added.");
+    });
+
+    document.getElementById("addMember").addEventListener("click", function () {
+      var inp = document.getElementById("newMember");
+      var name = inp.value.trim();
+      if (!name) { return; }
+      if (state.members.length >= 20) { toast("Twenty members is plenty."); return; }
+      state.members.push({ name: name.slice(0, 20), owned: 0, total: 0 });
+      inp.value = ""; save(); renderMembers();
+    });
+
+    document.getElementById("addItem").addEventListener("click", function () {
+      var inp = document.getElementById("newItem");
+      var item = inp.value.trim();
+      if (!item) { return; }
+      if (state.custom.indexOf(item) !== -1) { toast("Already on the list."); return; }
+      state.custom.push(item.slice(0, 60));
+      inp.value = ""; save(); renderChecks();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", function () {
+      var data = JSON.stringify(state, null, 2);
+      var blob = new Blob([data], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "idol-pick-tracker.json";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      if (!window.confirm("Erase the countdowns, photocard counts and checklist on this browser?")) { return; }
+      state = {
+        groupId: DEFAULTS.groupId, bias: "", accent: findGroup(DEFAULTS.groupId).accent,
+        comebacks: [], members: defaultMembers(DEFAULTS.groupId), checks: {}, custom: []
+      };
+      save(); boot();
+    });
+  }
+
+  function boot() {
+    renderGroups();
+    applyTheme();
+    document.getElementById("biasInput").value = state.bias;
+    renderNext(); renderList(); renderMembers(); renderChecks();
+  }
+
+  function init() {
+    state = load();
+    bind();
+    boot();
+    window.setInterval(function () { if (document.getElementById("cbNext")) { renderNext(); } }, 30000);
+    window.addEventListener("storage", function (e) {
+      if (e && e.key === STORE_KEY) { state = load(); boot(); }
+    });
+  }
+
+  // expose pure helpers for tests without touching the DOM
+  var API = {
+    splitDuration: splitDuration, pct: pct, overallMembers: overallMembers, nextEvent: nextEvent,
+    checklistTotals: checklistTotals, slug: slug, clampInt: clampInt, shade: shade,
+    formatWhen: formatWhen, CHECK: CHECK, DEFAULTS: DEFAULTS, defaultMembers: defaultMembers
+  };
+  if (typeof module !== "undefined" && module.exports) { module.exports = API; }
+  if (typeof window !== "undefined") { window.FanTracker = API; }
+
+  if (typeof window !== "undefined" && window.document && document.getElementById("groupSel")) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  }
+})();
+</script>
+</body>
+</html>

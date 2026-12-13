@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 상세페이지 X-Ray · 마진 X-Ray — 내 상세페이지, 어디서 새고 있는지 30초 진단 (무료 스캔)</title>
+<meta name="description" content="상품명·가격·원가·상세페이지 카피를 붙여넣으면 12블록 전환 진단으로 수익 누수 Top 5, 전환 점수, 자동 리라이팅 훅, 월 추가 순이익까지 바로 나옵니다. 스마트스토어·쿠팡 셀러용 AI 상세페이지 진단 SaaS 무료 스캔.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Cpath d='M8 16.5l5 5L24 10.5' stroke='%23ffffff' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- 배포 후 아래 두 줄의 주소를 실제 도메인으로 바꾸고 주석을 해제하세요
+<link rel="canonical" href="https://YOUR-DOMAIN/">
+<meta property="og:url" content="https://YOUR-DOMAIN/">
+-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 상세페이지 X-Ray — 30초 수익 누수 진단 (무료)">
+<meta property="og:description" content="내 상세페이지, 어디서 새고 있나? 12블록 전환 진단 + 마진 시뮬레이션으로 수익 누수 Top 5와 월 추가 순이익을 바로 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI 상세페이지 X-Ray",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "상품 정보와 상세페이지 카피를 붙여넣으면 12블록 전환 진단으로 수익 누수, 전환 점수, 자동 리라이팅, 예상 월 추가 순이익을 계산하는 셀러용 AI 진단 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#0b1220; --body:#334155; --muted:#64748b; --faint:#94a3b8;
+    --line:#e2e8f0; --line-2:#d7dee8; --bg:#f7f7fb; --card:#ffffff;
+    --accent:#4f46e5; --accent-dark:#4338ca; --accent-soft:#eef2ff;
+    --good:#0d9488; --good-soft:#ecfdf5;
+    --danger:#dc2626; --danger-soft:#fef2f2;
+    --amber:#b45309; --amber-soft:#fffbeb;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 16px 34px -24px rgba(15,23,42,.4);
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--body); background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:460px; z-index:-1;
+    background:radial-gradient(120% 100% at 50% 0%, #ffffff 0%, #f2f2fb 55%, var(--bg) 100%);
+    border-bottom:1px solid rgba(226,232,240,.7);
+  }
+  a{color:var(--accent-dark); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:18px 0 6px; gap:10px}
+  .brand{display:inline-flex; align-items:center; gap:9px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .brand svg{width:26px; height:26px; flex:0 0 auto}
+  .brand small{font-weight:600; color:var(--faint); font-size:12px; letter-spacing:0; padding-left:2px}
+  .top-note{font-size:12.5px; color:var(--muted); font-weight:600; text-align:right}
+  .hero{padding:26px 0 20px}
+  .hero h1{
+    margin:0 0 10px; color:var(--ink); font-size:clamp(1.7rem,4.3vw,2.55rem);
+    line-height:1.25; letter-spacing:-.03em; font-weight:800; max-width:20em;
+  }
+  .hero h1 em{font-style:normal; color:var(--accent-dark)}
+  .hero p{margin:0; color:var(--muted); font-size:clamp(.95rem,1.6vw,1.05rem); max-width:46em}
+  .hero p strong{color:var(--ink)}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px}
+  .chips span{
+    font-size:12px; font-weight:700; color:var(--accent-dark); background:#ffffff;
+    border:1px solid #dcdffa; border-radius:999px; padding:4px 10px;
+  }
+  .layout{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); gap:18px; align-items:start; padding-bottom:8px}
+  @media (max-width:960px){ .layout{grid-template-columns:1fr} }
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
+  .panel + .panel{margin-top:14px}
+  .panel-title{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 4px}
+  .panel-title h2{margin:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .panel-title .hint{font-size:11.5px; color:var(--faint); font-weight:600}
+  .group{border:0; padding:0; margin:18px 0 0}
+  .group:first-of-type{margin-top:10px}
+  .group legend{
+    display:flex; align-items:center; gap:7px; padding:0; margin-bottom:10px;
+    font-size:11.5px; font-weight:800; color:var(--accent-dark); letter-spacing:.06em; text-transform:uppercase;
+  }
+  .group legend .n{
+    display:inline-grid; place-items:center; width:18px; height:18px; border-radius:6px;
+    background:var(--accent-soft); color:var(--accent-dark); font-size:11px; letter-spacing:0;
+  }
+  .field{margin-bottom:11px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:13px; font-weight:700; color:var(--ink); margin-bottom:5px}
+  .field label .opt{font-size:11px; font-weight:600; color:var(--faint); font-weight:600; text-align:right}
+  .input-row{position:relative}
+  input[type=number], input[type=text], input[type=email], textarea, select{
+    width:100%; padding:11px 12px; border:1px solid var(--line-2); border-radius:11px;
+    background:#fff; color:var(--ink); font-size:15px; font-weight:600; font-family:inherit;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=number]{font-variant-numeric:tabular-nums; padding-right:38px; appearance:textfield; -moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  input:focus{outline:0; border-color:var(--accent); box-shadow:0 0 0 3px rgba(79,70,229,.14)}
+  .input-row .unit{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:700; color:var(--faint); pointer-events:none}
+  textarea{min-height:150px; resize:vertical; line-height:1.6; font-weight:500; font-size:13.5px}
+  .presets{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 11px}
+  .chip{
+    appearance:none; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; color:#475569;
+    background:#fff; border:1px solid #dfe5ec; border-radius:999px; padding:6px 11px; transition:.15s;
+  }
+  .chip:hover{border-color:#b9c6d6; color:var(--ink)}
+  .chip.is-on{background:var(--accent-soft); border-color:#c1cdfc; color:var(--accent-dark)}
+  .chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .seg{display:inline-flex; padding:3px; background:#f1f5f9; border-radius:10px; gap:3px; margin-bottom:10px}
+  .seg label{position:relative; margin:0; cursor:pointer}
+  .seg input{position:absolute; opacity:0; pointer-events:none}
+  .seg span{display:block; padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:700; color:#64748b}
+  .seg input:checked + span{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  .seg input:focus-visible + span{outline:2px solid var(--accent); outline-offset:1px}
+  .actions{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap}
+  .btn{
+    appearance:none; cursor:pointer; font-family:inherit; font-size:13px; font-weight:800; border-radius:11px;
+    padding:10px 14px; border:1px solid var(--line-2); background:#fff; color:var(--ink); transition:.15s; display:inline-block;
+  }
+  .btn:hover{background:#f8fafc; text-decoration:none}
+  .btn.primary{background:var(--accent-dark); border-color:var(--accent-dark); color:#fff}
+  .btn.primary:hover{background:#3730a3}
+  .btn.big{font-size:14.5px; padding:13px 20px; border-radius:13px}
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .result{position:sticky; top:14px}
+  @media (max-width:960px){ .result{position:static} }
+  .score-card{
+    background:linear-gradient(140deg,#4338ca 0%,#4f46e5 55%,#6d28d9 100%);
+    border-radius:var(--radius); padding:20px; color:#eef2ff; box-shadow:0 18px 40px -26px rgba(67,56,202,.9);
+    position:relative; overflow:hidden;
+  }
+  .score-card::after{content:""; position:absolute; right:-40px; top:-60px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.07)}
+  .score-card .eyebrow{margin:0 0 8px; font-size:11.5px; font-weight:800; letter-spacing:.08em; color:#c7d2fe; text-transform:uppercase}
+  .score-line{display:flex; align-items:center; gap:18px}
+  .score-num{font-size:clamp(2.6rem,7vw,3.4rem); line-height:1; font-weight:800; letter-spacing:-.03em; color:#fff; font-variant-numeric:tabular-nums}
+  .score-grade{display:inline-block; margin-top:8px; font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 11px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); color:#fff}
+  .score-grade.warn{background:rgba(254,202,202,.18); border-color:rgba(254,202,202,.4); color:#fecaca}
+  .score-bar{flex:1}
+  .score-bar .track{height:10px; border-radius:999px; background:rgba(255,255,255,.2); overflow:hidden}
+  .score-bar .fill{height:100%; border-radius:999px; background:#fff; transition:width .4s ease}
+  .score-bar .cap{display:flex; justify-content:space-between; font-size:10.5px; font-weight:700; color:#c7d2fe; margin-top:5px}
+  .lift{margin:14px 0 0; padding:11px 13px; border-radius:12px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); font-size:13px; font-weight:700; line-height:1.55}
+  .lift b{color:#fff; font-variant-numeric:tabular-nums}
+  .panel + .panel, .metrics + .panel{margin-top:14px}
+  .leaks{display:grid; gap:9px}
+  .leak{
+    display:flex; gap:11px; padding:12px 13px; background:#fff; border:1px solid var(--line);
+    border-radius:13px; align-items:flex-start;
+  }
+  .leak .rank{
+    flex:0 0 auto; display:inline-grid; place-items:center; width:24px; height:24px; border-radius:8px;
+    background:var(--danger-soft); color:var(--danger); font-weight:800; font-size:12px; margin-top:1px;
+  }
+  .leak h4{margin:0 0 3px; font-size:13px; color:var(--ink); font-weight:800}
+  .leak h4 .sev{font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; margin-left:6px; vertical-align:1px}
+  .sev.high{background:var(--danger-soft); color:var(--danger)}
+  .sev.mid{background:var(--amber-soft); color:var(--amber)}
+  .leak p{margin:0; font-size:12.3px; color:var(--muted); line-height:1.6}
+  .leak p b{color:var(--ink)}
+  .blockmap{display:grid; grid-template-columns:repeat(4,1fr); gap:7px}
+  @media (max-width:560px){ .blockmap{grid-template-columns:repeat(3,1fr)} }
+  .bm{
+    border:1px solid var(--line); border-radius:11px; padding:8px 6px 7px; text-align:center; background:#fff;
+  }
+  .bm .bn{display:block; font-size:10px; font-weight:800; color:var(--faint); letter-spacing:.04em}
+  .bm .bt{display:block; font-size:11.5px; font-weight:800; color:var(--ink); margin-top:1px}
+  .bm .bs{display:block; font-size:12.5px; font-weight:800; margin-top:3px; font-variant-numeric:tabular-nums}
+  .bm.ok{border-color:#bfe8e0; background:#f6fffd}
+  .bm.ok .bs{color:var(--good)}
+  .bm.bad{border-color:#fbcfcf; background:#fffafa}
+  .bm.bad .bs{color:var(--danger)}
+  .bm.mid .bs{color:var(--amber)}
+  .rewrite h4{margin:0 0 8px; font-size:13px; font-weight:800; color:var(--ink)}
+  .rw{border:1px solid var(--line); border-radius:12px; padding:11px 13px; background:#f8fafc; margin-bottom:9px}
+  .rw:last-child{margin-bottom:0}
+  .rw .lbl{font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--faint); text-transform:uppercase}
+  .rw p{margin:5px 0 0; font-size:13px; color:var(--ink); font-weight:700; line-height:1.6}
+  .rw::before{content:""; display:block; width:100%; height:0}
+  .rw.case{background:#fff; border-style:dashed}
+  .rw.case p{color:var(--muted); font-weight:600}
+  .checklist{display:grid; gap:6px}
+  .checklist li{
+    list-style:none; display:flex; gap:9px; align-items:flex-start; font-size:12.8px; color:var(--body);
+    padding:8px 11px; background:#fff; border:1px solid var(--line); border-radius:10px;
+  }
+  .checklist li::before{content:"✓"; color:var(--good); font-weight:800; flex:0 0 auto}
+  .checklist ul{margin:0; padding:0}
+  .waitlist{
+    background:linear-gradient(150deg,#0b1220,#1e1b4b 70%); border-radius:var(--radius); padding:20px; color:#e0e7ff;
+    box-shadow:0 18px 40px -26px rgba(11,18,32,.9);
+  }
+  .waitlist h3{margin:0 0 6px; color:#fff; font-size:clamp(1.05rem,2.6vw,1.25rem); font-weight:800; letter-spacing:-.02em}
+  .waitlist .price-line{margin:0 0 4px; font-size:12.5px; color:#a5b4fc; font-weight:700}
+  .waitlist .price-line b{color:#fff; font-size:15px}
+  .waitlist ul{margin:10px 0 14px; padding:0; display:grid; gap:5px}
+  .waitlist li{list-style:none; font-size:12.5px; color:#c7d2fe; display:flex; gap:8px}
+  .waitlist li::before{content:"✓"; color:#818cf8; font-weight:800}
+  .wl-form{display:flex; gap:8px; flex-wrap:wrap}
+  .wl-form input[type=email]{
+    flex:1 1 200px; background:rgba(255,255,255,.97); border:1px solid rgba(255,255,255,.3); font-weight:700;
+  }
+  .wl-form .btn{background:#818cf8; border-color:#818cf8; color:#0b1220}
+  .wl-form .btn:hover{background:#a5b4fc}
+  .wl-note{margin:9px 0 0; font-size:11px; color:#818cf8; font-weight:600}
+  .footnote{font-size:11px; color:var(--faint); line-height:1.55; margin:10px 0 0}
+  .disclaimer{margin-top:10px; padding:9px 11px; border-radius:10px; background:var(--amber-soft); border:1px solid #fde68a; color:#92400e; font-size:11.5px; font-weight:600}
+  .section{margin-top:36px}
+  .section > h2{font-size:clamp(1.15rem,2.8vw,1.4rem); color:var(--ink); margin:0 0 4px; letter-spacing:-.02em; font-weight:800}
+  .section > p.lead{margin:0 0 14px; color:var(--muted); font-size:13.5px}
+  .funnel{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  @media (max-width:860px){ .funnel{grid-template-columns:1fr} }
+  .fstep{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px}
+  .fstep .n{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:8px; background:var(--accent-soft); color:var(--accent-dark); font-weight:800; font-size:12px; margin-bottom:8px}
+  .fstep h3{margin:0 0 4px; font-size:13.5px; color:var(--ink); font-weight:800}
+  .fstep p{margin:0; font-size:12px; color:var(--muted); line-height:1.65}
+  .faq{display:grid; gap:8px; margin-top:6px}
+  .faq details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .faq summary{cursor:pointer; font-size:13px; font-weight:800; color:var(--ink); list-style:none; display:flex; justify-content:space-between; gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; color:var(--faint); font-weight:700}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:8px 0 0; font-size:12.5px; color:var(--body); line-height:1.7}
+  footer{margin:36px 0 30px; padding-top:18px; border-top:1px solid var(--line); font-size:11.5px; color:var(--faint); line-height:1.7}
+  footer strong{color:var(--muted)}
+  .toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%,16px); opacity:0; pointer-events:none;
+    background:#0b1220; color:#fff; font-size:12.5px; font-weight:700; padding:10px 16px; border-radius:999px;
+    transition:.22s; z-index:50; box-shadow:0 12px 30px -12px rgba(0,0,0,.5);
+  }
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+  .scan-intro{display:grid; gap:8px; margin-bottom:2px}
+  .scan-intro .si{display:flex; gap:9px; font-size:12.5px; color:var(--muted); align-items:baseline}
+  .scan-intro .si b{color:var(--ink)}
+  .result-empty{color:var(--muted); font-size:13px; text-align:center; padding:26px 10px}
+  @media print{ body::before{display:none} .result{position:static} .actions,.waitlist,.top-note{display:none} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="AI 상세페이지 X-Ray 홈">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#4f46e5"/>
+        <path d="M8 16.5l5 5L24 10.5" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      AI 상세페이지 X-Ray <small>무료 스캔</small>
+    </a>
+    <span class="top-note">로그인 없음 · 입력값 서버 전송 없음</span>
+  </header>
+
+  <section class="hero">
+    <h1>내 상세페이지,<br><em>어디서 새고 있는지</em> 30초 진단.</h1>
+    <p>상품 정보와 카피를 붙여넣으면 <strong>수익 누수 Top 5</strong>, 전환 점수, 고치는 문장, 그리고 <strong>월 추가 순이익 시뮬레이션</strong>까지 바로 나옵니다. 12블록 전환 프레임워크 + 마진 손익 계산을 한 화면에서.</p>
+    <div class="chips">
+      <span>12블록 전환 진단</span><span>법적 표시 리스크</span><span>옵션·가격 설계</span><span>마진·ROAS 반영</span><span>모바일 OK</span>
+    </div>
+  </section>
+
+  <main class="layout">
+    <!-- ── 입력 ───────────────────────────────────────── -->
+    <form class="panel" id="scanForm" novalidate autocomplete="off">
+      <div class="panel-title">
+        <h2>내 상품 정보 넣기</h2>
+        <span class="hint">입력하는 순간 진단됩니다</span>
+      </div>
+
+      <fieldset class="group">
+        <legend><span class="n">0</span> 샘플로 먼저 보기</legend>
+        <div class="presets" role="group" aria-label="샘플 상품 불러오기">
+          <button type="button" class="chip" data-preset="food">식품 — 1인분 반찬 세트</button>
+          <button type="button" class="chip" data-preset="beauty">뷰티 — 데일리 선크림</button>
+          <button type="button" class="chip" data-preset="living">생활 — 밀폐용기 3종 세트</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="n">1</span> 상품 기본</legend>
+        <div class="field">
+          <label for="title">상품명 <span class="opt">구매자에게 보이는 그대로</span></label>
+          <input type="text" id="title" placeholder="예) 1인분 반찬 세트 5팩">
+        </div>
+        <div class="field">
+          <label for="category">카테고리</label>
+          <div class="seg" role="radiogroup" aria-label="카테고리">
+            <label><input type="radio" name="cat" value="food" checked><span>식품</span></label>
+            <label><input type="radio" name="cat" value="beauty"><span>뷰티</span></label>
+            <label><input type="radio" name="cat" value="living"><span>생활·주방</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="n">2</span> 가격과 마진</legend>
+        <div class="field">
+          <label for="price">판매가</label>
+          <div class="input-row"><input type="number" id="price" value="19900" min="0" step="100" inputmode="numeric"><span class="unit">원</span></div>
+        </div>
+        <div class="field">
+          <label for="cost">매입원가 <span class="opt">부가세 포함 단가</span></label>
+          <div class="input-row"><input type="number" id="cost" value="6200" min="0" step="100" inputmode="numeric"><span class="unit">원</span></div>
+        </div>
+        <div class="field">
+          <label for="ship">배송비 <span class="opt">내가 부담</span></label>
+          <div class="input-row"><input type="number" id="ship" value="3000" min="0" step="100" inputmode="numeric"><span class="unit">원</span></div>
+        </div>
+        <div class="field">
+          <label for="feeRate">플랫폼 수수료율</label>
+          <div class="input-row"><input type="number" id="feeRate" value="3.95" min="0" max="100" step="0.01" inputmode="decimal"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label for="roas">현재 ROAS <span class="opt">모르면 광고 OFF로 두세요</span></label>
+          <div class="input-row"><input type="number" id="roas" value="3" min="0" step="0.1" inputmode="decimal"><span class="unit">배</span></div>
+        </div>
+        <div class="field">
+          <label for="monthly">월 판매량 가정 <span class="opt">효과 시뮬레이션용</span></label>
+          <div class="input-row"><input type="number" id="monthly" value="100" min="0" step="10" inputmode="numeric"><span class="unit">건</span></div>
+        </div>
+        <div class="field">
+          <label for="lift">예상 전환 개선 <span class="opt">누수를 고쳤을 때</span></label>
+          <div class="input-row"><input type="number" id="lift" value="0.8" min="0" max="3" step="0.1" inputmode="decimal"><span class="unit">%p</span></div>
+        </div>
+        <div class="switch" style="display:flex; align-items:flex-start; gap:10px; padding:11px 12px; background:#f8fafc; border:1px solid var(--line); border-radius:11px">
+          <input type="checkbox" id="adOn" checked style="appearance:none; -webkit-appearance:none; flex:0 0 auto; width:38px; height:22px; border-radius:999px; background:#cbd5e1; position:relative; cursor:pointer; margin:2px 0 0">
+          <label for="adOn" style="font-size:12.5px; font-weight:700; color:var(--ink); margin:0; cursor:pointer; line-height:1.45">광고 운영 중
+            <span style="display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-top:2px">끄면 광고비 0으로 계산합니다. 개당 순이익이 0 이하면 개선 효과가 계산되지 않습니다.</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="n">3</span> 상세페이지 카피</legend>
+        <div class="field">
+          <label for="pdp">상세페이지 문구 · 구성 <span class="opt">보이는 대로 붙여넣기</span></label>
+          <textarea id="pdp" placeholder="상세페이지의 문구를 그대로 붙여넣으세요.&#10;예)&#10;3년 공수한 노하우로 만들었습니다&#10;프리미엄 퀄리티에 최고의 선택&#10;[1인분 반찬 세트 정품]&#10;옵션: 기본, 대용량, 특대용량&#10;색상은 모니터마다 다를 수 있습니다"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn primary big" id="scanBtn">X-Ray 스캔 시작 →</button>
+        <button type="button" class="btn" id="resetBtn">초기화</button>
+      </div>
+    </form>
+
+    <!-- ── 결과 ───────────────────────────────────────── -->
+    <div>
+      <section class="result" id="resultArea" aria-label="진단 결과">
+        <div class="score-card" role="status" aria-live="polite">
+          <p class="eyebrow">전환 점수 · Conversion Score</p>
+          <div class="score-line">
+            <div>
+              <div class="score-num" id="scoreNum">—</div>
+              <span class="score-grade" id="scoreGrade">상품 정보를 넣으세요</span>
+            </div>
+            <div class="score-bar">
+              <div class="track"><div class="fill" id="scoreFill" style="width:0%"></div></div>
+              <div class="cap"><span>0</span><span>50</span><span>100</span></div>
+            </div>
+          </div>
+          <div class="lift" id="liftBox">
+            상품명·가격·상세페이지 문구를 넣고 스캔을 시작하면 점수와 월 추가 순이익이 계산됩니다.
+          </div>
+        </div>
+
+        <div class="panel" id="leakPanel">
+          <div class="panel-title" style="margin-bottom:10px">
+            <h2>수익 누수 Top 5</h2>
+            <span class="hint">12블록 기준 심각도순</span>
+          </div>
+          <div class="result-empty" id="leakEmpty">아직 스캔 전입니다. 왼쪽에서 상품 정보를 넣어 보세요. 샘플 상품 3종을 눌러 바로 확인할 수도 있습니다.</div>
+          <div class="leaks" id="leakList" hidden></div>
+        </div>
+
+        <div class="panel" id="blockPanel">
+          <div class="panel-title" style="margin-bottom:10px">
+            <h2>12블록 진단 지도</h2>
+            <span class="hint">있음 / 없음 / 미흡</span>
+          </div>
+          <div class="blockmap" id="blockMap"></div>
+          <p class="footnote">블록 1 훅 · 2 문제 · 3 기준 · 4 해결 · 5 차별화 · 6 근거 · 7 사용 · 8 스펙 · 9 후기 · 10 리스크 · 11 가격 · 12 CTA — 「고전환 12블록 프레임워크」 기준</p>
+        </div>
+
+        <div class="panel" id="fixPanel">
+          <div class="panel-title" style="margin-bottom:10px">
+            <h2>이렇게 고치세요</h2>
+            <span class="hint">훅 · 옵션 · 누락 정보</span>
+          </div>
+          <div class="result-empty" id="fixEmpty">스캔 후 자동 리라이팅 결과가 여기에 나옵니다.</div>
+          <div class="rewrite" id="rewriteBox" hidden>
+            <h4>히어로 훅 — 이렇게 바꿔 보세요</h4>
+            <div class="rw case"><span class="lbl">현재 문장</span><p id="hookBefore">—</p></div>
+            <div class="rw"><span class="lbl">추천 문장</span><p id="hookAfter">—</p></div>
+            <div class="rw"><span class="lbl">보조 문구</span><p id="hookSub">—</p></div>
+            <h4 style="margin-top:14px">옵션명 — 이렇게 바꿔 보세요</h4>
+            <div class="rw case"><span class="lbl">현재 옵션</span><p id="optBefore">—</p></div>
+            <div class="rw"><span class="lbl">추천 옵션</span><p id="optAfter">—</p></div>
+            <h4 style="margin-top:14px">누락 정보 체크리스트</h4>
+            <div class="checklist"><ul id="missingList"></ul></div>
+          </div>
+        </div>
+
+        <!-- 프로 업그레이드 / 대기자 명단 -->
+        <div class="waitlist" id="proBox">
+          <h3>전체 상품 · 전체 블록 리라이팅은 Pro에서</h3>
+          <p class="price-line">출시 특가 <b>월 39,000원</b> · 글로벌 $29/mo · 연간 결제 2개월 무료</p>
+          <ul>
+            <li>상품 무제한 X-Ray 스캔 + 스캔 내역 저장</li>
+            <li>12블록 전체 자동 리라이팅 (LLM 기반 초안)</li>
+            <li>마진·ROAS 반영 가격 시나리오 추천</li>
+            <li>경쟁 상세페이지 비교 진단</li>
+            <li>출시 순서대로 정기 점검 리포트 발송</li>
+          </ul>
+          <div class="wl-form">
+            <input type="email" id="wlEmail" placeholder="이메일 주소" aria-label="이메일 주소">
+            <button type="button" class="btn big" id="wlBtn">얼리버드 대기 등록</button>
+          </div>
+          <p class="wl-note" id="wlNote">출시 시 얼리버드 할인 + 잠금 해제 알림. 지금 입력한 이메일은 이 안내 외에 쓰지 않습니다.</p>
+          <p style="margin:6px 0 0"><a class="btn" id="linkPro" data-link="pro" href="#" rel="noopener" style="font-size:12.5px">Pro 미리 신청하기 (결제) →</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ── 신뢰·설명 ───────────────────────────────────── -->
+  <section class="section">
+    <h2>무료 계산기 → X-Ray → Pro, 이렇게 이어집니다</h2>
+    <p class="lead">이미 쓰시던 마진 계산기에서 한 단계 더. 숫자 다음은 상세페이지입니다.</p>
+    <div class="funnel">
+      <div class="fstep">
+        <span class="n">1</span>
+        <h3>무료 마진 계산기</h3>
+        <p>판매가·원가만 넣으면 개당 순이익과 손익분기 ROAS. 숫자로 본전을 확인합니다.</p>
+      </div>
+      <div class="fstep">
+        <span class="n">2</span>
+        <h3>X-Ray 무료 스캔</h3>
+        <p>숫자는 맞는데 안 팔릴 때, 상세페이지 12블록에서 돈이 새는 지점을 짚어 드립니다.</p>
+      </div>
+      <div class="fstep">
+        <span class="n">3</span>
+        <h3>Pro 구독 (월 39,000원)</h3>
+        <p>누수를 고치는 문장을 통째로 받습니다. 상품 무제한, 리라이팅과 시나리오까지.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>이 진단은 어떤 기준으로 하나요?</summary>
+        <p>고전환 12블록 프레임워크(훅·문제·기준·해결·차별화·근거·사용·스펙·후기·리스크·가격·CTA)와 표시광고법상 위험 표현 기준, 그리고 마진 손익 계산을 조합합니다. 이 화면의 무료 스캔은 브라우저 안의 규칙 기반 분석으로 동작하고, Pro의 자동 리라이팅은 LLM을 붙여 문장 초안까지 만들어 드립니다.</p></details>
+      <details><summary>월 추가 순이익 수치는 어떻게 나온건가요?</summary>
+        <p>입력한 가격·원가·수수료·광고비로 개당 순이익을 먼저 계산하고, 월 판매량 가정에 "전환율 개선 폭"을 더해 다시 계산한 견적입니다. 화면에서 가정(월 판매량, 개선 폭)을 직접 바꿔 볼 수 있고, 실제 성과는 상품·트래픽에 따라 달라집니다.</p></details>
+      <details><summary>내 카피는 어디로 전송되나요?</summary>
+        <p>어디에도 전송되지 않습니다. 무료 스캔은 브라우저 안에서만 이루어지고 서버도 로그인도 없습니다. 대기 등록 이메일은 출시 안내에만 사용합니다.</p></details>
+      <details><summary>무료와 Pro의 차이는 무엇인가요?</summary>
+        <p>무료 스캔은 상품 1개 기준 누수 Top 5, 점수, 훅 1개 리라이팅, 누락 정보 체크리스트를 제공합니다. Pro(월 39,000원)는 상품 무제한 스캔, 12블록 전체 리라이팅, 가격 시나리오, 경쟁 비교, 스캔 내역 저장을 더합니다.</p></details>
+      <details><summary>점수가 낮으면 무조건 나쁜가요?</summary>
+        <p>아니요. 저가·충동 구매 상품은 블록을 6~8개만 쓰는 게 원칙이라, 없는 블록이 곧 잘못은 아닙니다. 다만 훅·해결·가격·CTA처럼 반드시 필요한 블록이 비어 있거나, 금지 표현이 있으면 점수가 크게 깎입니다.</p></details>
+      <details><summary>쿠팡·자사몰도 지원하나요?</summary>
+        <p>수수료율은 직접 입력하면 됩니다(쿠팡은 부가세 별도 요율에 1.1을 곱한 값 기준). 블록 진단은 플랫폼 공통 기준이라 스마트스토어·쿠팡·자사몰 어디서나 쓸 수 있습니다.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>AI 상세페이지 X-Ray</strong> · 무료 스캔 · © 2026 권영돌</p>
+    <p>이 진단은 참고용입니다. 점수·리라이팅·예상 수익은 입력값과 가정에 따라 달라지며 실제 매출을 보장하지 않습니다. 표시·광고 문구는 판매자 책임 하에 최종 검수하시고, 플랫폼 정책과 표시광고법 최신 안내를 확인하세요. 수수료율 등 각 수치는 판매자센터의 안내를 기준으로 직접 입력하십시오.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ═══════════════════════════════════════════════════════════
+     링크 설정 — 배포 전에 아래 주소를 실제 URL로 바꾸세요.
+     ═══════════════════════════════════════════════════════════ */
+  var LINKS = {
+    pro:  "#",   // 예: "https://your-checkout.com/xray-pro?utm_source=xray_scan"
+    calc: "../margin/index.html"  // 무료 마진 계산기
+  };
+
+  /* CORE:START — 진단 로직 (외부 의존 없음, 테스트 대상) */
+  function toNum(v, d){
+    if (v === null || v === undefined || v === "") return (d === undefined ? 0 : d);
+    var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+    return isFinite(n) ? n : (d === undefined ? 0 : d);
+  }
+  function won(n){
+    if (n === null || n === undefined || !isFinite(n)) return "—";
+    var neg = n < 0, v = Math.round(Math.abs(n));
+    var s = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-" : "") + s + "원";
+  }
+  function num(n, digits){
+    if (n === null || n === undefined || !isFinite(n)) return "—";
+    var d = (digits === undefined) ? 1 : digits;
+    var p = Math.pow(10, d);
+    var r = Math.round(n * p) / p;
+    var s = r.toFixed(d);
+    if (d > 0) s = s.replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1");
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  var CATS = {
+    food:   { label:"식품",     unitHint:"회", hooks:["바쁜 1인 가구를 위한","혼밥이 잦은 직장인을 위한"], legalBase:2 },
+    beauty: { label:"뷰티",     unitHint:"회", hooks:["매일 바르는 것이라 자극부터 본","민감성 피부를 위한"], legalBase:1.5 },
+    living: { label:"생활·주방", unitHint:"회", hooks:["설거지 30초로 끝내는","작은 주방에 딱 맞는"], legalBase:1.5 }
+  };
+
+  var BLOCKS = [
+    { id:1, name:"훅",    keys:["3초","첫 화면","대표 컷"] },
+    { id:2, name:"문제",  keys:[] },
+    { id:3, name:"기준",  keys:[] },
+    { id:4, name:"해결",  keys:[] },
+    { id:5, name:"차별화", keys:[] },
+    { id:6, name:"근거",  keys:[] },
+    { id:7, name:"사용",  keys:[] },
+    { id:8, name:"스펙",  keys:[] },
+    { id:9, name:"후기",  keys:[] },
+    { id:10,name:"리스크", keys:[] },
+    { id:11,name:"가격",  keys:[] },
+    { id:12,name:"CTA",   keys:[] }
+  ];
+
+  /* ── 마진 계산 (마진 계산기와 같은 식) ── */
+  function calcMargin(i){
+    var P = Math.max(0, toNum(i.price));
+    var C = Math.max(0, toNum(i.cost));
+    var S = Math.max(0, toNum(i.ship));
+    var feeRate = Math.min(100, Math.max(0, toNum(i.feeRate)));
+    var rr = Math.min(100, Math.max(0, toNum(i.returnRate))) / 100;
+    var keep = 1 - rr;
+    var fee = P * feeRate / 100;
+    var roas = toNum(i.roas);
+    var adCost = i.adOn ? (roas > 0 ? P / roas : 0) : 0;
+    var netRev = P * keep;
+    var cogs = C * keep;
+    var feePart = fee * keep;
+    var contribution = netRev - cogs - feePart - S;
+    var preVat = contribution - adCost;
+    var vat = i.vat ? Math.max(0, preVat) * 10 / 110 : 0;
+    var net = preVat - vat;
+    var marginRate = P > 0 ? net / P * 100 : 0;
+    var contribAfterVat = contribution - (i.vat ? Math.max(0, contribution) * 10 / 110 : 0);
+    var bepRoas = contribAfterVat > 0 ? P / contribAfterVat : null;
+    return { P:P, C:C, S:S, fee:fee, feePart:feePart, adCost:adCost, net:net,
+             marginRate:marginRate, bepRoas:bepRoas, contribAfterVat:contribAfterVat };
+  }
+
+  /* ── 카피 블록 감지 ── */
+  function normText(s){
+    return String(s || "").toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function detectBlocks(text){
+    var t = normText(text);
+    var has = function(arr){
+      for (var i = 0; i < arr.length; i++){ if (t.indexOf(arr[i]) >= 0) return true; }
+      return false;
+    };
+    return {
+      hook:    t.length > 0,
+      problem: has(["때문에","고민","불편","어려움","스트레스","짜증","번거","아깝","남는","버리","힘들","바쁜","늦게","귀찮"]) ||
+               has(["고객님의 어제","이런 분께","혹시 이런"]),
+      standard:has(["중요한 건","기준은","비교","vs","대비","다른 제품","일반 제품","기존"]),
+      solution:has(["해결","이제 그만","바꿔","완성","설계","한 줄","선언","도입"]),
+      diff:    has(["차이","다른 점","비교표","경쟁","특허","유일","only","차별"]),
+      proof:   has(["시험","인증","성적서","측정","수치","결과","g","ml","mm","kg","명","점","등록","검사","원산지","국내산"]),
+      usage:   has(["사용법","방법","1단계","2단계","3단계","단계"," how to","사용 순서","이렇게 쓰"]),
+      spec:    has(["크기","사이즈","무게","용량","구성","소재","재질","규격","주의사항","전성분","원재료","스펙","제조국","유통기한","보관"]),
+      review:  has(["리뷰","후기","만족","재구매","추천해","구매 d","평점","별점","고객님의 솔직한"]),
+      risk:    has(["배송","교환","반품","환불","as","a/s","faq","문의","책임","불가","안내"]),
+      price:   has(["가격","할인","원","비용","저렴","합리","묶음","개당","1개당","1회","기간","한정","이벤트"]),
+      cta:     has(["지금","담기","장바구니","구매","주문","클릭","바로 ","선택 후","결제"])
+    };
+  }
+
+  /* ── 금지·위험 표현 ── */
+  var RISKY = [
+    { pat:"최고", type:"최상급", why:"표시광고법 위험 — 근거 없는 최상급" },
+    { pat:"최초", type:"최상급", why:"표시광고법 위험 — 근거 없는 최상급" },
+    { pat:"유일", type:"최상급", why:"표시광고법 위험 — 근거 없는 배타성 주장" },
+    { pat:"최대", type:"최상급", why:"표시광고법 위험 — 근거 없는 최상급" },
+    { pat:"제일", type:"최상급", why:"표시광고법 위험 — 근거 없는 최상급" },
+    { pat:"완벽", type:"최상급", why:"과장 표현 — 조건 명시로 바꾸세요" },
+    { pat:"100%", type:"보장",   why:"보장 표현 — 조건 명시가 필요합니다" },
+    { pat:"무조건", type:"보장", why:"보장 표현 — 조건 명시가 필요합니다" },
+    { pat:"보장", type:"보장",   why:"보장 표현 — 근거와 조건을 남기세요" },
+    { pat:"부작용 없", type:"보장", why:"건강 보장 표현 — 식품·화장품에서 특히 위험" },
+    { pat:"예방", type:"질병",   why:"질병 예방 표현 — 식품·건기식 오인 소지" },
+    { pat:"치료", type:"질병",   why:"질병 치료 표현 — 즉시 삭제 권장" },
+    { pat:"면역", type:"질병",   why:"질병 관련 표현 — 식품·건기식 오인 소지" },
+    { pat:"미백", type:"효능",   why:"효능 과장 — 기능성 인증 범위 안에서만" },
+    { pat:"회복", type:"효능",   why:"효능 과장 소지 — 측정 조건 명시 필요" },
+    { pat:"반값", type:"할인",   why:"허위 할인 소지 — 실제 정가·기간 명시 필요" },
+    { pat:"무료배송", type:"표시", why:"무료배송은 배송비를 판매가에 포함한 것 — 원가 계산에 반영했는지 확인" }
+  ];
+
+  function findRisky(text){
+    var t = normText(text);
+    var found = [];
+    for (var i = 0; i < RISKY.length; i++){
+      if (t.indexOf(RISKY[i].pat) >= 0) found.push(RISKY[i]);
+    }
+    return found;
+  }
+
+  /* ── 옵션명 감지 ── */
+  function findOptions(text){
+    var lines = String(text || "").split(/\n|\/|·|、|,|\u002C/g);
+    var out = [];
+    for (var i = 0; i < lines.length; i++){
+      var s = lines[i].trim();
+      if (s.length > 1 && s.length <= 40 && /(옵션|종|형|색상|사이즈|세트|팩|입|구성|단계|리필|증정|large|small|대|중|소)/i.test(s)){
+        out.push(s);
+        if (out.length >= 6) break;
+      }
+    }
+    return out;
+  }
+
+  /* ── 첫 화면 후보 문장 뽑기 ── */
+  function firstSentence(text){
+    var s = String(text || "").trim().split(/\n/)[0] || "";
+    return s.length > 60 ? s.slice(0, 60) + "…" : s;
+  }
+
+  /* ── 자동 리라이팅 ── */
+  function buildHook(state, blocks){
+    var cat = CATS[state.category] || CATS.living;
+    var target = state.targetHint || cat.hooks[0];
+    var perUse = state.perUse > 0 ? state.perUse : null;
+    var line1 = target + " " + (state.title || "이 상품");
+    var line2 = perUse ? "1" + cat.unitHint + " " + won(perUse) + ", " + cat.label + "의 기준을 바꾸는 " : "";
+    return {
+      before: firstSentence(state.pdp) || "(첫 문장을 찾지 못했습니다)",
+      after: line1 + " — " + (blocks.problem ? "고민 끝" : "이제 그만") + ", " +
+             (perUse ? "1" + cat.unitHint + " " + won(perUse) : cat.label + " 실사용 기준") + "으로 확인하세요.",
+      sub: "대상 · 결과 · 근거를 한 줄에. 숫자는 실제 측정값으로 바꿔 쓰세요."
+    };
+  }
+
+  function buildOptionCopy(state){
+    var opts = state.options;
+    var before = opts.length ? opts.slice(0, 3).join(" / ") : "(옵션 문구를 찾지 못했습니다)";
+    var a = [];
+    if (opts.length >= 2){
+      a.push(opts[0] + " (입문 — 가장 가볍게 시작)");
+      a.push(opts[1] + " (표준 — 10명 중 7명 선택) [확인 필요]");
+      if (opts[2]) a.push(opts[2] + " (상위 — 여유 있게)");
+    } else {
+      a.push("입문형 (1회분) / 표준형 (기본 구성) / 대용량 (아껴 쓰기) — 3단 구성 제안");
+      a.push("옵션 간 가격 차이는 최소 1만 원 이상으로 잡으세요.");
+    }
+    return { before:before, after:a.join(" · ") };
+  }
+
+  function missingFor(catKey, blocks){
+    var base = [];
+    if (!blocks.spec) base.push("스펙 표 8항목 — 크기·소재·구성·원산지·주의사항");
+    if (!blocks.usage) base.push("사용 3단계 — 꺼내서 / 쓰고 / 정리하고");
+    if (!blocks.review) base.push("리뷰 원문 3개 — 구매 옵션 표기와 함께");
+    if (!blocks.risk) base.push("배송·교환·반품 조건 3줄");
+    if (!blocks.price) base.push("가격 요약 — 앵커·묶음·1회당 가격");
+    if (!blocks.cta) base.push("최종 CTA 한 문장 — \"옵션 선택 후 장바구니\"");
+    if (catKey === "food"){
+      base.push("원재료명·원산지·보관방법·유통기한·섭취량 (식품 표시 기준)");
+    } else if (catKey === "beauty"){
+      base.push("전성분표 · 사용 순서·사용량 · 개봉 후 사용기한");
+    } else {
+      base.push("실물 크기 비교 컷 (손·A4·500ml 생수) · 내열온도·식기세척기 가능 여부");
+    }
+    return base;
+  }
+
+  /* ── 스캔 본체 ── */
+  function scan(input){
+    var st = {
+      title: String(input.title || "").trim(),
+      category: CATS[input.category] ? input.category : "living",
+      price: Math.max(0, toNum(input.price)),
+      cost: Math.max(0, toNum(input.cost)),
+      ship: Math.max(0, toNum(input.ship)),
+      feeRate: Math.min(100, Math.max(0, toNum(input.feeRate))),
+      roas: Math.max(0, toNum(input.roas)),
+      adOn: !!input.adOn,
+      vat: true, /* 일반과세자 기준 — 무료 마진 계산기와 같은 기본값 */
+      pdp: String(input.pdp || "").trim(),
+      targetHint: String(input.targetHint || "").trim() || null,
+      monthly: Math.max(0, toNum(input.monthly, 100)),
+      lift: Math.min(3, Math.max(0, toNum(input.lift, 0.8))) / 100
+    };
+    st.perUse = st.price > 0 && st.monthly > 0 ? st.price / st.monthly : 0;
+
+    var blocks = detectBlocks(st.pdp);
+    var risky = findRisky(st.pdp);
+    var options = findOptions(st.pdp);
+    st.options = options;
+    var m = calcMargin(st);
+
+    /* 점수 */
+    var score = 0;
+    for (var k in blocks) if (blocks[k]) score += 7;
+    if (st.pdp.length >= 120) score += 6;
+    if (st.title.length >= 8) score += 4;
+    if (risky.length === 0) score += 6;
+    if (options.length >= 2) score += 3;
+    score = Math.max(5, Math.min(97, score));
+
+    var gradings = [
+      { min:80, label:"양호 — 세부 보강으로 더 올릴 수 있습니다", warn:false },
+      { min:60, label:"보통 — 고치면 전환이 움직입니다", warn:false },
+      { min:40, label:"주의 — 누수가 큽니다", warn:true },
+      { min:0,  label:"위험 — 이대로는 광고비가 새듭니다", warn:true }
+    ];
+    var grade = gradings[0];
+    for (var g = 0; g < gradings.length; g++){ if (score >= gradings[g].min){ grade = gradings[g]; break; } }
+
+    /* 누수 Top 5 (심각도 → 추정 월 손실액 순) */
+    var leaks = [];
+    var monthlyRev = st.price * st.monthly;
+    var pushLeak = function(rank, sev, title, body, est){
+      leaks.push({ rank:rank, sev:sev, title:title, body:body, est:est });
+    };
+    var i = 1;
+    if (risky.length){
+      pushLeak(i, "high", "법적 리스크 표현 " + risky.length + "건 — \"최고·완벽·100%\" 계열",
+        "감지: " + risky.slice(0, 3).map(function(r){ return "\"" + r.pat + "\"(" + r.type + ")"; }).join(", ") +
+        " — 심사 반려·환불·시정명령의 1순위입니다. 근거가 있는 수치·조건으로 바꾸세요.", monthlyRev * 0.08);
+      i++;
+    }
+    if (!blocks.hook || !blocks.problem){
+      pushLeak(i, "high", "첫 화면에 대상·약속이 없다 — 스크롤이 멈추지 않습니다",
+        "훅(블록 1)·문제 정의(블록 2)가 비어 있으면 방문자의 절반은 3초 안에 나갑니다. \"누구에게 무엇을\" 한 줄과 실제 장면 1개를 올리세요.", monthlyRev * 0.18);
+      i++;
+    }
+    if (!blocks.spec || !blocks.usage){
+      pushLeak(i, "high", "구매 직전 의문을 남긴다 — 스펙·사용법 부재",
+        "크기·소재·구성·주의사항과 \"꺼내서/쓰고/정리하고\" 3단계가 없으면 결제를 멈춥니다. 옵션별 차이를 한눈에 보이게 정리하세요.", monthlyRev * 0.14);
+      i++;
+    }
+    if (!blocks.price){
+      pushLeak(i, "mid", "가격·구성 요약이 없다 — 가격만 비교당합니다",
+        "비교 기준을 주지 않으면 고객은 가격으로만 판단합니다. 앵커·묶음 할인·1회당 가격(\"1" + (CATS[st.category].unitHint) + " " + won(st.perUse > 0 ? st.perUse : st.price) + "\")을 3,000px 안에 넣으세요.", monthlyRev * 0.09);
+      i++;
+    }
+    if (!blocks.risk){
+      pushLeak(i, "mid", "리스크 제거 부재 — 배송·교환·FAQ가 없다",
+        "장바구니까지 갔다가 돌아서는 1등 이유입니다. 출고 기준일, 교환 기한과 비용, FAQ 3개를 하단에 놓으세요.", monthlyRev * 0.07);
+      i++;
+    }
+    if (!blocks.review){
+      pushLeak(i, "mid", "사회적 증거 부재 — 리뷰를 자산으로 못 쓰고 있다",
+        "리뷰 3개를 서로 다른 구매 이유로 골라 원문 그대로 옮기세요. 옆에 구매 옵션(\"색상: 아이보리\")을 붙이면 신뢰가 배가됩니다.", monthlyRev * 0.06);
+      i++;
+    }
+    if (!blocks.proof){
+      pushLeak(i, "mid", "작동 근거 부재 — 왜 효과가 있는지 모른다",
+        "시험·인증·측정 수치 1순위 증거가 필요합니다. 수치에는 반드시 측정 조건을 붙이세요.", monthlyRev * 0.05);
+      i++;
+    }
+    if (!blocks.diff){
+      pushLeak(i, "mid", "차별화 축이 없다 — 고객의 비교를 경쟁사가 정한다",
+        "3축 비교표(1회 사용량·시간·남는 양 등)로 비교 기준을 우리 쪽으로 옮기세요. 비교 대상은 \"일반 제품\"으로 표기합니다.", monthlyRev * 0.05);
+      i++;
+    }
+    if (!blocks.cta){
+      pushLeak(i, "low", "최종 CTA가 없다 — 결정 직전에 끝을 못 봅니다",
+        "마지막 20%는 행동 지시에 쓰세요. \"옵션 선택 후 장바구니\" 한 문장이면 충분합니다.", monthlyRev * 0.03);
+      i++;
+    }
+    if (!blocks.solution){
+      pushLeak(i, "low", "해결 선언 부재 — 이게 뭔지 한 문장이 없다",
+        "\"[상품명]은 [누구]가 [문제]를 [방법]으로 해결하도록 만든 [카테고리]입니다.\" 형식으로 정리하세요.", monthlyRev * 0.03);
+      i++;
+    }
+    if (st.pdp.length > 0 && st.pdp.length < 80){
+      pushLeak(i, "mid", "카피량이 너무 적다 — 확인 단계가 통째로 비어 있습니다",
+        "입력된 문장이 적어 후기·리스크·FAQ 대부분이 없는 것으로 판정됐습니다. 실제 페이지 전체를 복사해 넣으면 진단 정확도가 올라갑니다.", monthlyRev * 0.1);
+      i++;
+    }
+    if (m.contribAfterVat <= 0){
+      pushLeak(i, "high", "마진 자체가 음수 — 상세페이지 이전에 가격 구조부터",
+        "개당 기여이익이 " + won(m.contribAfterVat) + "입니다. 판매가 인상, 원가·배송 절감, 묶음 객단가 올리기 중 하나를 먼저 하세요.", Math.abs(m.contribAfterVat) * st.monthly);
+      i++;
+    }
+    if (st.adOn && m.bepRoas !== null && st.roas > 0 && st.roas <= m.bepRoas){
+      pushLeak(i, "high", "광고 ROAS " + num(st.roas, 1) + " ≤ 손익분기 " + num(m.bepRoas, 2) + " — 지금은 광고할수록 손해",
+        "광고비를 빼고 1건당 " + won(m.contribAfterVat) + "이 남습니다. 이 숫자가 올라갈 때까지 광고비를 줄이거나 전환율을 먼저 고치세요.", st.monthly * (m.contribAfterVat - m.adCost) * -1);
+      i++;
+    }
+    leaks.sort(function(a, b){
+      var o = { high:0, mid:1, low:2 };
+      return (o[a.sev] - o[b.sev]) || (b.est - a.est);
+    });
+    leaks = leaks.slice(0, 5).map(function(l, idx){ l.rank = idx + 1; return l; });
+
+    /* 효과 시뮬레이션 */
+    var newCVR = st.lift;
+    var extraUnits = st.monthly * newCVR;
+    var extra = extraUnits * Math.max(0, m.net);
+    var scenario = "월 " + num(st.monthly, 0) + "건 판매 가정, 전환율 +" + num(newCVR * 100, 1) + "%p 개선 시";
+
+    return {
+      state:st, blocks:blocks, risky:risky, options:options, margin:m,
+      score:score, grade:grade, leaks:leaks,
+      missing:missingFor(st.category, blocks),
+      extra:extra, scenario:scenario,
+      hook:buildHook(st, blocks),
+      optCopy:buildOptionCopy(st)
+    };
+  }
+  /* CORE:END */
+
+  /* ── 프리셋 샘플 ── */
+  var PRESETS = {
+    food: {
+      title:"1인분 반찬 세트 5팩",
+      category:"food",
+      price:19900, cost:6200, ship:3000, feeRate:3.95, roas:3, adOn:true,
+      monthly:100, lift:0.8,
+      pdp:"3년 공수한 노하우로 만들었습니다\n프리미엄 퀄리티, 최고의 선택\n[1인분 반찬 세트 정품]\n옵션: 기본(5팩), 대용량(10팩), 특대용량(15팩)\n어머니가 직접 만든 반찬입니다\n대량 구매시 추가 할인\n색상은 모니터마다 다를 수 있습니다"
+    },
+    beauty: {
+      title:"데일리 저자극 선크림 50ml",
+      category:"beauty",
+      price:24000, cost:7800, ship:2500, feeRate:3.95, roas:3.4, adOn:true,
+      monthly:130, lift:0.9,
+      pdp:"즉시 미백 효과, 완벽한 자외선 차단\n100% 만족 보장\n옵션: 단품, 2개 세트, 3개 세트\n민감성 피부도 안심하고 사용\n전성분 공개\n개봉 후 교환·반품 불가합니다"
+    },
+    living: {
+      title:"밀폐용기 3종 세트 (원룸용)",
+      category:"living",
+      price:15900, cost:5400, ship:3000, feeRate:3.95, roas:2.6, adOn:true,
+      monthly:160, lift:0.8,
+      pdp:"주방 정리의 시작, 프리미엄 밀폐용기\n튼튼하고 편리합니다\n옵션: 소형, 중형, 대형\n어디서나 사용 가능합니다\n전자레인지 사용 가능\n무료배송 이벤트 진행중"
+    }
+  };
+
+  /* ── DOM ── */
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $("scanForm");
+  var toastTimer = null;
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2100);
+  }
+
+  function readState(){
+    var cat = form.querySelector('input[name="cat"]:checked');
+    return {
+      title: $("title").value,
+      category: cat ? cat.value : "living",
+      price: $("price").value,
+      cost: $("cost").value,
+      ship: $("ship").value,
+      feeRate: $("feeRate").value,
+      roas: $("roas").value,
+      adOn: $("adOn").checked,
+      pdp: $("pdp").value,
+      monthly: $("monthly").value,
+      lift: $("lift").value
+    };
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function paint(res){
+    /* 점수 */
+    $("scoreNum").textContent = String(res.score);
+    $("scoreFill").style.width = res.score + "%";
+    var gr = $("scoreGrade");
+    gr.textContent = res.grade.label;
+    gr.classList.toggle("warn", !!res.grade.warn);
+
+    var catLabel = CATS[res.state.category].label;
+    $("liftBox").innerHTML =
+      "예상 효과 — " + esc(res.scenario) + ", 개당 순이익 <b>" + esc(won(res.margin.net)) + "</b> 유지 시<br>" +
+      "월 추가 순이익 약 <b>" + esc(won(res.extra)) + "</b> (연 <b>" + esc(won(res.extra * 12)) + "</b>)<br>" +
+      "손익분기 ROAS " + (res.margin.bepRoas === null ? "회수 불가" : "<b>" + esc(num(res.margin.bepRoas, 2)) + "배</b>") +
+      " · 마진율 <b>" + esc(num(res.margin.marginRate, 1)) + "%</b> · " + esc(catLabel) + " 기준";
+
+    /* 누수 */
+    var lv = res.leaks.length > 0;
+    $("leakEmpty").hidden = lv;
+    $("leakList").hidden = !lv;
+    if (lv){
+      $("leakList").innerHTML = res.leaks.map(function(l){
+        return '<div class="leak"><span class="rank">' + l.rank + '</span><div>' +
+          '<h4>' + esc(l.title) + '<span class="sev ' + l.sev + '">' + (l.sev === "high" ? "긴급" : l.sev === "mid" ? "중요" : "여유") + '</span></h4>' +
+          '<p>' + esc(l.body) + '</p></div></div>';
+      }).join("");
+    }
+
+    /* 블록 지도 */
+    var names = { hook:"훅", problem:"문제", standard:"기준", solution:"해결", diff:"차별화",
+                  proof:"근거", usage:"사용", spec:"스펙", review:"후기", risk:"리스크",
+                  price:"가격", cta:"CTA" };
+    var order = ["hook","problem","standard","solution","diff","proof","usage","spec","review","risk","price","cta"];
+    $("blockMap").innerHTML = order.map(function(key, idx){
+      var ok = res.blocks[key] === true;
+      var cls = ok ? "ok" : "bad";
+      var mark = ok ? "OK" : "없음";
+      return '<div class="bm ' + cls + '"><span class="bn">B' + (idx + 1) + '</span>' +
+             '<span class="bt">' + names[key] + '</span><span class="bs">' + mark + '</span></div>';
+    }).join("");
+
+    /* 리라이팅 */
+    $("fixEmpty").hidden = true;
+    $("rewriteBox").hidden = false;
+    $("hookBefore").textContent = res.hook.before;
+    $("hookAfter").textContent = res.hook.after;
+    $("hookSub").textContent = res.hook.sub;
+    $("optBefore").textContent = res.optCopy.before;
+    $("optAfter").textContent = res.optCopy.after;
+    $("missingList").innerHTML = res.missing.map(function(mi){
+      return "<li>" + esc(mi) + "</li>";
+    }).join("");
+  }
+
+  function resetResult(){
+    $("scoreNum").textContent = "—";
+    $("scoreFill").style.width = "0%";
+    $("scoreGrade").textContent = "상품 정보를 넣으세요";
+    $("scoreGrade").classList.remove("warn");
+    $("liftBox").textContent = "상품명·가격·상세페이지 문구를 넣고 스캔을 시작하면 점수와 월 추가 순이익이 계산됩니다.";
+    $("leakEmpty").hidden = false;
+    $("leakList").hidden = true;
+    $("leakList").innerHTML = "";
+    $("blockMap").innerHTML = "";
+    $("fixEmpty").hidden = false;
+    $("rewriteBox").hidden = true;
+  }
+
+  function applyPreset(key){
+    var p = PRESETS[key];
+    if (!p) return;
+    $("title").value = p.title;
+    $("monthly").value = p.monthly;
+    $("lift").value = p.lift;
+    $("price").value = p.price;
+    $("cost").value = p.cost;
+    $("ship").value = p.ship;
+    $("feeRate").value = p.feeRate;
+    $("roas").value = p.roas;
+    $("adOn").checked = p.adOn;
+    $("pdp").value = p.pdp;
+    var el = form.querySelector('input[name="cat"][value="' + p.category + '"]');
+    if (el) el.checked = true;
+    clearPresetChips();
+    form.querySelector('.chip[data-preset="' + key + '"]').classList.add("is-on");
+    runScan();
+    toast("샘플 상품을 불러와 스캔했습니다");
+  }
+
+  function clearPresetChips(){
+    var chips = form.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove("is-on");
+  }
+
+  function runScan(){
+    var st = readState();
+    if (!st.title.trim() && !st.pdp.trim()){
+      toast("상품명이나 카피를 먼저 넣어 보세요");
+      resetResult();
+      return;
+    }
+    var res = scan(st);
+    paint(res);
+  }
+
+  /* 이벤트 */
+  form.addEventListener("input", function(){
+    clearPresetChips();
+  });
+  $("scanBtn").addEventListener("click", runScan);
+  form.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      applyPreset(chip.getAttribute("data-preset"));
+    });
+  });
+  $("resetBtn").addEventListener("click", function(){
+    $("title").value = "";
+    $("price").value = 19900;
+    $("cost").value = 6200;
+    $("ship").value = 3000;
+    $("feeRate").value = 3.95;
+    $("roas").value = 3;
+    $("adOn").checked = true;
+    $("monthly").value = 100;
+    $("lift").value = 0.8;
+    $("pdp").value = "";
+    clearPresetChips();
+    resetResult();
+    toast("초기화했습니다");
+  });
+
+  /* 링크 주입 — 주소가 "#"이면 준비 중 안내만 */
+  ["pro"].forEach(function(k){
+    var el = document.querySelector('[data-link="' + k + '"]');
+    if (el && LINKS[k] && LINKS[k] !== "#") el.setAttribute("href", LINKS[k]);
+    if (el && (!LINKS[k] || LINKS[k] === "#")){
+      el.addEventListener("click", function(ev){
+        ev.preventDefault();
+        toast("결제 링크 준비 중입니다 — 대기 등록으로 순서를 먼저 잡아 두세요");
+      });
+    }
+  });
+
+  /* 대기 등록 — 서버 연결 전까지 로컬 안내만 */
+  $("wlBtn").addEventListener("click", function(){
+    var email = ($("wlEmail").value || "").trim();
+    if (!email || email.indexOf("@") < 1){
+      toast("이메일 주소를 확인해 주세요");
+      return;
+    }
+    $("wlNote").textContent = "접수 완료 — 출시 순서에 " + email + " 로 안내드립니다. (프로토타입: 서버 연결 전, 실제 저장 없음)";
+    $("wlEmail").value = "";
+    toast("대기 등록이 접수되었습니다");
+  });
+
+  /* 무료 계산기 링크 */
+  (function(){
+    var el = document.querySelector('[data-calc-link]');
+    if (el && LINKS.calc) el.setAttribute("href", LINKS.calc);
+  })();
+
+  /* 시작 */
+  resetResult();
+
+  /* 테스트용 노출 — 자동화 검증에서 스캔 로직을 직접 부릅니다 */
+  try {
+    (typeof globalThis !== "undefined" ? globalThis : window).XRAY = {
+      scan: scan, calcMargin: calcMargin, detectBlocks: detectBlocks,
+      findRisky: findRisky, findOptions: findOptions, PRESETS: PRESETS
+    };
+  } catch (e) { /* node 없는 환경에서도 화면 동작에는 지장 없음 */ }
+})();
+</script>
+</body>
+</html>
