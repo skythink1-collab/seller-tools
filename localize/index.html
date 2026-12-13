@@ -783,7 +783,7 @@ var ATTRS = [
 /* ── 2. 규제 규칙 ────────────────────────────────────────── */
 var RULES = [
   { id: "treat", sev: "high", mk: ["us", "jp"],
-    ko: "치료|치유|완치|처방|치료제",
+    ko: "치료|치유|완치|처방전|의사 ?처방|질병을 ?(?:고치|낫게)",
     laws: { us: "FDA — 의약품 효능 표시", jp: "薬機法 — 医薬品の効能効果" },
     why: "질병을 치료·완치한다는 표현은 화장품·식품이 의약품으로 분류되는 기준입니다.",
     fix: { en: "supports the look of calm, comfortable skin", ja: "肌を整え、健やかに保ちます" } },
@@ -1252,7 +1252,7 @@ function listing(state, demo){
       "Category: " + C.en });
     mods.push({ label: "A+ 모듈 5 · FAQ", text:
       "Q. Who is it for?\nA. Adults looking for " + a1.en.concern + " in a simple daily routine.\n\n" +
-      "Q. How long does one pack last?\nA. " + (sizePart ? "One " + sizePart + " pack," : "One pack,") + " used as directed.\n\n" +
+      "Q. How much is in one pack?\nA. " + (sizePart || "[size]") + ". The label states the serving size and directions.\n\n" +
       "Q. Where is it made?\nA. Korea. The English ingredient list is printed on the pack." });
     if (cat === "health"){
       mods.push({ label: "필수 고지 (미국 보충제)", text: "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease." });
