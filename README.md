@@ -5,6 +5,8 @@
 
 **라이브 사이트 → https://skythink1-collab.github.io/seller-tools/**
 
+검색·공유용 메타: 모든 도구 페이지에 `canonical`, OpenGraph(`og:title·description·url·image`), Twitter 카드가 들어 있습니다. OG 이미지는 각 도구 폴더의 `og.png`(1200×630)이고, `margin`만 `og-ko.png`·`og-en.png`를 따로 씁니다. 새 이미지를 만들 때는 `../og-build/make_og.py`를 실행합니다(폴더별 배경색·문구는 `PAGES` 목록에서 수정).
+
 | 도구 | Live | 소스 |
 |---|---|---|
 | 쇼핑몰 마진 계산기 (한국어) | [/margin/](https://skythink1-collab.github.io/seller-tools/margin/) | `margin/index.html` |
