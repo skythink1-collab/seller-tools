@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K-Pop Comeback, Photocard &amp; Concert Prep Tracker</title>
-<meta name="description" content="A free fan tool: comeback countdown, photocard collection progress and a concert packing checklist. Your data stays in your browser.">
+<meta name="description" content="A free fan tool: comeback countdown, photocard collection progress and a concert packing checklist — plus the free 2027 ticket and venue guides for Seoul. Your data stays in your browser.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#6B4E9B">
 <link rel="canonical" href="https://skythink1-collab.github.io/seller-tools/kpop/">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Seller Tools">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="K-Pop Comeback, Photocard &amp; Concert Prep Tracker">
-<meta property="og:description" content="A comeback countdown, photocard collection progress and a concert packing checklist — free, no sign-up, everything saved in your own browser.">
+<meta property="og:description" content="A comeback countdown, photocard collection progress and a concert packing checklist, plus the free 2027 ticket and venue guides — no sign-up, everything saved in your own browser.">
 <meta property="og:url" content="https://skythink1-collab.github.io/seller-tools/kpop/">
 <meta property="og:image" content="https://skythink1-collab.github.io/seller-tools/kpop/og.png">
 <meta property="og:image:width" content="1200">
@@ -97,6 +97,12 @@
   .chk input{margin:3px 0 0;accent-color:var(--accent)}
   .chk.done span{text-decoration:line-through;color:var(--muted)}
   .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .quicknav a{font-size:12.5px;text-decoration:none;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:99px;padding:7px 12px}
+  .quicknav a:hover{border-color:var(--accent);color:var(--accent)}
+  .readfirst{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .disc a{color:var(--accent);text-decoration:none}
   .offer{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);
     border-radius:14px;padding:14px;text-decoration:none;color:inherit}
   .offer:hover{border-color:var(--accent)}
@@ -137,6 +143,16 @@
 </header>
 
 <main class="wrap">
+
+  <nav class="quicknav" aria-label="Free trip guides">
+    <a href="../p/kpop-concert-tickets-foreigners-2027.html">Tickets from abroad (2027)</a>
+    <a href="../p/kpop-concert-venues-seoul-singapore.html">Venues: exits &amp; bags</a>
+    <a href="../p/closed-kpop-venues-2026.html">What has closed</a>
+    <a href="../p/busan-kpop-pilgrimage-guide.html">Busan in a day or two</a>
+    <a href="../p/">All 35 free guides</a>
+    <a href="../jp.html" lang="ja">日本語ガイド</a>
+    <a href="../en.html">English hub</a>
+  </nav>
 
   <section class="section" id="comebackSec">
     <h2>Comeback countdown</h2>
@@ -192,15 +208,53 @@
     </div>
   </section>
 
+  <section class="section" id="guides">
+    <h2>Read before the show</h2>
+    <p class="lede">Four free guides for the questions the tracker does not answer: how the ticket is bought, how the venue is entered, what has already closed, and how to spend a day in Busan. Every figure is dated to the day it was checked.</p>
+    <div class="readfirst">
+      <a class="offer" href="../p/kpop-concert-tickets-foreigners-2027.html">
+        <span class="tag">Free guide · ticketing</span>
+        <strong>Buying a K-Pop ticket from abroad</strong>
+        <span class="desc">NOL World, Melon Ticket Global and YES24 Global side by side: ₩9,000 / ₩8,000 / ₩3,000 booking fees, the passport check, and the 17:00 KST deadline that ends booking.</span>
+        <span class="price">Read the guide →</span>
+      </a>
+      <a class="offer" href="../p/kpop-concert-venues-seoul-singapore.html">
+        <span class="tag">Free guide · venues</span>
+        <strong>The venue night: Seoul vs Singapore</strong>
+        <span class="desc">KSPO Dome, Gocheok, Jamsil and Singapore's two rooms — station exits, walking distances, bag and lightstick limits, will-call rules.</span>
+        <span class="price">Read the guide →</span>
+      </a>
+      <a class="offer" href="../p/closed-kpop-venues-2026.html">
+        <span class="tag">Free guide · what closed</span>
+        <strong>Closed K-Pop sites, 2026</strong>
+        <span class="desc">BLACKPINK HOUSE shut on 2 March 2026 and HYBE Insight closed in 2023, but blogs still send people to both. What is gone and what fans use instead.</span>
+        <span class="price">Read the guide →</span>
+      </a>
+      <a class="offer" href="../p/busan-kpop-pilgrimage-guide.html">
+        <span class="tag">Free guide · Busan</span>
+        <strong>Busan pilgrimage, one or two days</strong>
+        <span class="desc">Ten stops from Gamcheon's murals to Dadaepo at sunset, with the train times that make a one-day return work.</span>
+        <span class="price">Read the guide →</span>
+      </a>
+    </div>
+    <p class="disc">Hongdae, Gangnam and Seongsu stops, T-money against the Climate Card, the tax-refund counter and 30 more are in <a href="../p/">all 35 free guides</a>. In Japanese: <a href="../jp.html" lang="ja">日本語ガイド</a> · more in English: <a href="../en.html">/en.html</a>. Guides and fees checked 15 December 2026.</p>
+  </section>
+
   <section class="section" id="shopSec">
     <h2>Trip toolkit</h2>
-    <p class="lede">Everything else the trip needs. Two of these are ours; the rest are partner links, and the price you pay is the same either way.</p>
+    <p class="lede">Everything else the trip needs. One of these is ours; the rest are partner links, and the price you pay is the same either way.</p>
     <div class="shop">
-      <a class="offer" data-aff="guide" href="https://skywhisper723.gumroad.com/l/seoul-busan-kpop-pilgrimage" target="_blank" rel="noopener sponsored">
+      <a class="offer" data-aff="guide" href="https://skywhisper723.gumroad.com/l/seoul-busan-kpop-pilgrimage?utm_source=kpop_hub&amp;utm_medium=tool&amp;utm_campaign=seoul-busan-kpop-pilgrimage&amp;utm_content=kpop-tracker" target="_blank" rel="noopener sponsored">
         <span class="tag">Our guide</span>
         <strong>Seoul &amp; Busan: The K-Pop Pilgrimage</strong>
         <span class="desc">37 verified places, station exits, opening days, and the two venues that have already closed.</span>
         <span class="price">$19 · instant PDF</span>
+      </a>
+      <a class="offer" data-aff="preview" href="https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=kpop_hub&amp;utm_medium=tool&amp;utm_campaign=issue-01-preview&amp;utm_content=kpop-tracker" target="_blank" rel="noopener sponsored">
+        <span class="tag">Free</span>
+        <strong>Korea Trend &amp; Sourcing Weekly — Issue 01</strong>
+        <span class="desc">The free issue: what actually sold in Korea this week, at shelf price, with the sourcing arithmetic. No card, no account.</span>
+        <span class="price">$0 · instant PDF</span>
       </a>
       <a class="offer" data-aff="klook-dance" href="https://www.klook.com/en-US/search/?query=kpop%20dance%20class" target="_blank" rel="noopener sponsored">
         <span class="tag">Klook</span>
@@ -227,7 +281,7 @@
         <span class="price">check price</span>
       </a>
     </div>
-    <p class="disc">Disclosure: the guide is our own product. Klook, GetYourGuide and Amazon links are affiliate links — if you book or buy through them, we may earn a commission at no extra cost to you. The Amazon link carries no tracking tag in this prototype; add your own Associates tag before publishing. Weverse Shop is linked without any affiliate arrangement, because it should be.</p>
+    <p class="disc">Disclosure: the K-Pop Pilgrimage guide is our own product, and the free issue is ours too. Klook, GetYourGuide and Amazon are affiliate or partner links — if you book or buy through them, we may earn a commission at no extra cost to you. Weverse Shop is linked with no affiliate arrangement, because it should be.</p>
   </section>
 
   <footer>
