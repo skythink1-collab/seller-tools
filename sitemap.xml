@@ -306,12 +306,18 @@
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027-jp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027.html"/>
   </url>
   <url>
     <loc>https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore-jp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore.html"/>
   </url>
   <url>
     <loc>https://skythink1-collab.github.io/seller-tools/p/seongsu-fashion-hotspots-2026.html</loc>
@@ -360,5 +366,23 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skythink1-collab.github.io/seller-tools/p/korea-tax-refund-2026-airport-instant.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://skythink1-collab.github.io/seller-tools/p/korea-tax-refund-2026-airport-instant-jp.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skythink1-collab.github.io/seller-tools/p/korea-tax-refund-2026-airport-instant.html"/>
+  </url>
+  <url>
+    <loc>https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027-jp.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027-jp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027.html"/>
+  </url>
+  <url>
+    <loc>https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore-jp.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore-jp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore.html"/>
   </url>
 </urlset>
