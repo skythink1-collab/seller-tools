@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단가 계산기 · 1매·100ml·단백질 1g당 실가격 비교 (물티슈·생수·프로틴·세제) | 셀러 성장 도구</title>
+<meta name="description" content="쿠팡 장보기 전 30초. 물티슈 1매당, 생수 100ml당, 프로틴 단백질 1g당, 세제 1회 세탁당 실가격을 최대 4개 상품으로 나란히 비교합니다. 와우할인·쿠폰 반영, 1위 배지와 연간 절약액까지 브라우저에서 바로 계산.">
+<link rel="canonical" href="https://skythink1-collab.github.io/seller-tools/unit-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="셀러 성장 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="단가 계산기 — 1매·100ml·단백질 1g당 실가격 비교">
+<meta property="og:description" content="용량이 달라도 같은 잣대로. 최대 4개 상품을 넣으면 1위와 연간 절약액이 바로 나옵니다. 회원가입 없이, 서버 전송 없이.">
+<meta property="og:url" content="https://skythink1-collab.github.io/seller-tools/unit-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="단가 계산기 — 1매·100ml·단백질 1g당 실가격 비교">
+<meta name="twitter:description" content="물티슈·생수·프로틴·세제를 단위당 실가격으로 비교. 1위 배지 + 연간 절약액. 무료, 로그인 없음.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Cpath d='M8 21l5-6 4 3 7-8' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "단가 계산기 — 단위당 실가격 비교",
+      "url": "https://skythink1-collab.github.io/seller-tools/unit-calc/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko",
+      "description": "물티슈 1매당, 생수 100ml당, 프로틴 단백질 1g당, 세제 1회 세탁당 실가격을 최대 4개 상품으로 비교하고 연간 절약액을 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "단백질 1g당·100g당 단가",
+        "물티슈·기저귀 1매당, 화장지 1m당 단가",
+        "생수·음료 100ml당, 커피 1캡슐당 단가",
+        "세제·샴푸 100ml당, 1회 세탁당 단가",
+        "와우할인·쿠폰 반영 실결제 단가",
+        "1위 배지와 연간 절약액"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "단가(단위당 가격)는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "결제 금액을 총 용량으로 나눕니다. 물티슈는 총 매수, 생수는 총 ml, 프로틴은 총 단백질 g, 세제는 총 ml가 나누는 값입니다. 와우할인·쿠폰이 있으면 할인 후 금액으로 계산해야 실제 지출과 맞습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "총액이 싼 상품이 단가도 싼가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "항상 그렇지는 않습니다. 물티슈 100매 10팩 10,890원은 1매당 11원이지만, 80매 10팩 17,990원은 1매당 22원입니다. 총액 차이는 1.7배인데 매당 단가는 2.1배 벌어집니다. 구성이 다르면 총액 비교는 어긋납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연간 절약액은 어떤 기준으로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연간 사용량 × (비교 상품 단가 − 1위 상품 단가)입니다. 연간 사용량은 화면에서 직접 바꿀 수 있고, 기본값은 하루 30g 단백질, 하루 10매 물티슈, 하루 1L 생수, 연 10L 세제처럼 흔한 소비 속도를 가정한 값입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배송비도 계산에 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입력한 금액만 계산합니다. 배송비가 붙는 상품이면 결제 금액에 배송비를 더해 넣으세요. 로켓배송·와우 무료배송은 0원으로 두면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기준 최저가는 언제 가격인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카드마다 확인한 날짜를 적어 두었습니다. 2026년 12월 14일 전후에 확인된 판매가이고, 쿠팡 가격은 하루에도 여러 번 바뀌므로 결제 전 상품 페이지에서 다시 확인해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f6f7f4; --card:#ffffff; --ink:#111815; --sub:#5c6b65; --line:#e4e8e3;
+    --brand:#0f766e; --brand2:#0d9488; --hot:#e11d48; --soft:#e9f4f1; --radius:16px;
+    --shadow:0 1px 2px rgba(17,24,21,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1211; --card:#131c1a; --ink:#e9f1ee; --sub:#9db0aa; --line:#23322e;
+           --soft:#14302b; --shadow:0 1px 2px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 18px}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  /* header */
+  header.top{padding:30px 0 20px; background:linear-gradient(180deg, var(--soft), transparent); border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800;
+    letter-spacing:.04em; color:var(--brand); background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:6px 12px; margin:0 0 13px}
+  .eyebrow i{width:7px; height:7px; border-radius:50%; background:var(--brand2); display:inline-block}
+  h1{font-size:clamp(24px,5.6vw,36px); line-height:1.2; margin:0 0 10px; letter-spacing:-.025em}
+  .lead{margin:0; color:var(--sub); font-size:14.5px; max-width:660px}
+  .facts{display:flex; flex-wrap:wrap; gap:6px 15px; margin-top:15px; font-size:12.5px; color:var(--sub)}
+  .facts span::before{content:"✓"; color:var(--brand); font-weight:900; margin-right:5px}
+  .lang{margin:14px 0 0; display:flex; gap:8px; flex-wrap:wrap}
+  .lang a{font-size:12.5px; font-weight:700; color:var(--brand); border:1px solid var(--line);
+    background:var(--card); border-radius:999px; padding:6px 12px}
+
+  /* disclosure */
+  .disclosure{margin:16px auto 0; padding:12px 14px; border:1px solid var(--line); border-left:3px solid var(--brand2);
+    border-radius:10px; background:var(--card); font-size:12.5px; color:var(--sub); line-height:1.5}
+  .disclosure b{color:var(--ink)}
+
+  /* tabs */
+  .tabbar{position:sticky; top:0; z-index:20; background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line); padding:10px 0 0; margin-bottom:18px}
+  .tabs{display:flex; gap:7px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto; display:flex; flex-direction:column; gap:1px; text-align:left; cursor:pointer;
+    font-family:inherit; font-size:13px; font-weight:800; color:var(--sub); background:var(--card);
+    border:1px solid var(--line); border-radius:12px; padding:9px 14px; transition:border-color .15s, color .15s, background .15s}
+  .tab small{font-size:10.5px; font-weight:700; opacity:.7}
+  .tab:hover{border-color:var(--brand2); color:var(--brand)}
+  .tab[aria-selected="true"]{background:var(--brand); border-color:var(--brand); color:#fff}
+  .tab[aria-selected="true"] small{opacity:.85}
+
+  /* metric switch */
+  .metricbar{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px}
+  .metricbar .lb{font-size:12.5px; font-weight:800; color:var(--sub)}
+  .seg{display:inline-flex; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:3px}
+  .seg button{font-family:inherit; font-size:12.5px; font-weight:800; color:var(--sub); background:transparent;
+    border:0; border-radius:999px; padding:6px 12px; cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--soft); color:var(--brand)}
+  .metricbar .formula{margin-left:auto; font-size:11.5px; color:var(--sub)}
+
+  /* presets */
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:15px 15px 13px; margin:0 0 16px}
+  .panel h2{font-size:13.5px; margin:0 0 4px; letter-spacing:-.01em}
+  .panel .sub{margin:0 0 12px; font-size:12px; color:var(--sub)}
+  .presets{display:grid; grid-template-columns:1fr; gap:9px}
+  @media (min-width:620px){ .presets{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (min-width:980px){ .presets{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .preset{display:flex; flex-direction:column; gap:5px; border:1px solid var(--line); border-radius:12px;
+    padding:11px 12px; background:var(--bg)}
+  .preset .pn{font-size:12.5px; font-weight:800; line-height:1.35}
+  .preset .pu{font-size:17px; font-weight:900; letter-spacing:-.02em; color:var(--brand)}
+  .preset .pu small{font-size:11px; font-weight:800; margin-left:1px; color:var(--sub)}
+  .preset .pm{font-size:11px; color:var(--sub); line-height:1.4}
+  .preset .pbtns{display:flex; gap:6px; margin-top:auto; padding-top:4px}
+  .preset button, .preset a{font-family:inherit; font-size:11.5px; font-weight:800; border-radius:8px;
+    padding:6px 9px; cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--brand); text-align:center}
+  .preset button:hover, .preset a:hover{border-color:var(--brand2)}
+
+  /* product cards */
+  .pgrid{display:grid; grid-template-columns:1fr; gap:11px}
+  @media (min-width:600px){ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (min-width:1000px){ .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .pcard{position:relative; display:flex; flex-direction:column; gap:8px; background:var(--card);
+    border:1px solid var(--line); border-radius:var(--radius); padding:13px 13px 12px; box-shadow:var(--shadow)}
+  .pcard.win{border-color:var(--brand2); box-shadow:0 0 0 2px color-mix(in srgb, var(--brand2) 22%, transparent)}
+  .pcard-top{display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:22px}
+  .idx{font-size:11px; font-weight:900; letter-spacing:.06em; color:var(--brand); background:var(--soft); border-radius:7px; padding:3px 8px}
+  .badge{font-size:11px; font-weight:900; color:#fff; background:var(--brand); border-radius:7px; padding:3px 8px; white-space:nowrap}
+  .badge.off{color:var(--sub); background:transparent; padding:3px 0; font-weight:800}
+  .f{display:block}
+  .f > span{display:block; font-size:11px; font-weight:800; color:var(--sub); margin:0 0 3px}
+  .f > span i{font-style:normal; opacity:.6; font-weight:700}
+  .ipt{display:flex; align-items:center; border:1px solid var(--line); border-radius:9px; background:var(--bg); overflow:hidden}
+  .ipt:focus-within{border-color:var(--brand2); box-shadow:0 0 0 3px color-mix(in srgb, var(--brand2) 16%, transparent)}
+  .ipt input{flex:1; min-width:0; width:100%; border:0; background:transparent; font-family:inherit;
+    font-size:14px; font-weight:700; color:var(--ink); padding:9px 4px 9px 10px; outline:none}
+  .ipt input::-webkit-outer-spin-button, .ipt input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .ipt input[type=number]{-moz-appearance:textfield}
+  .ipt em{flex:none; font-style:normal; font-size:11.5px; font-weight:800; color:var(--sub); padding:0 10px 0 2px}
+  .ipt button.unit{flex:none; font-family:inherit; font-size:11.5px; font-weight:900; color:var(--brand);
+    background:var(--soft); border:0; border-left:1px solid var(--line); padding:9px 9px; cursor:pointer; min-width:34px}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  .out{margin-top:2px; padding:9px 10px; border-radius:10px; background:var(--soft); display:flex; align-items:baseline; justify-content:space-between; gap:6px}
+  .out .ol{font-size:11px; font-weight:800; color:var(--sub)}
+  .out strong{font-size:17px; font-weight:900; letter-spacing:-.02em}
+  .out strong small{font-size:11px; font-weight:800; color:var(--sub); margin-left:1px}
+  .pcard .mini{display:block; text-align:center; font-size:11.5px; font-weight:800; color:var(--brand);
+    border:1px solid var(--line); border-radius:9px; padding:7px 8px; margin-top:auto}
+  .pcard .mini:hover{border-color:var(--brand2); background:var(--soft)}
+
+  /* result */
+  .result{margin:18px 0 0; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .result-head{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:14px 15px 12px; border-bottom:1px solid var(--line)}
+  .result-head h2{font-size:14px; margin:0}
+  .usage{display:flex; align-items:center; gap:7px; margin-left:auto; font-size:12px; color:var(--sub); font-weight:700}
+  .usage .ipt{background:var(--bg); border-radius:8px}
+  .usage .ipt input{padding:6px 4px 6px 9px; font-size:13px; width:82px}
+  .usage .ipt em{padding-right:8px}
+  .verdict{padding:14px 15px; border-bottom:1px solid var(--line); font-size:13.5px; line-height:1.55}
+  .verdict b{font-weight:900}
+  .verdict .big{display:block; font-size:19px; font-weight:900; letter-spacing:-.02em; color:var(--brand); margin-bottom:3px}
+  .verdict .muted{color:var(--sub); font-size:12.5px}
+  .vlist{display:grid; gap:9px; padding:14px 15px}
+  .vrow{display:grid; grid-template-columns:1fr auto; gap:2px 10px; font-size:13px}
+  .vrow .name{font-weight:800; line-height:1.4; display:flex; align-items:baseline; gap:6px; min-width:0}
+  .vrow .name span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .vrow .rank{flex:none; font-size:10.5px; font-weight:900; color:var(--sub); background:var(--soft); border-radius:6px; padding:1px 6px}
+  .vrow.win .name{color:var(--brand)}
+  .vrow .amt{font-weight:900; text-align:right; white-space:nowrap}
+  .vrow .amt small{display:block; font-size:10.5px; font-weight:700; color:var(--sub)}
+  .bar{grid-column:1 / -1; height:7px; border-radius:999px; background:var(--soft); overflow:hidden; margin-top:5px}
+  .bar i{display:block; height:100%; border-radius:999px; background:var(--brand2); opacity:.55}
+  .vrow.win .bar i{background:var(--brand); opacity:1}
+  .empty{padding:16px 15px; font-size:13px; color:var(--sub)}
+  .tools{display:flex; flex-wrap:wrap; gap:8px; padding:0 15px 15px}
+  .btn{display:inline-flex; align-items:center; gap:6px; font-family:inherit; font-size:12.5px; font-weight:800;
+    background:var(--brand); color:#fff; border:1px solid var(--brand); border-radius:10px; padding:9px 14px; cursor:pointer}
+  .btn:hover{background:var(--brand2); border-color:var(--brand2)}
+  .btn.ghost{background:transparent; color:var(--brand); border-color:var(--line)}
+  .btn.ghost:hover{background:var(--soft); border-color:var(--brand2)}
+
+  /* how / sources / faq */
+  .sec{margin:30px 0 0; padding:19px 18px; border:1px solid var(--line); border-radius:var(--radius); background:var(--card)}
+  .sec h2{font-size:15px; margin:0 0 10px; letter-spacing:-.01em}
+  .sec p, .sec li{font-size:13px; color:var(--sub); line-height:1.7}
+  .sec ol, .sec ul{margin:0; padding-left:18px}
+  .sec li::marker{color:var(--brand); font-weight:800}
+  .sec .warn{margin:12px 0 0; font-size:12px; border-top:1px dashed var(--line); padding-top:11px}
+  .src{width:100%; border-collapse:collapse; font-size:12px; margin-top:4px}
+  .src th, .src td{text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top}
+  .src th{color:var(--sub); font-weight:800; font-size:11px; letter-spacing:.02em}
+  .src td{color:var(--ink)}
+  .src td.d{color:var(--sub); white-space:nowrap}
+  details.faq{border-top:1px solid var(--line); padding:11px 0 0; margin-top:11px}
+  details.faq:first-of-type{border-top:0; margin-top:0; padding-top:0}
+  details.faq summary{cursor:pointer; font-size:13.5px; font-weight:800; list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"Q."; color:var(--brand); font-weight:900; margin-right:6px}
+  details.faq p{margin:7px 0 0; font-size:13px; color:var(--sub)}
+
+  footer{padding:28px 0 44px; color:var(--sub); font-size:12.5px; text-align:center}
+  footer p{margin:5px 0}
+  footer a{color:var(--brand); font-weight:600}
+  .footlinks{display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:center; margin:10px 0 4px}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); background:var(--ink); color:var(--bg);
+    font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; z-index:60}
+  .toast.on{opacity:.95; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>무료 · 회원가입 없음 · 서버 전송 없음</p>
+    <h1>단가 계산기 — 용량이 달라도<br>같은 잣대로 비교</h1>
+    <p class="lead">물티슈 1매당, 생수 100ml당, 프로틴 단백질 1g당, 세제 1회 세탁당.
+      최대 4개 상품을 넣으면 와우할인·쿠폰까지 반영한 <b>실결제 단가</b>로 순위를 매기고
+      <b>연간 절약액</b>을 계산합니다. 쿠팡 장보기 전에 30초.</p>
+    <div class="facts">
+      <span>4개 카테고리</span><span>4개 상품 동시 비교</span><span>1위 배지</span><span>연간 절약액</span><span>입력값은 브라우저에만</span>
+    </div>
+    <p class="lang">
+      <a href="../deals/">오늘의 최저가 보기 →</a>
+      <a href="../margin/">마진 계산기 →</a>
+      <a href="../">도구 모음 →</a>
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="disclosure"><b>대가성 안내</b> — 이 페이지의 쿠팡 링크에는 제휴 코드가 붙을 수 있습니다. 링크를 거쳐 구매하시면 판매처가 저에게 일정 수수료를 지급하며, <b>구매 가격은 달라지지 않습니다.</b> 수수료는 계산 결과와 순위에 영향을 주지 않습니다. 계산은 입력값으로만 하고, 입력한 내용은 서버로 보내지 않습니다.</p>
+</div>
+
+<div class="tabbar">
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="tablist" aria-label="비교 카테고리"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="metricbar">
+    <span class="lb">비교 기준</span>
+    <div class="seg" id="metricSeg" role="group" aria-label="비교 기준"></div>
+    <span class="formula" id="formulaText"></span>
+  </div>
+
+  <section class="panel" aria-labelledby="presetTitle">
+    <h2 id="presetTitle">오늘의 기준 최저가 <small style="font-weight:700;color:var(--sub)">— 눌러서 내 칸에 채우기</small></h2>
+    <p class="sub" id="presetSub">확인한 날짜를 카드마다 적었습니다. 값을 채운 뒤 내 상품으로 바꿔 비교하세요.</p>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <div class="pgrid" id="pgrid"></div>
+
+  <section class="result" aria-live="polite" aria-labelledby="resultTitle">
+    <div class="result-head">
+      <h2 id="resultTitle">비교 결과</h2>
+      <label class="usage" for="usageInput"><span id="usageLabel">연간 사용량</span>
+        <span class="ipt"><input id="usageInput" type="number" inputmode="decimal" min="0" step="any"><em id="usageUnit">g</em></span>
+      </label>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <div class="vlist" id="vlist"></div>
+    <div class="tools">
+      <button class="btn" type="button" id="demoBtn">예시 3개 채우기</button>
+      <button class="btn ghost" type="button" id="resetBtn">내 입력 지우기</button>
+      <button class="btn ghost" type="button" id="shareBtn">결과 요약 복사</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>이렇게 계산합니다</h2>
+    <ol>
+      <li><b>결제 금액</b>에 정가가 아니라 실제 낼 금액을 넣습니다. 와우할인·쿠폰·카드할인이 있으면 ‘할인’ 칸에 % 또는 원으로 넣으면 자동으로 빠집니다. 배송비가 붙으면 금액에 더해 넣으세요.</li>
+      <li><b>총 용량</b>은 한 팩이 아니라 <b>총량</b>으로 넣습니다. 물티슈 100매×10팩이면 1,000매, 생수 2L×12개면 24,000ml입니다. 구성이 바뀌면 이 값이 틀어져 단가가 엉뚱해집니다.</li>
+      <li><b>단가</b> = 결제 금액 ÷ 총 용량. 프로틴은 총 중량이 아니라 <b>총 단백질</b>로 나눠야 브랜드 간 비교가 됩니다. 1회 30g에 단백질 24g, 20회라면 총 단백질은 480g입니다.</li>
+      <li><b>연간 절약액</b> = 연간 사용량 × (그 상품 단가 − 1위 단가). 연간 사용량은 오른쪽 위 칸에서 바꿀 수 있고, 기본값은 흔한 소비 속도를 가정한 값입니다.</li>
+    </ol>
+    <p class="warn">같은 제품이라도 평량(물티슈 두께), 순도(WPC/WPI), 원액 농도(세제)가 다르면 단가만으로 결론이 나지 않습니다. 단가는 ‘같은 것을 더 싸게’ 고르는 도구이고, 무엇을 살지는 이 표 옆에서 함께 판단하세요.</p>
+  </section>
+
+  <section class="sec">
+    <h2>기준 최저가의 출처</h2>
+    <p>아래 값은 2026년 12월 14일 전후에 공개된 가격 비교·가격 추적 자료에서 확인한 판매가입니다. 쿠팡 가격은 하루에도 여러 번 바뀌므로, 오늘 값은 상품 페이지에서 다시 확인하세요.</p>
+    <table class="src">
+      <thead><tr><th>카테고리</th><th>확인한 값</th><th>출처</th><th>확인일</th></tr></thead>
+      <tbody id="srcRows"></tbody>
+    </table>
+    <p class="warn">이 페이지는 특정 상품을 추천하지 않습니다. 기준가는 “이 정도가 최저가”라는 눈금이고, 내 상품의 단가가 그보다 높은지 낮은지를 보는 용도입니다.</p>
+  </section>
+
+  <section class="sec">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>단가는 어떻게 계산하나요?</summary>
+      <p>결제 금액 ÷ 총 용량입니다. 물티슈는 총 매수, 생수는 총 ml, 프로틴은 총 단백질 g, 세제는 총 ml로 나눕니다. 와우할인·쿠폰이 있으면 할인 후 금액으로 계산해야 실제 지출과 맞습니다.</p></details>
+    <details class="faq"><summary>총액이 싼 상품이 단가도 싼가요?</summary>
+      <p>항상 그렇지는 않습니다. 물티슈 100매 10팩 10,890원은 1매당 11원이지만 80매 10팩 17,990원은 1매당 22원입니다. 총액 차이는 1.7배인데 매당 단가는 2.1배 벌어집니다. 묶음 구성이 다르면 총액 비교는 어긋납니다.</p></details>
+    <details class="faq"><summary>연간 절약액은 어떤 기준인가요?</summary>
+      <p>연간 사용량 × 단가 차이입니다. 기본값은 하루 30g 단백질(연 9,000g), 하루 10매 물티슈(연 3,600매), 하루 1L 생수(연 365L), 연 10L 세제입니다. 우리 집 소비 속도가 다르면 화면에서 바꾸면 계산이 바로 따라옵니다.</p></details>
+    <details class="faq"><summary>배송비도 들어가나요?</summary>
+      <p>입력한 금액만 계산합니다. 배송비가 붙는 상품은 결제 금액에 더해 넣으세요. 로켓배송·와우 무료배송은 0원으로 두면 됩니다.</p></details>
+    <details class="faq"><summary>기준 최저가는 언제 가격인가요?</summary>
+      <p>카드마다 확인한 날짜를 적었습니다. 2026년 12월 14일 전후 판매가이고, 결제 전 상품 페이지에서 최종 가격과 배송비를 꼭 확인하세요.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="footlinks">
+    <a href="../">도구 모음</a><a href="../deals/">오늘의 최저가</a><a href="../margin/">마진 계산기</a>
+    <a href="../copy/">카피 스튜디오</a><a href="../p/">가이드 라이브러리</a>
+  </div>
+  <p>© 2026 권영돌 · 단가 계산기</p>
+  <p>문의 <a href="mailto:skythink1@gmail.com">skythink1@gmail.com</a> · 010-4559-6197</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   제휴 설정 — 여기만 고치면 페이지 전체 버튼이 바뀝니다.
+   1) 쿠팡파트너스 최종 승인 후 enabled: true
+   2) afCode 에 대시보드에서 만든 단축링크(코드 또는 전체 URL)를 붙여넣기
+      예) "5XyZ12"  → https://link.coupang.com/a/5XyZ12
+      예) "https://link.coupang.com/a/5XyZ12"
+   3) 카테고리별 대표 링크가 따로 있으면 lander 에, 프리셋별 상품 링크는
+      deeplinks 에 { "프리셋id": "링크" } 형태로 넣습니다.
+   enabled: false 이면 모든 버튼이 일반 쿠팡 검색으로 나갑니다(수익 없음).
+   ══════════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  updated: "2026-12-15",
+  coupang: {
+    enabled: false,
+    afCode: "",
+    lander: "",
+    deeplinks: {},
+    searchBase: "https://www.coupang.com/np/search?q="
+  }
+};
+
+/* ── 제휴 링크 해석 ─────────────────────────────────────────────── */
+function partnersLink(code){
+  if(!code) return "";
+  if(/^https?:\/\//i.test(code)) return code;
+  return "https://link.coupang.com/a/" + String(code).replace(/^\/+/, "");
+}
+function searchUrl(query, presetId){
+  const q = (query || "").trim();
+  const plain = CONFIG.coupang.searchBase + encodeURIComponent(q || "쿠팡 최저가");
+  if(!CONFIG.coupang.enabled) return plain;
+  const deep = presetId && CONFIG.coupang.deeplinks[presetId];
+  if(deep) return deep;
+  const base = CONFIG.coupang.lander || partnersLink(CONFIG.coupang.afCode);
+  if(!base) return plain;
+  return base + (base.indexOf("?") > -1 ? "&" : "?") + "subid=" + encodeURIComponent("unitcalc");
+}
+
+/* ── 카테고리 정의 ────────────────────────────────────────────────
+   metric.annualFactor: 단가 × 연간사용량 × factor = 연간 비용 */
+const TABS = [
+  {
+    id: "protein", label: "단백질·프로틴", short: "닭가슴살·프로틴", keyword: "프로틴 닭가슴살",
+    metrics: [
+      { id: "prot", label: "단백질 1g당", unit: "원/g", usageUnit: "g", usageDefault: 9000,
+        usageHint: "하루 30g × 300일 = 9,000g", annualFactor: 1 },
+      { id: "wt", label: "100g당", unit: "원/100g", usageUnit: "g", usageDefault: 30000,
+        usageHint: "중량 기준 연 30kg", annualFactor: 0.01 }
+    ],
+    fields: [
+      { key: "weight", label: "총 중량", unit: "g", ph: "1800" },
+      { key: "protein", label: "총 단백질", unit: "g", ph: "1260", hint: "1회 단백질 × 총 횟수" }
+    ],
+    namePh: "예: 프로틴 파우더 1.8kg",
+    formula: "단가 = 결제금액 ÷ 총 단백질(g)",
+    note: "총 단백질은 1회 단백질 × 총 횟수로 넣으세요. 분말 1g ≠ 단백질 1g입니다."
+  },
+  {
+    id: "tissue", label: "물티슈·기저귀·휴지", short: "물티슈·기저귀", keyword: "물티슈 100매",
+    metrics: [
+      { id: "sheet", label: "1매당", unit: "원/매", usageUnit: "매", usageDefault: 3600,
+        usageHint: "하루 10매 × 360일 = 3,600매", annualFactor: 1 },
+      { id: "meter", label: "1m당", unit: "원/m", usageUnit: "m", usageDefault: 1200,
+        usageHint: "한 달 100m = 연 1,200m", annualFactor: 1 }
+    ],
+    fields: [
+      { key: "sheets", label: "총 매수", unit: "매", ph: "1000" },
+      { key: "meters", label: "총 길이", unit: "m", ph: "0", optional: true }
+    ],
+    namePh: "예: 물티슈 100매 10팩",
+    formula: "단가 = 결제금액 ÷ 총 매수",
+    note: "화장지는 ‘총 길이’에 롤 길이 × 롤 수를 넣고 위에서 1m당으로 바꿔 비교하세요."
+  },
+  {
+    id: "beverage", label: "생수·음료·커피", short: "생수·커피", keyword: "생수 2L",
+    metrics: [
+      { id: "ml100", label: "100ml당", unit: "원/100ml", usageUnit: "L", usageDefault: 365,
+        usageHint: "하루 1L = 연 365L", annualFactor: 10 },
+      { id: "each", label: "1개(캡슐)당", unit: "원/개", usageUnit: "개", usageDefault: 730,
+        usageHint: "하루 2캡슐 = 연 730개", annualFactor: 1 }
+    ],
+    fields: [
+      { key: "ml", label: "총 용량", unit: "ml", ph: "24000" },
+      { key: "count", label: "총 개·캡슐", unit: "개", ph: "0", optional: true }
+    ],
+    namePh: "예: 생수 2L 12개",
+    formula: "단가 = 결제금액 ÷ (총 ml ÷ 100)",
+    note: "커피는 ‘총 개·캡슐’에 개입 수를 넣고 1개(캡슐)당으로 바꿔 비교하세요."
+  },
+  {
+    id: "household", label: "세제·샴푸·주방", short: "세제·샴푸", keyword: "세탁세제 대용량",
+    metrics: [
+      { id: "ml100", label: "100ml당", unit: "원/100ml", usageUnit: "L", usageDefault: 10,
+        usageHint: "2.7L 병을 3개월에 1개 = 연 10L", annualFactor: 10 },
+      { id: "use", label: "1회당", unit: "원/회", usageUnit: "회", usageDefault: 200,
+        usageHint: "주 4회 세탁 = 연 200회", annualFactor: 1 }
+    ],
+    fields: [
+      { key: "ml", label: "총 용량", unit: "ml", ph: "2700" },
+      { key: "perUse", label: "1회 사용량", unit: "ml", ph: "0", optional: true }
+    ],
+    namePh: "예: 액체세탁세제 2.7L",
+    formula: "단가 = 결제금액 ÷ (총 ml ÷ 100)",
+    note: "1회당을 보려면 ‘1회 사용량’에 라벨의 1회 사용 ml(보통 30~40ml)를 넣으세요."
+  }
+];
+
+/* ── 기준 최저가 프리셋 (확인일 있는 값만) ──────────────────────── */
+const PRESETS = [
+  /* 단백질 */
+  { tab:"protein", metric:"prot", id:"chicken-raw", name:"생 닭가슴살 200g × 10팩 (총 단백질 439g)",
+    price:14800, f:{ weight:2000, protein:439 }, q:"닭가슴살 생 200g 10팩",
+    src:"끼니플랜 공식몰 12곳 조사", date:"2026-12-14" },
+  { tab:"protein", metric:"prot", id:"protein-18", name:"프로틴 파우더 1.8kg (단백질 1,260g)",
+    price:30400, f:{ weight:1800, protein:1260 }, q:"프로틴 1.8kg 대용량",
+    src:"쿠팡 표시가 · 칼로바이 소이 프로틴 EAA 60회 × 21g", date:"2026-11-30" },
+  { tab:"protein", metric:"prot", id:"protein-3kg", name:"프로틴 3kg (100g당 단백질 66.7g)",
+    price:39200, f:{ weight:3000, protein:2001 }, q:"프로틴 3kg",
+    src:"쿠팡 표시가 · 프로틴스토리 퓨어프로틴7", date:"2026-11-22" },
+  { tab:"protein", metric:"prot", id:"chicken-steam", name:"스팀 닭가슴살 100g × 10 (총 단백질 190g)",
+    price:26900, f:{ weight:1000, protein:190 }, q:"허닭 스팀 닭가슴살 100g",
+    src:"단픽 쿠팡 최저가 기준", date:"2026-12-14" },
+
+  /* 물티슈 */
+  { tab:"tissue", metric:"sheet", id:"wipes-riven", name:"리벤스 스페셜 민트 40g · 100매 × 10팩",
+    price:7120, f:{ sheets:1000 }, q:"리벤스 스페셜 민트 물티슈 100매 10팩",
+    src:"솜샵 실시간 가격 기록", date:"2026-12-14" },
+  { tab:"tissue", metric:"sheet", id:"wipes-tamsa", name:"탐사 클래식 · 100매 × 10팩",
+    price:7890, f:{ sheets:1000 }, q:"탐사 클래식 물티슈 100매 10팩",
+    src:"단가계산소 쿠팡 판매가", date:"2026-12-14" },
+  { tab:"tissue", metric:"sheet", id:"wipes-comet", name:"코멧 오리지널 유아용 · 100매 × 10팩",
+    price:10890, f:{ sheets:1000 }, q:"코멧 오리지널 유아용 아기물티슈 100매 10개",
+    src:"단가계산소 · 솜샵 교차 확인", date:"2026-12-14" },
+  { tab:"tissue", metric:"sheet", id:"wipes-bebesup", name:"베베숲 오리지널 · 100매 × 10팩",
+    price:12900, f:{ sheets:1000 }, q:"베베숲 오리지널 유아물티슈 100매 10팩",
+    src:"솜샵 기록(58일 중 최고가)", date:"2026-12-14" },
+
+  /* 생수·커피 */
+  { tab:"beverage", metric:"ml100", id:"water-tamsa", name:"탐사 샘물 2L × 36개 (72L)",
+    price:15990, f:{ ml:72000 }, q:"탐사 샘물 2L 36개",
+    src:"단가계산소 쿠팡 판매가", date:"2026-12-14" },
+  { tab:"beverage", metric:"ml100", id:"water-aqua", name:"아쿠아시스 2L × 12개 (24L)",
+    price:6290, f:{ ml:24000 }, q:"아쿠아시스 생수 2L 12개",
+    src:"단가계산소 쿠팡 판매가", date:"2026-12-14" },
+  { tab:"beverage", metric:"ml100", id:"water-samda", name:"삼다수 2L × 12개 (24L)",
+    price:17230, f:{ ml:24000 }, q:"삼다수 2L 12개",
+    src:"단가계산소 쿠팡 판매가", date:"2026-12-14" },
+  { tab:"beverage", metric:"each", id:"coffee-dolce", name:"돌체구스토 아메리카노 30개입",
+    price:16030, f:{ count:30 }, q:"돌체구스토 아메리카노 캡슐 30개입",
+    src:"쿠팡 상품 페이지 개당 표기", date:"2026-10-22" },
+
+  /* 세제·샴푸 */
+  { tab:"household", metric:"ml100", id:"det-tamsa", name:"탐사 액체세탁세제 2.5L × 4 (10L)",
+    price:10990, f:{ ml:10000 }, q:"탐사 액체세탁세제 2.5L 4개",
+    src:"단가계산소 쿠팡 판매가", date:"2026-12-14" },
+  { tab:"household", metric:"ml100", id:"det-tech", name:"테크 실내건조 액체세제 2.7L",
+    price:10434, f:{ ml:2700 }, q:"테크 실내건조 액체세제 2.7L",
+    src:"한국소비자원 참가격 172곳 평균", date:"2026-11-20" },
+  { tab:"household", metric:"ml100", id:"shampoo-milk", name:"밀크바오밥 오리지널 샴푸 1L",
+    price:12900, f:{ ml:1000 }, q:"밀크바오밥 샴푸 화이트머스크 1L",
+    src:"공식몰·쿠팡 확인가", date:"2026-11-21" },
+  { tab:"household", metric:"ml100", id:"shampoo-tsubaki", name:"츠바키 프리미엄 450ml × 2 (900ml)",
+    price:21260, f:{ ml:900 }, q:"츠바키 프리미엄 볼륨 앤 리페어 샴푸 450ml",
+    src:"꿀핫딜 역대 최저가 목록", date:"2026-12-15" }
+];
+
+/* ── 상태 ─────────────────────────────────────────────────────── */
+const STORE_KEY = "unitcalc.v1";
+const blank = () => ({ name:"", weight:"", protein:"", sheets:"", meters:"",
+                       ml:"", count:"", perUse:"", price:"", disc:"", discType:"won" });
+function blankTab(){ return { products:[blank(), blank(), blank(), blank()] }; }
+
+let state = {
+  tab: "protein",
+  metric: {},     // tabId -> metricId
+  usage: {},      // "tabId:metricId" -> number
+  data: {},       // tabId -> { products: [4] }
+  slots: {}       // tabId -> index of the card that gets the next preset
+};
+TABS.forEach(t => {
+  state.metric[t.id] = t.metrics[0].id;
+  t.metrics.forEach(m => { state.usage[t.id + ":" + m.id] = m.usageDefault; });
+  state.data[t.id] = blankTab();
+  state.slots[t.id] = 0;
+});
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const saved = JSON.parse(raw);
+    if(saved && saved.data){
+      TABS.forEach(t => {
+        if(saved.data[t.id] && Array.isArray(saved.data[t.id].products)){
+          state.data[t.id].products = saved.data[t.id].products.map(p => Object.assign(blank(), p)).slice(0,4);
+        }
+      });
+    }
+    if(saved && saved.usage) Object.keys(saved.usage).forEach(k => { state.usage[k] = saved.usage[k]; });
+    if(saved && saved.tab && TABS.some(t => t.id === saved.tab)) state.tab = saved.tab;
+    if(saved && saved.metric) Object.keys(saved.metric).forEach(k => {
+      const t = TABS.find(x => x.id === k);
+      if(t && t.metrics.some(m => m.id === saved.metric[k])) state.metric[k] = saved.metric[k];
+    });
+  }catch(e){ /* 저장값이 깨졌으면 새로 시작 */ }
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({ tab:state.tab, metric:state.metric, usage:state.usage, data:state.data })); }catch(e){}
+}
+
+/* ── 계산 ─────────────────────────────────────────────────────── */
+const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[,\s]/g, "")); return isFinite(n) ? n : 0; };
+const tabOf = id => TABS.find(t => t.id === id);
+const metricOf = (tab, id) => tab.metrics.find(m => m.id === id) || tab.metrics[0];
+
+function effectivePrice(p){
+  const price = num(p.price);
+  if(price <= 0) return null;
+  const d = num(p.disc);
+  if(d <= 0) return price;
+  const v = p.discType === "pct" ? price * (1 - Math.min(d, 100) / 100) : Math.max(0, price - d);
+  return Math.round(v * 100) / 100;
+}
+
+/* 상품 → 단가(원/기준단위). metricId에 해당하는 값이 없으면 null */
+function unitValue(tabId, metricId, p){
+  const eff = effectivePrice(p);
+  if(eff == null) return null;
+  if(tabId === "protein"){
+    if(metricId === "prot") return num(p.protein) > 0 ? eff / num(p.protein) : null;
+    if(metricId === "wt")   return num(p.weight) > 0 ? eff / (num(p.weight) / 100) : null;
+  }
+  if(tabId === "tissue"){
+    if(metricId === "sheet") return num(p.sheets) > 0 ? eff / num(p.sheets) : null;
+    if(metricId === "meter") return num(p.meters) > 0 ? eff / num(p.meters) : null;
+  }
+  if(tabId === "beverage"){
+    if(metricId === "ml100") return num(p.ml) > 0 ? eff / (num(p.ml) / 100) : null;
+    if(metricId === "each")  return num(p.count) > 0 ? eff / num(p.count) : null;
+  }
+  if(tabId === "household"){
+    if(metricId === "ml100") return num(p.ml) > 0 ? eff / (num(p.ml) / 100) : null;
+    if(metricId === "use")   return (num(p.ml) > 0 && num(p.perUse) > 0) ? eff * (num(p.perUse) / num(p.ml)) : null;
+  }
+  return null;
+}
+function fmtWon(v, digits){
+  if(v == null || !isFinite(v)) return "—";
+  if(v >= 100 || digits === 0) return Math.round(v).toLocaleString("ko-KR");
+  return (Math.round(v * 10) / 10).toFixed(1);
+}
+function unitText(v, unit){
+  if(v == null) return "—";
+  if(v >= 100) return Math.round(v).toLocaleString("ko-KR") + "<small>" + unit + "</small>";
+  return (Math.round(v * 10) / 10).toFixed(1) + "<small>" + unit + "</small>";
+}
+function annualCost(v, usage, factor){
+  if(v == null || usage == null || !isFinite(usage)) return null;
+  return v * usage * factor;
+}
+function label(p, i){
+  const n = (p.name || "").trim();
+  return n || ("상품 " + (i + 1));
+}
+
+/* ── 렌더: 탭 ─────────────────────────────────────────────────── */
+const $ = id => document.getElementById(id);
+const tabsEl = $("tabs"), segEl = $("metricSeg"), presetsEl = $("presets"),
+      gridEl = $("pgrid"), vlistEl = $("vlist"), verdictEl = $("verdict"),
+      usageInput = $("usageInput"), usageUnitEl = $("usageUnit"), usageLabelEl = $("usageLabel");
+
+function renderTabs(){
+  tabsEl.replaceChildren();
+  TABS.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab";
+    b.setAttribute("role", "tab");
+    b.dataset.tab = t.id;
+    b.setAttribute("aria-selected", String(t.id === state.tab));
+    b.innerHTML = t.label + "<small>" + t.short + "</small>";
+    b.addEventListener("click", () => setTab(t.id));
+    tabsEl.appendChild(b);
+  });
+}
+function renderMetricSeg(){
+  const t = tabOf(state.tab);
+  segEl.replaceChildren();
+  t.metrics.forEach(m => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = m.label;
+    b.setAttribute("aria-pressed", String(m.id === state.metric[t.id]));
+    b.addEventListener("click", () => { state.metric[t.id] = m.id; save(); renderAll(true); });
+    segEl.appendChild(b);
+  });
+  $("formulaText").textContent = t.formula;
+}
+
+/* ── 렌더: 프리셋 ─────────────────────────────────────────────── */
+function presetProduct(pr){
+  return Object.assign(blank(), pr.f, { price: pr.price, name: pr.name });
+}
+function renderPresets(){
+  const t = tabOf(state.tab), mid = state.metric[t.id];
+  const list = PRESETS.filter(p => p.tab === t.id && p.metric === mid);
+  presetsEl.replaceChildren();
+  list.forEach(pr => {
+    const v = unitValue(t.id, mid, presetProduct(pr));
+    const m = metricOf(t, mid);
+    const el = document.createElement("div");
+    el.className = "preset";
+    el.innerHTML =
+      '<span class="pn">' + pr.name + '</span>' +
+      '<span class="pu">' + unitText(v, m.unit) + '</span>' +
+      '<span class="pm">' + pr.price.toLocaleString("ko-KR") + '원 · ' + pr.src + ' · ' + pr.date + '</span>' +
+      '<span class="pbtns"><button type="button" data-fill="' + pr.id + '">이 값으로 채우기</button>' +
+      '<a href="' + searchUrl(pr.q, pr.id) + '" target="_blank" rel="nofollow sponsored noopener">쿠팡 ↗</a></span>';
+    el.querySelector("[data-fill]").addEventListener("click", () => fillPreset(pr));
+    presetsEl.appendChild(el);
+  });
+  if(!list.length){
+    presetsEl.innerHTML = '<p class="sub" style="grid-column:1/-1;margin:0">이 기준의 확인된 기준가가 아직 없습니다. 위 ‘비교 기준’을 바꾸거나 직접 입력해 비교하세요.</p>';
+  }
+  $("presetSub").textContent = list.length
+    ? "확인한 날짜를 카드마다 적었습니다. 값을 채운 뒤 내 상품으로 바꿔 비교하세요."
+    : "이 기준의 확인된 기준가가 없습니다. 직접 입력하거나 다른 기준으로 바꿔 보세요.";
+}
+
+/* ── 렌더: 상품 카드 ──────────────────────────────────────────── */
+function fieldHTML(t, p, i, f){
+  const val = p[f.key] == null ? "" : p[f.key];
+  return '<label class="f"><span>' + f.label + (f.optional ? ' <i>선택</i>' : '') + '</span>' +
+    '<div class="ipt"><input data-i="' + i + '" data-k="' + f.key + '" type="number" inputmode="decimal" step="any" min="0" ' +
+    'placeholder="' + f.ph + '" value="' + val + '"><em>' + f.unit + '</em></div></label>';
+}
+function renderCards(){
+  const t = tabOf(state.tab), mid = state.metric[t.id], m = metricOf(t, mid);
+  const prods = state.data[t.id].products;
+  gridEl.replaceChildren();
+  prods.forEach((p, i) => {
+    const el = document.createElement("article");
+    el.className = "pcard";
+    el.dataset.i = String(i);
+    el.innerHTML =
+      '<div class="pcard-top"><span class="idx">상품 ' + (i + 1) + '</span><span class="badge off" data-badge="' + i + '"></span></div>' +
+      '<label class="f"><span>상품명 <i>선택</i></span><div class="ipt"><input data-i="' + i + '" data-k="name" type="text" ' +
+        'placeholder="' + t.namePh + '" value="' + (p.name || "").replace(/"/g, "&quot;") + '"></div></label>' +
+      '<div class="row">' + t.fields.map(f => fieldHTML(t, p, i, f)).join("") + '</div>' +
+      '<label class="f"><span>결제 금액</span><div class="ipt"><input data-i="' + i + '" data-k="price" type="number" ' +
+        'inputmode="decimal" step="any" min="0" placeholder="10990" value="' + (p.price || "") + '"><em>원</em></div></label>' +
+      '<label class="f"><span>와우할인·쿠폰</span><div class="ipt">' +
+        '<input data-i="' + i + '" data-k="disc" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="' + (p.disc || "") + '">' +
+        '<button type="button" class="unit" data-i="' + i + '" data-k="discType">' + (p.discType === "pct" ? "%" : "원") + '</button></div></label>' +
+      '<div class="out"><span class="ol" data-ol="' + i + '">' + m.label + '</span><strong data-unit="' + i + '">—</strong></div>' +
+      '<a class="mini" data-search="' + i + '" href="' + searchUrl(t.keyword) + '" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 최저가 검색 ↗</a>';
+    gridEl.appendChild(el);
+  });
+}
+
+/* ── 이벤트 ───────────────────────────────────────────────────── */
+function onInput(e){
+  const inp = e.target;
+  if(!inp || !inp.dataset || !inp.dataset.k) return;
+  const i = Number(inp.dataset.i), k = inp.dataset.k;
+  if(!state.data[state.tab]) return;
+  const p = state.data[state.tab].products[i];
+  p[k] = inp.value;
+  save();
+  updateResults();
+}
+function onGridClick(e){
+  const btn = e.target.closest("button.unit");
+  if(btn){
+    const i = Number(btn.dataset.i);
+    const p = state.data[state.tab].products[i];
+    p.discType = p.discType === "pct" ? "won" : "pct";
+    btn.textContent = p.discType === "pct" ? "%" : "원";
+    save();
+    updateResults();
+    return;
+  }
+  const card = e.target.closest(".pcard");
+  if(card) state.slots[state.tab] = Number(card.dataset.i);
+}
+
+/* ── 결과 갱신 ────────────────────────────────────────────────── */
+function updateResults(){
+  const t = tabOf(state.tab), mid = state.metric[t.id], m = metricOf(t, mid);
+  const key = t.id + ":" + mid;
+  const usage = num(state.usage[key]);
+
+  usageLabelEl.textContent = "연간 사용량";
+  usageUnitEl.textContent = m.usageUnit;
+  usageInput.value = usage;
+  usageInput.title = m.usageHint;
+
+  const prods = state.data[t.id].products;
+  const rows = prods.map((p, i) => {
+    const v = unitValue(t.id, mid, p);
+    return { i: i, p: p, v: v, annual: annualCost(v, usage, m.annualFactor) };
+  });
+  const valid = rows.filter(r => r.v != null && r.v > 0).sort((a, b) => a.v - b.v);
+  const rankOf = new Map(valid.map((r, idx) => [r.i, idx]));
+
+  /* 카드 배지·단가 */
+  rows.forEach(r => {
+    const card = gridEl.querySelector('.pcard[data-i="' + r.i + '"]');
+    const badge = gridEl.querySelector('[data-badge="' + r.i + '"]');
+    const unitEl = gridEl.querySelector('[data-unit="' + r.i + '"]');
+    const ol = gridEl.querySelector('[data-ol="' + r.i + '"]');
+    if(ol) ol.textContent = m.label;
+    if(unitEl) unitEl.innerHTML = unitText(r.v, m.unit);
+    if(badge){
+      if(r.v == null){
+        badge.className = "badge off";
+        badge.textContent = "";
+      } else if(rankOf.get(r.i) === 0){
+        badge.className = "badge";
+        badge.textContent = "🥇 1위";
+      } else {
+        badge.className = "badge off";
+        badge.textContent = (rankOf.get(r.i) + 1) + "위";
+      }
+    }
+    if(card) card.classList.toggle("win", rankOf.get(r.i) === 0);
+    const link = gridEl.querySelector('[data-search="' + r.i + '"]');
+    if(link) link.href = searchUrl((r.p.name || "").trim() || t.keyword);
+  });
+
+  /* 요약 문장 */
+  if(valid.length === 0){
+    verdictEl.innerHTML = '<span class="big">아직 비교할 값이 없습니다</span>' +
+      '<span class="muted">위 기준가 카드에서 ‘이 값으로 채우기’를 누르거나, 용량과 금액을 직접 넣어 보세요. 2개 이상 들어가면 순위가 나옵니다.</span>';
+    vlistEl.replaceChildren();
+    return;
+  }
+  const win = valid[0], last = valid[valid.length - 1];
+  const saveMax = (last.v - win.v) * usage * m.annualFactor;
+  let html = '<span class="big">1위: ' + label(win.p, win.i) + ' — ' + unitText(win.v, m.unit) + '</span>';
+  const bits = [];
+  if(valid.length > 1) bits.push('2위보다 ' + m.label + ' ' + fmtWon(valid[1].v - win.v, 1) + '원 낮음');
+  if(saveMax > 0.5) bits.push('가장 비싼 쪽(' + fmtWon(last.v, 1) + m.unit + ') 대신 고르면 연 ' + Math.round(saveMax).toLocaleString("ko-KR") + '원 절약');
+  if(valid.length === 1) bits.push('상품을 하나 더 넣으면 절약액이 계산됩니다');
+  html += '<span class="muted">' + bits.join(' · ') + ' — 연간 ' + m.usageUnit + ' ' +
+    (usage || 0).toLocaleString("ko-KR") + ' 기준 (' + m.usageHint + ')</span>';
+  verdictEl.innerHTML = html;
+
+  /* 행 목록 */
+  vlistEl.replaceChildren();
+  const maxAnnual = Math.max.apply(null, valid.map(r => r.annual == null ? 0 : r.annual).concat([1]));
+  valid.forEach((r, idx) => {
+    const row = document.createElement("div");
+    row.className = "vrow" + (idx === 0 ? " win" : "");
+    const diff = idx === 0 ? 0 : (r.annual == null ? null : r.annual - win.annual);
+    row.innerHTML =
+      '<div class="name"><span class="rank">' + (idx === 0 ? "1위" : (idx + 1) + "위") + '</span><span>' + label(r.p, r.i) + '</span></div>' +
+      '<div class="amt">' + unitText(r.v, m.unit) +
+        '<small>' + (idx === 0 ? '연 ' + Math.round(r.annual || 0).toLocaleString("ko-KR") + '원' :
+          (diff == null ? '' : '+' + Math.round(diff).toLocaleString("ko-KR") + '원/년')) + '</small></div>' +
+      '<div class="bar"><i style="width:' + Math.max(6, Math.round((r.annual || 0) / maxAnnual * 100)) + '%"></i></div>';
+    vlistEl.appendChild(row);
+  });
+}
+
+/* ── 기준가 표 ────────────────────────────────────────────────── */
+function renderSources(){
+  const body = $("srcRows");
+  const list = PRESETS.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+  body.replaceChildren();
+  list.forEach(pr => {
+    const t = tabOf(pr.tab), m = metricOf(t, pr.metric);
+    const v = unitValue(pr.tab, pr.metric, presetProduct(pr));
+    const tr = document.createElement("tr");
+    tr.innerHTML = '<td>' + t.label + '</td><td>' + pr.name + ' — ' + pr.price.toLocaleString("ko-KR") +
+      '원 (' + fmtWon(v, 1) + m.unit + ')</td><td>' + pr.src + '</td><td class="d">' + pr.date + '</td>';
+    body.appendChild(tr);
+  });
+}
+
+/* ── 프리셋 채우기 / 예시 / 초기화 ─────────────────────────────── */
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("on"), 1900);
+}
+function fillPreset(pr){
+  const t = tabOf(pr.tab);
+  if(state.tab !== pr.tab){ state.tab = pr.tab; }
+  state.metric[pr.tab] = pr.metric;
+  const prods = state.data[pr.tab].products;
+  let idx = state.slots[pr.tab] != null ? state.slots[pr.tab] : 0;
+  if(num(prods[idx].price) > 0 && (prods[idx].name || "").indexOf(pr.name) !== 0){
+    const empty = prods.findIndex(p => num(p.price) <= 0);
+    if(empty === -1) idx = (idx + 1) % prods.length;
+    else idx = empty;
+  }
+  prods[idx] = Object.assign(blank(), pr.f, { price: pr.price, name: pr.name });
+  state.slots[pr.tab] = (idx + 1) % prods.length;
+  save();
+  renderAll(true);
+  toast("상품 " + (idx + 1) + "에 ‘" + pr.name + "’을 넣었습니다");
+  const card = gridEl.querySelector('.pcard[data-i="' + idx + '"]');
+  if(card) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function fillDemo(){
+  const t = tabOf(state.tab), mid = state.metric[t.id];
+  const list = PRESETS.filter(p => p.tab === t.id && p.metric === mid);
+  if(!list.length){ toast("이 기준에는 예시가 없습니다"); return; }
+  const prods = state.data[t.id].products;
+  const take = list.slice(0, 3);
+  take.forEach((pr, k) => { prods[k] = Object.assign(blank(), pr.f, { price: pr.price, name: pr.name }); });
+  state.slots[t.id] = take.length % prods.length;
+  save();
+  renderAll(true);
+  toast("예시 " + take.length + "개를 채웠습니다 — 내 상품으로 바꿔 보세요");
+}
+function resetAll(){
+  state.data[state.tab] = blankTab();
+  state.slots[state.tab] = 0;
+  save();
+  renderAll(true);
+  toast("이 카테고리 입력을 지웠습니다");
+}
+async function copySummary(){
+  const t = tabOf(state.tab), mid = state.metric[t.id], m = metricOf(t, mid);
+  const usage = num(state.usage[t.id + ":" + mid]);
+  const rows = state.data[t.id].products.map((p, i) => ({ p: p, v: unitValue(t.id, mid, p), i: i }))
+    .filter(r => r.v != null && r.v > 0).sort((a, b) => a.v - b.v);
+  if(!rows.length){ toast("비교할 값이 없습니다"); return; }
+  const lines = ["[" + t.label + " · " + m.label + " 비교] 연간 " + usage.toLocaleString("ko-KR") + " " + m.usageUnit + " 기준"];
+  rows.forEach((r, k) => {
+    lines.push((k + 1) + ". " + label(r.p, r.i) + " — " + fmtWon(r.v, 1) + m.unit +
+      " · 연 " + Math.round(annualCost(r.v, usage, m.annualFactor)).toLocaleString("ko-KR") + "원");
+  });
+  const saveMax = (rows[rows.length - 1].v - rows[0].v) * usage * m.annualFactor;
+  if(saveMax > 0) lines.push("1위로 바꾸면 최대 연 " + Math.round(saveMax).toLocaleString("ko-KR") + "원 절약");
+  const text = lines.join("\n");
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("결과 요약을 복사했습니다");
+  }catch(e){
+    toast("복사가 막혀 있습니다. 화면을 길게 눌러 복사하세요");
+  }
+}
+
+/* 이벤트는 한 번만 등록 (카드가 다시 그려져도 중복 바인딩 없음) */
+gridEl.addEventListener("input", onInput);
+gridEl.addEventListener("click", onGridClick);
+
+/* ── 전체 렌더 ────────────────────────────────────────────────── */
+function renderAll(rebuild){
+  renderTabs();
+  renderMetricSeg();
+  renderPresets();
+  if(rebuild !== false) renderCards();
+  updateResults();
+}
+function setTab(id){
+  state.tab = id;
+  save();
+  renderAll(true);
+}
+
+/* 사용량 입력 */
+usageInput.addEventListener("input", () => {
+  const t = tabOf(state.tab), mid = state.metric[t.id];
+  state.usage[t.id + ":" + mid] = num(usageInput.value);
+  save();
+  updateResults();
+});
+$("demoBtn").addEventListener("click", fillDemo);
+$("resetBtn").addEventListener("click", resetAll);
+$("shareBtn").addEventListener("click", copySummary);
+
+load();
+renderSources();
+renderAll(true);
+</script>
+</body>
+</html>
