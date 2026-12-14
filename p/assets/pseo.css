@@ -173,3 +173,13 @@ footer a{border:0; color:var(--muted)}
 .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px}
 .pill{font-size:12.5px; font-weight:700; border:1px solid var(--line-2); border-radius:999px; padding:5px 12px; color:var(--muted); background:var(--card)}
 .pill:hover{border-color:var(--brand-2); color:var(--brand)}
+
+/* Gumroad overlay script injects its own black button plus a wordmark image, which
+   paints over our label. Keep the site's own button look and drop the wordmark; the
+   overlay itself still opens from the same href. */
+a.gumroad-button{background:#fff !important; color:#0b5c56 !important; border:0 !important;
+  font-family:inherit !important; font-size:14.5px !important; font-weight:800 !important;
+  padding:11px 18px !important; border-radius:10px !important; line-height:1.2 !important;
+  transform:none !important; box-shadow:none !important; gap:0 !important}
+a.gumroad-button:hover{background:#e9fbf6 !important; color:#0b5c56 !important; transform:none !important; box-shadow:none !important}
+a.gumroad-button .logo-full{display:none !important}
