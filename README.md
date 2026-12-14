@@ -45,7 +45,7 @@
 - 생성: `python3 ../pseo-generator/build_pseo.py` → `p/*.html`, `p/index.html`, `sitemap.xml`(35 URL)을 다시 씁니다. 문구는 `../pseo-generator/pages/*.py`, 공통 렌더러·헬퍼는 `../pseo-generator/build_pseo.py`·`sitekit.py`.
 - **주의 — 생성기는 아직 20편 기준입니다**(`ALL_PAGES` 개수 = 20 검사). 성수 패션(21번째, 2026-12-14)과 성수 맛집 일본어(22번째)는 생성기 밖에서 손으로 추가했고 `p/index.html`·`sitemap.xml`도 손으로 고쳤습니다. 이 상태에서 `build_pseo.py`를 그대로 돌리면 허브와 사이트맵이 20편으로 되돌아가면서 손으로 넣은 두 편의 링크가 빠집니다. 생성기를 돌릴 일이 있으면 먼저 `pages/`에 두 편을 넣고 `ALL_PAGES == 20` 검사를 고친 뒤 실행하세요.
 - 성수 맛집 일본어 페이지는 `<html lang="ja">`, `hreflang="ja"`·`x-default`, JSON-LD `Article`+`ItemList`+`FAQPage`+`BreadcrumbList`, 같은 `pseo.css?v=20261214`를 씁니다. 내용 원본은 `../seongsu-gourmet-jp/`(유튜브 쇼츠·검증표)입니다.
-- OG 이미지: `python3 ../pseo-generator/make_pseo_og.py` (`../og-build/make_og.py`의 그리기 코드 재사용, 1200×630 4장).
+- OG 이미지: `python3 ../pseo-generator/make_pseo_og.py` (`../og-build/make_og.py`의 그리기 코드 재사용, 1200×630 4장) + 일본어 페이지용 `python3 ../pseo-generator/make_og_seongsu_jp.py` → `p/assets/og-seongsu-jp.png` (Noto Sans JP로 렌더).
 - 새 페이지를 추가할 때: `pages/` 의 `PAGES`에 dict 하나를 넣고 `build_pseo.py`의 `NAV`에 짧은 제목을 추가한 뒤 재생성합니다. slug가 20개가 아니면 빌드가 실패하도록 검사해 두었습니다(`ALL_PAGES` 개수 = 20).
 - 문구 원칙: 모든 수치는 `business/new-trend-weekly/issue-01-…md`, `new-6-kbeauty-pharma/pharmacy-oliveyoung-guide.md`, `kpop-fandom/seoul-busan-kpop-pilgrimage-guide.md`, `localize/index.html`의 규제 사전, `guides/*.html`, `gumroad-expansion/*`에서만 가져왔고, 페이지 하단 출처 표에 확인 날짜를 적었습니다.
 
