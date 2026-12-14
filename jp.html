@@ -152,6 +152,12 @@
   .btn:hover{background:#0b5f75;text-decoration:none;color:#fff}
   .btn.ghost{background:#fff;color:var(--v);border:1px solid #bae6fd}
   .btn.ghost:hover{background:var(--soft);color:var(--v)}
+  /* Gumroad 오버레이는 자기 버튼 스타일(이미지 로고·검정 배경)을 주입한다. 이 페이지의 버튼 모양을 유지하고 로고만 감춘다. */
+  a.gumroad-button{background-color:var(--v)!important;color:#fff!important;border:0!important;font-family:inherit!important;font-size:14.5px!important;font-weight:700!important;border-radius:11px!important;padding:10px 16px!important;line-height:1.4!important;justify-content:center!important;width:100%!important}
+  a.gumroad-button:hover{background-color:#0b5f75!important;color:#fff!important;transform:none!important;box-shadow:none!important}
+  a.gumroad-button .logo-full{display:none!important}
+  a.gumroad-button.ghost{background-color:#fff!important;color:var(--v)!important;border:1px solid #bae6fd!important}
+  a.gumroad-button.ghost:hover{background-color:var(--soft)!important;color:var(--v)!important}
   .note{font-size:13px;color:var(--muted)}
   table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
   th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
