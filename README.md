@@ -1,4 +1,4 @@
-# 셀러 성장 도구 5종 · Free Seller Tools
+# 셀러 성장 도구 6종 · Free Seller Tools
 
 회원가입·설치·결제 없이 브라우저에서 바로 쓰는 실무 웹툴 모음입니다.
 모든 도구는 의존성 없는 단일 HTML 파일(HTML·CSS·JS)로 만들어졌고, 입력한 값은 서버로 전송되지 않습니다.
@@ -25,9 +25,10 @@
 | Shopify·DTC 마진 프레임워크 2026 | [/guides/shopify-dtc-margin-framework.html](https://skythink1-collab.github.io/seller-tools/guides/shopify-dtc-margin-framework.html) | `guides/shopify-dtc-margin-framework.html` |
 | Korea Pharmacy & Olive Young 2026 | [/guides/korea-pharmacy-oliveyoung-2026.html](https://skythink1-collab.github.io/seller-tools/guides/korea-pharmacy-oliveyoung-2026.html) | `guides/korea-pharmacy-oliveyoung-2026.html` |
 | Seoul & Busan K-Pop Pilgrimage 2026 | [/guides/seoul-busan-kpop-pilgrimage-2026.html](https://skythink1-collab.github.io/seller-tools/guides/seoul-busan-kpop-pilgrimage-2026.html) | `guides/seoul-busan-kpop-pilgrimage-2026.html` |
-| 롱테일 라이브러리 허브 (영문 26편 + 일본어 5편 = 31편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
+| 롱테일 라이브러리 허브 (영문 28편 + 일본어 5편 = 33편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
 | K-뷰티 소싱 10편 (PDRN·올리브영 어워즈 2편·약국 2편·레티날·선크림·헤트라스·무신사·두쫀쿠) | `/p/pdrn-serum-korea-sourcing.html` 등 | `../pseo-generator/pages/kbeauty_a.py`·`kbeauty_b.py` |
 | K-Pop 성지순례 6편 (성수·홍대·강남·부산·티머니·폐업) | `/p/seoul-seongsu-kpop-spots.html` 등 | `../pseo-generator/pages/kpop.py` |
+| K-Pop 티켓팅·공연장 2편 (NOL World·Melon·YES24 비교 / 서울·싱가포르 공연장 동선·반입 규정) | [/p/kpop-concert-tickets-foreigners-2027.html](https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027.html) · [/p/kpop-concert-venues-seoul-singapore.html](https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore.html) | `../pseo-generator/pages/tickets.py` |
 | 해외 판매 규제·수수료 6편 (FDA·약기법·ROAS·FBA·MoCRA·숏폼) | `/p/amazon-us-cosmetics-fda-prohibited-claims.html` 등 | `../pseo-generator/pages/seller.py` |
 | 성수 맛집 일본어 1편 (聖水グルメBEST10) | [/p/seongsu-gourmet-japanese-2026.html](https://skythink1-collab.github.io/seller-tools/p/seongsu-gourmet-japanese-2026.html) | `p/seongsu-gourmet-japanese-2026.html` (손으로 유지) · 원본 내용 `../seongsu-gourmet-jp/seo-article-jp.html` |
 | 올리브영 어워즈WEEK 일본어 (オリーブヤング アワードWEEK 12/18〜24) | [/p/olive-young-awards-2026-sale-jp.html](https://skythink1-collab.github.io/seller-tools/p/olive-young-awards-2026-sale-jp.html) | `p/olive-young-awards-2026-sale-jp.html` (손으로 유지) · 영문 원문 `p/olive-young-awards-2026-sale-guide.html` · 생성기 `JA_TWINS` |
@@ -48,15 +49,15 @@
 - **오늘의 최저가** — 카테고리(생활·겨울가전 / 테크 / K-뷰티 / 글로벌 직구) 필터, 검색, 할인율 정렬을 갖춘 핫딜 큐레이션. 상품 데이터는 `deals/index.html`의 `deals-data` JSON 블록에 들어가고, 제휴 ID·리다이렉트는 같은 파일의 `CONFIG` 객체 하나만 고치면 전체 링크에 반영됩니다. 원본 데이터는 `../deals-curation/deals.json`이며 `../deals-curation/build_deals.py`가 주입합니다.
 - **단가 계산기 (`/unit-calc/`)** — 물티슈 1매당·생수 100ml당·프로틴 단백질 1g당·세제 1회 세탁당 실결제 단가를 최대 4개 상품으로 비교하고 1위·연간 절약액을 냅니다. 기준 최저가 프리셋 16개는 `unit-calc/index.html`의 `PRESETS` 배열(출처·확인일 포함), 쿠팡 제휴는 같은 파일 상단 `CONFIG.coupang` 하나만 고치면 전체 버튼에 반영됩니다(`enabled:true` + `afCode`). 계산 회귀 테스트는 `../unit-calc-tests/run_tests.py`.
 
-## 롱테일 라이브러리 (`/p/`) — 2026-12-14
+## 롱테일 라이브러리 (`/p/`) — 2026-12-15
 
-영문 pSEO 21편 + 일본어 1편, 모두 22편입니다. 페이지마다 고유 `<title>`·`<meta description>`·`canonical`·`og:*`·Twitter 카드, JSON-LD `Article`+`FAQPage`+`BreadcrumbList`, 목차, 관련 내부 링크 3+1개, 출처·확인일 표, 그리고 Gumroad 상품으로 바로 이어지는 결제 버튼(`class="gumroad-button"`, `gumroad.com/js/gumroad.js` 오버레이)이 들어갑니다. 결제 버튼 옆에는 같은 URL을 새 탭으로 여는 직접 링크를 함께 두어 스크립트가 막혀도 전환이 끊기지 않습니다.
+영문 pSEO 28편 + 일본어 5편, 모두 33편입니다. 페이지마다 고유 `<title>`·`<meta description>`·`canonical`·`og:*`·Twitter 카드, JSON-LD `Article`+`FAQPage`+`BreadcrumbList`, 목차, 관련 내부 링크 3+1개, 출처·확인일 표, 그리고 Gumroad 상품으로 바로 이어지는 결제 버튼(`class="gumroad-button"`, `gumroad.com/js/gumroad.js` 오버레이)이 들어갑니다. 결제 버튼 옆에는 같은 URL을 새 탭으로 여는 직접 링크를 함께 두어 스크립트가 막혀도 전환이 끊기지 않습니다.
 
-- 생성: `python3 ../pseo-generator/build_pseo.py` → `p/*.html`, `p/index.html`, `sitemap.xml`(35 URL)을 다시 씁니다. 문구는 `../pseo-generator/pages/*.py`, 공통 렌더러·헬퍼는 `../pseo-generator/build_pseo.py`·`sitekit.py`.
-- **주의 — 생성기는 아직 20편 기준입니다**(`ALL_PAGES` 개수 = 20 검사). 성수 패션(21번째, 2026-12-14)과 성수 맛집 일본어(22번째)는 생성기 밖에서 손으로 추가했고 `p/index.html`·`sitemap.xml`도 손으로 고쳤습니다. 이 상태에서 `build_pseo.py`를 그대로 돌리면 허브와 사이트맵이 20편으로 되돌아가면서 손으로 넣은 두 편의 링크가 빠집니다. 생성기를 돌릴 일이 있으면 먼저 `pages/`에 두 편을 넣고 `ALL_PAGES == 20` 검사를 고친 뒤 실행하세요.
+- 생성: `python3 ../pseo-generator/build_pseo.py` → `p/*.html`, `p/index.html`, `sitemap.xml`(52 URL)을 다시 씁니다. 문구는 `../pseo-generator/pages/*.py`, 공통 렌더러·헬퍼는 `../pseo-generator/build_pseo.py`·`sitekit.py`.
+- **손으로 유지하는 페이지**(성수 패션, 일본어 5편)는 생성기 밖 파일이지만 `build_pseo.py`의 `MANUAL_PAGES`·`MANUAL_GROUPS`·`JA_TWINS`에 등록되어 있어, 재생성해도 허브·사이트맵에서 빠지지 않고 en↔ja `hreflang`도 자동으로 붙습니다. 파일이 없으면 빌드가 실패하고, 빌드 뒤 `verify()`가 사이트맵 URL↔파일 불일치와 hreflang 누락을 검사합니다.
 - 성수 맛집 일본어 페이지는 `<html lang="ja">`, `hreflang="ja"`·`x-default`, JSON-LD `Article`+`ItemList`+`FAQPage`+`BreadcrumbList`, 같은 `pseo.css?v=20261214`를 씁니다. 내용 원본은 `../seongsu-gourmet-jp/`(유튜브 쇼츠·검증표)입니다.
 - OG 이미지: `python3 ../pseo-generator/make_pseo_og.py` (`../og-build/make_og.py`의 그리기 코드 재사용, 1200×630 4장) + 일본어 페이지용 `python3 ../pseo-generator/make_og_seongsu_jp.py` → `p/assets/og-seongsu-jp.png` (Noto Sans JP로 렌더).
-- 새 페이지를 추가할 때: `pages/` 의 `PAGES`에 dict 하나를 넣고 `build_pseo.py`의 `NAV`에 짧은 제목을 추가한 뒤 재생성합니다. slug가 20개가 아니면 빌드가 실패하도록 검사해 두었습니다(`ALL_PAGES` 개수 = 20).
+- 새 페이지를 추가할 때: `pages/` 의 `PAGES`에 dict 하나를 넣고(필요하면 `pages/__init__.py`에 모듈 등록) `build_pseo.py`의 `NAV`에 짧은 제목을 추가한 뒤 재생성합니다. `ALL_PAGES`가 20편 미만이거나 slug가 중복되면 빌드가 실패합니다.
 - 문구 원칙: 모든 수치는 `business/new-trend-weekly/issue-01-…md`, `new-6-kbeauty-pharma/pharmacy-oliveyoung-guide.md`, `kpop-fandom/seoul-busan-kpop-pilgrimage-guide.md`, `localize/index.html`의 규제 사전, `guides/*.html`, `gumroad-expansion/*`에서만 가져왔고, 페이지 하단 출처 표에 확인 날짜를 적었습니다.
 
 ## 배포
