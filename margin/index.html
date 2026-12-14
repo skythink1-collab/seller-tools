@@ -441,23 +441,23 @@ details.adv[open] summary::before{content:"–"}
       <span class="tag">디지털 상품</span>
       <h3>상세페이지 전환율을 올리는 12블록 설계 키트</h3>
       <p>숫자는 맞는데 안 팔린다면, 다음 병목은 상세페이지입니다. 기획서 한 장으로 끝내는 고전환 상세페이지 설계 키트 — 12블록 프레임워크 + AI 카피 프롬프트 60종 + 이 계산기와 같은 손익 시트. 디자인 전에 무엇을 어떤 순서로 말할지 정하는 도구입니다.</p>
-      <p><span class="price">29,000원</span> · 디지털 파일 · 결제 후 바로 다운로드</p>
-      <a class="btn primary cta" id="linkKit" href="#" data-link="kit" rel="noopener">구성과 목차 보기 →</a>
+      <p><span class="price">$19부터</span> · Basic $19 · Standard $29 · Pro $49 · 결제 후 바로 다운로드</p>
+      <a class="btn primary cta" id="linkKit" href="https://skywhisper723.gumroad.com/l/pdp-profit-kit?utm_source=margin_calc&amp;utm_medium=tool" data-link="kit" rel="noopener">구성과 목차 보기 →</a>
     </article>
 
     <article class="offer b2b">
       <span class="tag">B2B 대행</span>
       <h3>내 상품 상세페이지, 어디서 새고 있나</h3>
       <p>20년 MD가 상품 1개를 첫 3,000px·12블록 기준으로 짚어 드립니다. 지금 숫자로는 남는 게 없는데 어디를 고쳐야 할지 모르겠다면, 진단이 먼저입니다. 서면 진단, 영업일 3일 이내 회신.</p>
-      <a class="btn primary cta" id="linkB2B" href="#" data-link="b2b" rel="noopener">상세페이지 전환 진단 신청 →</a>
+      <a class="btn primary cta" id="linkB2B" href="../agency/" data-link="b2b" rel="noopener">상세페이지 전환 진단 신청 →</a>
     </article>
 
     <article class="offer aff">
-      <span class="tag">셀러 추천 도구</span>
-      <h3>재구매를 만드는 도구들</h3>
-      <p>뉴스레터·자동화·랜딩페이지까지, 셀러가 실제로 쓰는 SaaS를 모았습니다. 무료로 시작할 수 있는 것부터 확인하세요.</p>
-      <a class="btn cta" id="linkAff" href="#" data-link="aff" rel="noopener sponsored">추천 도구 보기 →</a>
-      <p class="disclosure">이 링크를 통해 가입하면 일정 수수료를 받을 수 있습니다. 이용 가격은 동일합니다.</p>
+      <span class="tag">무료 리포트</span>
+      <h3>지금 한국에서 팔리는 것, 이번 달 숫자로</h3>
+      <p>Korea Trend &amp; Sourcing Weekly Issue 01 — 이번 달 한국에서 잘 팔린 제품 10개, 소싱 최소수량, 들여오는 원가를 숫자로 정리했습니다. 이메일만 넣으면 PDF 전문을 무료로 받습니다.</p>
+      <a class="btn cta" id="linkAff" href="https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=margin_calc&amp;utm_medium=tool" data-link="aff" rel="noopener">무료로 받기 →</a>
+      <p class="disclosure">결제 없이 Gumroad가 이메일로 보내 드립니다.</p>
     </article>
   </section>
 
@@ -523,13 +523,13 @@ details.adv[open] summary::before{content:"–"}
   "use strict";
 
   /* ═══════════════════════════════════════════════════════════
-     링크 설정 — 배포 전에 아래 세 주소만 실제 URL로 바꾸세요.
-     (비워 두면 링크가 동작하지 않습니다. UTM을 붙여 두면 유입 분석이 됩니다.)
+     링크 설정 — 2026-12-14 실주소 연결 완료(세 슬롯 모두).
+     UTM을 붙여 두어 유입 분석이 됩니다.
      ═══════════════════════════════════════════════════════════ */
   var LINKS = {
-    kit:  "https://skywhisper723.gumroad.com/l/profit-roas-master-kit?utm_source=margin_calc&utm_medium=tool",
+    kit:  "https://skywhisper723.gumroad.com/l/pdp-profit-kit?utm_source=margin_calc&utm_medium=tool",  // PDP Profit Kit(12블록 + 카피 프롬프트 60종 + 마진 시트)
     b2b:  "../agency/",  // 상세페이지 진단 신청 -> 에이전시 페이지(가격표 포함)
-    aff:  "#"    // 예: "https://systeme.io/?sa=sa0000000?utm_source=margin_calc"
+    aff:  "https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=margin_calc&utm_medium=tool"  // 무료 리드마그넷(Issue 01 미리보기)
   };
 
   /* CORE:START — 계산 로직 (외부 의존 없음, 테스트 대상) */

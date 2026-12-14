@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller Tools — free tools for selling Korean products in the US and Japan</title>
+<meta name="description" content="Free browser tools for Korean brands selling abroad: a profit and break-even ROAS calculator, a listing localizer that checks 29 FDA, FTC and 薬機法 rules before you publish, and a 12-block product page X-ray. No account, no server.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e7490">
+<link rel="canonical" href="https://skythink1-collab.github.io/seller-tools/en.html">
+<link rel="alternate" hreflang="ko" href="https://skythink1-collab.github.io/seller-tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seller Tools">
+<meta property="og:title" content="Seller Tools — free tools for selling Korean products abroad">
+<meta property="og:description" content="A margin and break-even ROAS calculator, a compliance-checked listing localizer (29 rules), and a product page X-ray. Free, no login, nothing leaves your browser.">
+<meta property="og:url" content="https://skythink1-collab.github.io/seller-tools/en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://skythink1-collab.github.io/seller-tools/localize/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#0b1020; --body:#3f4759; --muted:#6b7280; --faint:#9aa3b2;
+    --line:#e4e9ef; --bg:#f6f9fb; --card:#fff; --v:#0e7490; --v2:#0891b2;
+    --soft:#ecfeff; --amber:#b45309; --amber-soft:#fffbeb; --green:#047857; --green-soft:#ecfdf5;
+    --r:16px; --shadow:0 1px 2px rgba(11,16,32,.04),0 18px 40px -30px rgba(11,16,32,.5);
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--body);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  h1,h2,h3,h4,p,ul,ol{margin:0}
+  a{color:var(--v);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .hero{color:#fff;padding:26px 0 64px;background:
+    radial-gradient(900px 340px at 12% -30%,rgba(56,189,248,.45),transparent 62%),
+    radial-gradient(700px 300px at 92% 0%,rgba(45,212,191,.38),transparent 60%),
+    linear-gradient(135deg,#04283b 0%,#06485c 52%,#0b6b7a 100%)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px;font-size:14px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.2px}
+  .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:15px}
+  .top a{color:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.08)}
+  .top a:hover{color:#fff;text-decoration:none;background:rgba(255,255,255,.16)}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a5f3fc;margin-bottom:14px}
+  h1{font-size:clamp(28px,4.6vw,44px);line-height:1.18;letter-spacing:-.02em;font-weight:800;max-width:20ch}
+  h1 em{font-style:normal;color:#a5f3fc}
+  .lede{margin-top:16px;font-size:clamp(15px,1.5vw,17.5px);color:#d8edf3;max-width:62ch}
+  .chips{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .chips li{font-size:12.5px;color:#e6f7fb;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 11px}
+  main{padding:0 0 20px}
+  .sec{padding:44px 0 4px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-h h2{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em;color:var(--ink)}
+  .sec-h .n{font-size:12px;font-weight:800;color:var(--v);background:var(--soft);border:1px solid #cffafe;border-radius:999px;padding:3px 9px}
+  .sub{color:var(--muted);font-size:14.5px;margin-bottom:22px;max-width:70ch}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+  .card h3{font-size:17.5px;color:var(--ink);letter-spacing:-.01em}
+  .card p{font-size:14.5px}
+  .tag{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--v);background:var(--soft);border:1px solid #cffafe;border-radius:999px;padding:3px 9px}
+  .tag.ko{color:var(--amber);background:var(--amber-soft);border-color:#fde68a}
+  .btn{display:inline-block;margin-top:auto;font-weight:700;font-size:14.5px;background:var(--v);color:#fff;padding:10px 16px;border-radius:11px;text-align:center}
+  .btn:hover{background:#0b5f75;text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--v);border:1px solid #bae6fd}
+  .btn.ghost:hover{background:var(--soft)}
+  .note{font-size:13px;color:var(--muted)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .steps li{counter-increment:s;position:relative;padding:16px 18px 16px 54px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14.5px}
+  .steps li::before{content:counter(s);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--v);font-weight:800;font-size:13px;display:grid;place-items:center;border:1px solid #cffafe}
+  .steps b{color:var(--ink)}
+  .kr{color:var(--amber);font-weight:600}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f1f7fa;color:var(--ink);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  tr:last-child td{border-bottom:0}
+  .price{font-weight:800;color:var(--ink);white-space:nowrap}
+  .honest{background:var(--amber-soft);border:1px solid #fde68a;border-radius:14px;padding:18px 20px;font-size:14px;color:#78350f}
+  .honest h3{color:#78350f;font-size:15.5px;margin-bottom:8px}
+  .honest ul{margin:8px 0 0;padding-left:19px}
+  footer{margin-top:36px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer a{color:var(--v)}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  @media (max-width:520px){.hero{padding-top:20px}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><span class="logo">🌐</span><span>Seller Tools</span></div>
+      <a href="https://skythink1-collab.github.io/seller-tools/" hreflang="ko" lang="ko">한국어</a>
+    </div>
+    <span class="eyebrow">Free · no account · nothing leaves your browser</span>
+    <h1>Sell Korean products abroad <em>without guessing</em>.</h1>
+    <p class="lede">Three tools for the two questions that decide a K-brand launch: what does a unit actually earn, and will the marketplace accept the words on the page. Built for sellers moving Korean products into Amazon US, Shopify and Qoo10 Japan.</p>
+    <ul class="chips">
+      <li>Profit &amp; break-even ROAS</li>
+      <li>29 FDA / FTC / 薬機法 rules</li>
+      <li>Amazon US · Shopify · Qoo10 JP</li>
+      <li>Single HTML file, no CDN</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sec" aria-labelledby="tools">
+    <div class="sec-h"><span class="n">01</span><h2 id="tools">Start with a tool</h2></div>
+    <p class="sub">Everything runs in the browser. There is no sign-up, no upload and no server: the numbers and the product copy stay on your device.</p>
+    <div class="grid g3">
+
+      <article class="card">
+        <span class="tag">English UI</span>
+        <h3>Profit &amp; break-even ROAS calculator</h3>
+        <p>Price, landed cost, shipping, fulfilment, platform fee, fixed fee, return rate and ad cost in. Net profit per unit, margin, break-even ROAS, break-even ACOS, and the units you need for a monthly profit goal out.</p>
+        <p class="note">Shopify, Amazon FBA, Etsy and TikTok Shop fee presets. Sensitivity for price ±5%, cost ±10% and ad spend +50%.</p>
+        <a class="btn" href="https://skythink1-collab.github.io/seller-tools/margin/en.html?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">Open the calculator</a>
+      </article>
+
+      <article class="card">
+        <span class="tag ko">Korean input · Korean UI</span>
+        <h3>Listing localizer with a 29-rule compliance check</h3>
+        <p>Paste a Korean product name and its selling points. Get an Amazon US or Shopify US listing in English — title, five bullets, A+ module copy, backend search terms — or a Qoo10 Japan listing in Japanese: 商品名, 5つのポイント, 商品説明, 検索キーワード.</p>
+        <p class="note">Before it writes anything, it flags claims that get listings suppressed: 치료·완치 (cure), 아토피·여드름 (disease names), 재생 (regeneration), 혈당 (blood sugar), 부작용 없음 (no side effects), FDA 승인, 유기농, 효과 보장. Each flag comes with a replacement line you can actually publish.</p>
+        <a class="btn" href="https://skythink1-collab.github.io/seller-tools/localize/?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">Open the localizer</a>
+      </article>
+
+      <article class="card">
+        <span class="tag ko">Korean UI</span>
+        <h3>Product page X-ray (12 blocks)</h3>
+        <p>Paste a product page and its numbers. Get the top five places revenue leaks, a conversion score, rewritten hooks, the legal display risks in the copy, and the monthly profit the fixes would add.</p>
+        <p class="note">Useful when the listing is live but not converting.</p>
+        <a class="btn ghost" href="https://skythink1-collab.github.io/seller-tools/xray/?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">Open the X-ray</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how">
+    <div class="sec-h"><span class="n">02</span><h2 id="how">Using the localizer when you don’t read Korean</h2></div>
+    <p class="sub">The interface is Korean because the input is Korean product copy. The four steps take about two minutes; the output is English and Japanese.</p>
+    <ol class="steps">
+      <li><b>Fill the product block.</b> <span class="kr">국문 상품명</span> is the product name, <span class="kr">카테고리</span> category, <span class="kr">핵심 소구점</span> up to three selling points, <span class="kr">원문 상세 카피</span> your existing detail-page copy. Optional: <span class="kr">브랜드명</span>, <span class="kr">용량·규격</span>, <span class="kr">핵심 성분</span>.</li>
+      <li><b>Pick the market.</b> <span class="kr">타깃 마켓</span>: Amazon US, Shopify US, or Qoo10 JP.</li>
+      <li><b>Press 리스팅 만들기</b> (“build the listing”). Anything risky is listed first, with the law it touches and a safer sentence to use instead.</li>
+      <li><b>Copy the blocks</b> — title, five bullets, A+ description, backend keywords — with the copy button beside each block.</li>
+    </ol>
+    <p class="note" style="margin-top:14px">Three listings a month are free. Usage is counted in your own browser, not on a server. After that the page offers a paid plan; nothing is charged automatically.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="rules">
+    <div class="sec-h"><span class="n">03</span><h2 id="rules">What the 29 rules actually check</h2></div>
+    <p class="sub">Seventeen are high severity (a claim that can reclassify a cosmetic as a drug, or stop a listing), twelve are medium (a claim that needs evidence). Each rule belongs to a market, so the same sentence can pass in the US and fail in Japan — 미백 is an ordinary cosmetic word in the US and a quasi-drug claim under 薬機法.</p>
+    <table>
+      <thead><tr><th>Example input</th><th>What it triggers</th><th>Market</th></tr></thead>
+      <tbody>
+        <tr><td>치료, 완치, 질병을 고치다</td><td>FDA drug claim · 薬機法 医薬品の効能効果</td><td>US · JP</td></tr>
+        <tr><td>아토피, 여드름, 피부염</td><td>Disease name in a cosmetic claim</td><td>US · JP</td></tr>
+        <tr><td>재생, 콜라겐 생성</td><td>Structure/function change</td><td>US · JP</td></tr>
+        <tr><td>미백, 기미 제거</td><td>Quasi-drug efficacy (美白)</td><td>JP (evidence only in US)</td></tr>
+        <tr><td>혈당, 혈압, 콜레스테롤</td><td>Disease-related claim</td><td>US · JP</td></tr>
+        <tr><td>부작용 없음, 무해</td><td>Absolute safety claim</td><td>US · JP</td></tr>
+        <tr><td>FDA 승인</td><td>There is no FDA approval for cosmetics</td><td>US</td></tr>
+        <tr><td>유기농, 100% 천연</td><td>USDA organic certification required</td><td>US · JP</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec" aria-labelledby="research">
+    <div class="sec-h"><span class="n">04</span><h2 id="research">If you buy Korean products for a living</h2></div>
+    <p class="sub">The tools answer “can I sell it and what does it earn”. The weekly brief answers “what is moving on the Korean shelf this week, at what cost, under which rule”.</p>
+    <div class="grid g3">
+      <article class="card">
+        <span class="tag">Free preview</span>
+        <h3>Korea Trend &amp; Sourcing Weekly — Issue 01 preview</h3>
+        <p>The opening pages of Issue 01 “The December Shelf”: who the brief is for, how an issue is read, and the seven numbers that describe this month’s Korean shelf.</p>
+        <a class="btn" href="https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">Get the free preview</a>
+      </article>
+      <article class="card">
+        <span class="tag">$19</span>
+        <h3>Issue 01 — The December Shelf</h3>
+        <p>Ten products moving in Korea, each with shelf price, sourcing route, compliance load per market and the call. Plus what a Korean ODM will do for a first order, and a 30/60/90 plan.</p>
+        <a class="btn ghost" href="https://skywhisper723.gumroad.com/l/issue-01-december-shelf?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">Read Issue 01</a>
+      </article>
+      <article class="card">
+        <span class="tag">$29 / month</span>
+        <h3>Korea Trend &amp; Sourcing Weekly</h3>
+        <p>The same read every week, with the source and date behind every price and rank. Basic $29 a month, Pro $79 for the sourcing and compliance depth.</p>
+        <a class="btn ghost" href="https://skywhisper723.gumroad.com/l/korea-trend-weekly?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">See the subscription</a>
+      </article>
+    </div>
+    <p class="note" style="margin-top:14px">Shopping in Korea rather than selling: the <a href="https://skywhisper723.gumroad.com/l/koreapharmacy?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">Korea Pharmacy &amp; Olive Young guide 2026</a> is $17.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="kits">
+    <div class="sec-h"><span class="n">05</span><h2 id="kits">The paid kits behind the tools</h2></div>
+    <p class="sub">The free tools are the argument; the kits are the whole system. Everything is a one-time download, no subscription.</p>
+    <div class="grid g3">
+      <article class="card">
+        <span class="tag">From $19</span>
+        <h3>The PDP Profit Kit</h3>
+        <p>A 12-block product page framework, 60 copy prompts and a margin calculator — the same 12 blocks the X-ray scores your page against.</p>
+        <a class="btn ghost" href="https://skywhisper723.gumroad.com/l/pdp-profit-kit?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">See the kit</a>
+      </article>
+      <article class="card">
+        <span class="tag">From $24</span>
+        <h3>E-Commerce Profit, Pricing &amp; ROAS Master Kit</h3>
+        <p>A 10-sheet workbook and a 35-page playbook: pricing ladders, break-even ROAS per channel, and the decision rules behind the calculator.</p>
+        <a class="btn ghost" href="https://skywhisper723.gumroad.com/l/profit-roas-master-kit?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">See the kit</a>
+      </article>
+      <article class="card">
+        <span class="tag">$59</span>
+        <h3>Growth Operator Bundle</h3>
+        <p>Three kits in one: profit and ROAS, faceless short-form content, and a B2B outreach system. $59 against $72 bought separately.</p>
+        <a class="btn ghost" href="https://skywhisper723.gumroad.com/l/growth-operator-bundle?utm_source=en_hub&amp;utm_medium=landing&amp;utm_campaign=launch">See the bundle</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="limits">
+    <div class="sec-h"><span class="n">06</span><h2 id="limits">What these tools are not</h2></div>
+    <div class="honest">
+      <h3>Read this before you rely on a green check</h3>
+      <ul>
+        <li><b>Not legal advice.</b> The rule set covers claims that most often stop a cosmetic, food or supplement listing in the US and Japan. It is a first pass, not a regulatory review, and the rules change.</li>
+        <li><b>Not a translator.</b> It writes marketplace copy from the facts you give it. If the product name or ingredient list is wrong, the listing is wrong.</li>
+        <li><b>Ingredients are yours.</b> The tool never invents an ingredient or a certification; it only uses what you type.</li>
+        <li><b>No data leaves the page.</b> That also means no history: clear your browser and the free quota and the saved inputs go with it.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>Built in Seoul. © 2026 Young-dol Kwon.</span>
+    <span>·</span>
+    <span><a href="https://skythink1-collab.github.io/seller-tools/">한국어 도구 모음</a></span>
+    <span>·</span>
+    <span><a href="mailto:skythink1@gmail.com">skythink1@gmail.com</a></span>
+    <span>·</span>
+    <span>Last updated 14 December 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
