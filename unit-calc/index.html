@@ -763,7 +763,7 @@ function updateResults(){
 
   usageLabelEl.textContent = "연간 사용량";
   usageUnitEl.textContent = m.usageUnit;
-  usageInput.value = usage;
+  if(document.activeElement !== usageInput) usageInput.value = usage;
   usageInput.title = m.usageHint;
 
   const prods = state.data[t.id].products;
@@ -813,8 +813,8 @@ function updateResults(){
   if(valid.length > 1) bits.push('2위보다 ' + m.label + ' ' + fmtWon(valid[1].v - win.v, 1) + '원 낮음');
   if(saveMax > 0.5) bits.push('가장 비싼 쪽(' + fmtWon(last.v, 1) + m.unit + ') 대신 고르면 연 ' + Math.round(saveMax).toLocaleString("ko-KR") + '원 절약');
   if(valid.length === 1) bits.push('상품을 하나 더 넣으면 절약액이 계산됩니다');
-  html += '<span class="muted">' + bits.join(' · ') + ' — 연간 ' + m.usageUnit + ' ' +
-    (usage || 0).toLocaleString("ko-KR") + ' 기준 (' + m.usageHint + ')</span>';
+  html += '<span class="muted">' + bits.join(' · ') + ' — 연간 ' +
+    (usage || 0).toLocaleString("ko-KR") + m.usageUnit + ' 기준 (' + m.usageHint + ')</span>';
   verdictEl.innerHTML = html;
 
   /* 행 목록 */
