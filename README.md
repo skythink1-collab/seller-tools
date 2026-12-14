@@ -24,13 +24,15 @@
 | Shopify·DTC 마진 프레임워크 2026 | [/guides/shopify-dtc-margin-framework.html](https://skythink1-collab.github.io/seller-tools/guides/shopify-dtc-margin-framework.html) | `guides/shopify-dtc-margin-framework.html` |
 | Korea Pharmacy & Olive Young 2026 | [/guides/korea-pharmacy-oliveyoung-2026.html](https://skythink1-collab.github.io/seller-tools/guides/korea-pharmacy-oliveyoung-2026.html) | `guides/korea-pharmacy-oliveyoung-2026.html` |
 | Seoul & Busan K-Pop Pilgrimage 2026 | [/guides/seoul-busan-kpop-pilgrimage-2026.html](https://skythink1-collab.github.io/seller-tools/guides/seoul-busan-kpop-pilgrimage-2026.html) | `guides/seoul-busan-kpop-pilgrimage-2026.html` |
-| 롱테일 라이브러리 허브 (영문 26편 + 일본어 3편 = 29편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
+| 롱테일 라이브러리 허브 (영문 26편 + 일본어 5편 = 31편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
 | K-뷰티 소싱 10편 (PDRN·올리브영 어워즈 2편·약국 2편·레티날·선크림·헤트라스·무신사·두쫀쿠) | `/p/pdrn-serum-korea-sourcing.html` 등 | `../pseo-generator/pages/kbeauty_a.py`·`kbeauty_b.py` |
 | K-Pop 성지순례 6편 (성수·홍대·강남·부산·티머니·폐업) | `/p/seoul-seongsu-kpop-spots.html` 등 | `../pseo-generator/pages/kpop.py` |
 | 해외 판매 규제·수수료 6편 (FDA·약기법·ROAS·FBA·MoCRA·숏폼) | `/p/amazon-us-cosmetics-fda-prohibited-claims.html` 등 | `../pseo-generator/pages/seller.py` |
 | 성수 맛집 일본어 1편 (聖水グルメBEST10) | [/p/seongsu-gourmet-japanese-2026.html](https://skythink1-collab.github.io/seller-tools/p/seongsu-gourmet-japanese-2026.html) | `p/seongsu-gourmet-japanese-2026.html` (손으로 유지) · 원본 내용 `../seongsu-gourmet-jp/seo-article-jp.html` |
 | 올리브영 어워즈WEEK 일본어 (オリーブヤング アワードWEEK 12/18〜24) | [/p/olive-young-awards-2026-sale-jp.html](https://skythink1-collab.github.io/seller-tools/p/olive-young-awards-2026-sale-jp.html) | `p/olive-young-awards-2026-sale-jp.html` (손으로 유지) · 영문 원문 `p/olive-young-awards-2026-sale-guide.html` · 생성기 `JA_TWINS` |
 | 한국 약국 흉터·여드름 연고 일본어 (韓国薬局の傷あと・ニキビ軟膏) | [/p/korea-pharmacy-acne-scar-creams-jp.html](https://skythink1-collab.github.io/seller-tools/p/korea-pharmacy-acne-scar-creams-jp.html) | `p/korea-pharmacy-acne-scar-creams-jp.html` (손으로 유지) · 영문 원문 `p/korea-pharmacy-acne-scar-creams-2026.html` · 생성기 `JA_TWINS` |
+| 북촌 17시 과태료 일본어 (北村韓屋村 17時ルール) | [/p/bukchon-hanok-1700-curfew-fine-2026-jp.html](https://skythink1-collab.github.io/seller-tools/p/bukchon-hanok-1700-curfew-fine-2026-jp.html) | `p/bukchon-hanok-1700-curfew-fine-2026-jp.html` (손으로 유지) · 영문 원문 `p/bukchon-hanok-1700-curfew-fine-2026.html` · 생성기 `JA_TWINS` |
+| 즉시 텍스리펀 일본어 (韓国 免税還付 2026) | [/p/korea-tax-refund-2026-airport-instant-jp.html](https://skythink1-collab.github.io/seller-tools/p/korea-tax-refund-2026-airport-instant-jp.html) | `p/korea-tax-refund-2026-airport-instant-jp.html` (손으로 유지) · 영문 원문 `p/korea-tax-refund-2026-airport-instant.html` · 생성기 `JA_TWINS` |
 
 ## 각 도구가 하는 일
 
