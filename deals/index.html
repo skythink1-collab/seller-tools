@@ -415,7 +415,7 @@ function compareTable(deal) {
   if (!quotes.length) return "";
   const rows = quotes.map(q => {
     const win = q.total != null && r.bestTotal != null && q.total === r.bestTotal;
-    const label = PLAT[q.platform] || q.label || q.platform;
+    const label = q.label || PLAT[q.platform] || q.platform;
     const ship = q.shipping == null ? "?" : (q.shipping === 0 ? "무료" : won(q.shipping));
     const total = q.total == null ? "미확인" : won(q.total);
     const cond = q.condition && q.condition !== "무료배송" && q.condition !== "배송비 2,500원"
