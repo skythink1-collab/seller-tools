@@ -19,6 +19,7 @@
 | 해외 리스팅 로컬라이저 (아마존·쇼피파이·큐텐) | [/localize/](https://skythink1-collab.github.io/seller-tools/localize/) | `localize/index.html` |
 | 커머스 카피 스튜디오 (상품명·숏폼 대본) | [/copy/](https://skythink1-collab.github.io/seller-tools/copy/) | `copy/index.html` |
 | K-Pop 컴백·콘서트 트래커 | [/kpop/](https://skythink1-collab.github.io/seller-tools/kpop/) | `kpop/index.html` |
+| 단가 계산기 (1매·100ml·단백질 1g당 4개 비교) | [/unit-calc/](https://skythink1-collab.github.io/seller-tools/unit-calc/) | `unit-calc/index.html` |
 | 오늘의 최저가 · 핫딜 큐레이션 (매일 업데이트) | [/deals/](https://skythink1-collab.github.io/seller-tools/deals/) | `deals/index.html` |
 | 영문 가이드 허브 (SEO) | [/guides/](https://skythink1-collab.github.io/seller-tools/guides/) | `guides/index.html` |
 | Shopify·DTC 마진 프레임워크 2026 | [/guides/shopify-dtc-margin-framework.html](https://skythink1-collab.github.io/seller-tools/guides/shopify-dtc-margin-framework.html) | `guides/shopify-dtc-margin-framework.html` |
@@ -45,6 +46,7 @@
 - **카피 스튜디오** — 상품명·카테고리·핵심 혜택으로 네이버(50자)·쿠팡(100자)·릴스·틱톡 규격에 맞춘 제목 5개와 30초 숏폼 대본 3편을 만들고, 표시광고법 위험 표현을 점검합니다.
 - **K-Pop 트래커** — 컴백 카운트다운, 포토카드 컬렉션 진행률, 콘서트 준비 체크리스트. 데이터는 브라우저 localStorage에만 저장됩니다.
 - **오늘의 최저가** — 카테고리(생활·겨울가전 / 테크 / K-뷰티 / 글로벌 직구) 필터, 검색, 할인율 정렬을 갖춘 핫딜 큐레이션. 상품 데이터는 `deals/index.html`의 `deals-data` JSON 블록에 들어가고, 제휴 ID·리다이렉트는 같은 파일의 `CONFIG` 객체 하나만 고치면 전체 링크에 반영됩니다. 원본 데이터는 `../deals-curation/deals.json`이며 `../deals-curation/build_deals.py`가 주입합니다.
+- **단가 계산기 (`/unit-calc/`)** — 물티슈 1매당·생수 100ml당·프로틴 단백질 1g당·세제 1회 세탁당 실결제 단가를 최대 4개 상품으로 비교하고 1위·연간 절약액을 냅니다. 기준 최저가 프리셋 16개는 `unit-calc/index.html`의 `PRESETS` 배열(출처·확인일 포함), 쿠팡 제휴는 같은 파일 상단 `CONFIG.coupang` 하나만 고치면 전체 버튼에 반영됩니다(`enabled:true` + `afCode`). 계산 회귀 테스트는 `../unit-calc-tests/run_tests.py`.
 
 ## 롱테일 라이브러리 (`/p/`) — 2026-12-14
 
