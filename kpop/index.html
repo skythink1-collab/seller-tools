@@ -97,10 +97,12 @@
   .chk input{margin:3px 0 0;accent-color:var(--accent)}
   .chk.done span{text-decoration:line-through;color:var(--muted)}
   .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .quicknav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;align-items:center}
   .quicknav a{font-size:12.5px;text-decoration:none;color:var(--ink);background:#fff;
     border:1px solid var(--line);border-radius:99px;padding:7px 12px}
   .quicknav a:hover{border-color:var(--accent);color:var(--accent)}
+  .langsw{display:flex;gap:8px;margin-left:auto}
+  .langsw a{border-style:dashed}
   .readfirst{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
   .disc a{color:var(--accent);text-decoration:none}
   .offer{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);
@@ -149,9 +151,7 @@
     <a href="../p/kpop-concert-venues-seoul-singapore.html">Venues: exits &amp; bags</a>
     <a href="../p/closed-kpop-venues-2026.html">What has closed</a>
     <a href="../p/busan-kpop-pilgrimage-guide.html">Busan in a day or two</a>
-    <a href="../p/">All 35 free guides</a>
-    <a href="../jp.html" lang="ja">日本語ガイド</a>
-    <a href="../en.html">English hub</a>
+    <span class="langsw"><a href="../jp.html" lang="ja">日本語ガイド</a><a href="../en.html">English hub</a></span>
   </nav>
 
   <section class="section" id="comebackSec">
