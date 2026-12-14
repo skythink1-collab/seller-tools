@@ -252,12 +252,18 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skythink1-collab.github.io/seller-tools/p/olive-young-awards-2026-sale-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://skythink1-collab.github.io/seller-tools/p/olive-young-awards-2026-sale-jp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skythink1-collab.github.io/seller-tools/p/olive-young-awards-2026-sale-guide.html"/>
   </url>
   <url>
     <loc>https://skythink1-collab.github.io/seller-tools/p/korea-pharmacy-acne-scar-creams-2026.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skythink1-collab.github.io/seller-tools/p/korea-pharmacy-acne-scar-creams-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://skythink1-collab.github.io/seller-tools/p/korea-pharmacy-acne-scar-creams-jp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skythink1-collab.github.io/seller-tools/p/korea-pharmacy-acne-scar-creams-2026.html"/>
   </url>
   <url>
     <loc>https://skythink1-collab.github.io/seller-tools/p/bukchon-hanok-1700-curfew-fine-2026.html</loc>
@@ -288,5 +294,23 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skythink1-collab.github.io/seller-tools/p/olive-young-awards-2026-sale-jp.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skythink1-collab.github.io/seller-tools/p/olive-young-awards-2026-sale-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://skythink1-collab.github.io/seller-tools/p/olive-young-awards-2026-sale-jp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skythink1-collab.github.io/seller-tools/p/olive-young-awards-2026-sale-guide.html"/>
+  </url>
+  <url>
+    <loc>https://skythink1-collab.github.io/seller-tools/p/korea-pharmacy-acne-scar-creams-jp.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skythink1-collab.github.io/seller-tools/p/korea-pharmacy-acne-scar-creams-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://skythink1-collab.github.io/seller-tools/p/korea-pharmacy-acne-scar-creams-jp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skythink1-collab.github.io/seller-tools/p/korea-pharmacy-acne-scar-creams-2026.html"/>
   </url>
 </urlset>
