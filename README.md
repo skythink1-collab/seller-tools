@@ -11,6 +11,7 @@
 |---|---|---|
 | **B2B 에이전시 · 기업 도입 (한국어)** | [/agency/](https://skythink1-collab.github.io/seller-tools/agency/) | `agency/index.html` · `agency/agency.css` |
 | **B2B agency (English)** | [/agency/en.html](https://skythink1-collab.github.io/seller-tools/agency/en.html) | `agency/en.html` · `agency/agency.css` |
+| **Seller Tools — English entry (tools·localizer walkthrough·kits)** | [/en.html](https://skythink1-collab.github.io/seller-tools/en.html) | `en.html` (원본 `../global-launch-kit/english-entry/en.html`) |
 | 쇼핑몰 마진 계산기 (한국어) | [/margin/](https://skythink1-collab.github.io/seller-tools/margin/) | `margin/index.html` |
 | Profit & Break-Even ROAS Calculator (English) | [/margin/en.html](https://skythink1-collab.github.io/seller-tools/margin/en.html) | `margin/en.html` |
 | AI 상세페이지 X-Ray 진단 | [/xray/](https://skythink1-collab.github.io/seller-tools/xray/) | `xray/index.html` |
