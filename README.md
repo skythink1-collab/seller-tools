@@ -25,7 +25,7 @@
 | Shopify·DTC 마진 프레임워크 2026 | [/guides/shopify-dtc-margin-framework.html](https://skythink1-collab.github.io/seller-tools/guides/shopify-dtc-margin-framework.html) | `guides/shopify-dtc-margin-framework.html` |
 | Korea Pharmacy & Olive Young 2026 | [/guides/korea-pharmacy-oliveyoung-2026.html](https://skythink1-collab.github.io/seller-tools/guides/korea-pharmacy-oliveyoung-2026.html) | `guides/korea-pharmacy-oliveyoung-2026.html` |
 | Seoul & Busan K-Pop Pilgrimage 2026 | [/guides/seoul-busan-kpop-pilgrimage-2026.html](https://skythink1-collab.github.io/seller-tools/guides/seoul-busan-kpop-pilgrimage-2026.html) | `guides/seoul-busan-kpop-pilgrimage-2026.html` |
-| 롱테일 라이브러리 허브 (영문 31편 + 일본어 11편 + 한국어 2편 = 44편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
+| 롱테일 라이브러리 허브 (영문 32편 + 일본어 12편 + 한국어 2편 = 46편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
 | K-뷰티 소싱 10편 (PDRN·올리브영 어워즈 2편·약국 2편·레티날·선크림·헤트라스·무신사·두쫀쿠) | `/p/pdrn-serum-korea-sourcing.html` 등 | `../pseo-generator/pages/kbeauty_a.py`·`kbeauty_b.py` |
 | K-Pop 성지순례 6편 (성수·홍대·강남·부산·티머니·폐업) | `/p/seoul-seongsu-kpop-spots.html` 등 | `../pseo-generator/pages/kpop.py` |
 | K-Pop 티켓팅·공연장 2편 (NOL World·Melon·YES24 비교 / 서울·싱가포르 공연장 동선·반입 규정) | [/p/kpop-concert-tickets-foreigners-2027.html](https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027.html) · [/p/kpop-concert-venues-seoul-singapore.html](https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore.html) | `../pseo-generator/pages/tickets.py` |
@@ -54,7 +54,7 @@
 
 ## 롱테일 라이브러리 (`/p/`) — 2026-12-15
 
-영문 pSEO 31편 + 일본어 11편 + 한국어 2편, 모두 44편입니다. 한국어 2편(단위단가 기준표·가짜 할인 판별)은 Gumroad 결제 버튼 대신 무료 도구(`/unit-calc/`·`/deals/`)로 연결됩니다. 페이지마다 고유 `<title>`·`<meta description>`·`canonical`·`og:*`·Twitter 카드, JSON-LD `Article`+`FAQPage`+`BreadcrumbList`, 목차, 관련 내부 링크 3+1개, 출처·확인일 표, 그리고 Gumroad 상품으로 바로 이어지는 결제 버튼(`class="gumroad-button"`, `gumroad.com/js/gumroad.js` 오버레이)이 들어갑니다. 결제 버튼 옆에는 같은 URL을 새 탭으로 여는 직접 링크를 함께 두어 스크립트가 막혀도 전환이 끊기지 않습니다.
+영문 pSEO 32편 + 일본어 12편 + 한국어 2편, 모두 46편입니다. 한국어 2편(단위단가 기준표·가짜 할인 판별)은 Gumroad 결제 버튼 대신 무료 도구(`/unit-calc/`·`/deals/`)로 연결됩니다. 페이지마다 고유 `<title>`·`<meta description>`·`canonical`·`og:*`·Twitter 카드, JSON-LD `Article`+`FAQPage`+`BreadcrumbList`, 목차, 관련 내부 링크 3+1개, 출처·확인일 표, 그리고 Gumroad 상품으로 바로 이어지는 결제 버튼(`class="gumroad-button"`, `gumroad.com/js/gumroad.js` 오버레이)이 들어갑니다. 결제 버튼 옆에는 같은 URL을 새 탭으로 여는 직접 링크를 함께 두어 스크립트가 막혀도 전환이 끊기지 않습니다.
 
 - 생성: `python3 ../pseo-generator/build_pseo.py` → `p/*.html`, `p/index.html`, `sitemap.xml`(63 URL)을 다시 씁니다. 문구는 `../pseo-generator/pages/*.py`, 공통 렌더러·헬퍼는 `../pseo-generator/build_pseo.py`·`sitekit.py`.
 - **손으로 유지하는 페이지**(성수 패션, 일본어 8편)는 생성기 밖 파일이지만 `build_pseo.py`의 `MANUAL_PAGES`·`MANUAL_GROUPS`·`JA_TWINS`에 등록되어 있어, 재생성해도 허브·사이트맵에서 빠지지 않고 en↔ja `hreflang`도 자동으로 붙습니다. 파일이 없으면 빌드가 실패하고, 빌드 뒤 `verify()`가 사이트맵 URL↔파일 불일치와 hreflang 누락을 검사합니다.
