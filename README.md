@@ -12,7 +12,7 @@
 | **B2B 에이전시 · 기업 도입 (한국어)** | [/agency/](https://skythink1-collab.github.io/seller-tools/agency/) | `agency/index.html` · `agency/agency.css` |
 | **B2B agency (English)** | [/agency/en.html](https://skythink1-collab.github.io/seller-tools/agency/en.html) | `agency/en.html` · `agency/agency.css` |
 | **Seller Tools — English entry (tools·localizer walkthrough·kits)** | [/en.html](https://skythink1-collab.github.io/seller-tools/en.html) | `en.html` (원본 `../global-launch-kit/english-entry/en.html`) |
-| **Japanese entry — ソウル実践ガイド10選 (일본인 관광객 유입 허브)** | [/jp.html](https://skythink1-collab.github.io/seller-tools/jp.html) | `jp.html` (손으로 유지) |
+| **Japanese entry — ソウル実践ガイド11選 (일본인 관광객 유입 허브)** | [/jp.html](https://skythink1-collab.github.io/seller-tools/jp.html) | `jp.html` (손으로 유지) |
 | 쇼핑몰 마진 계산기 (한국어) | [/margin/](https://skythink1-collab.github.io/seller-tools/margin/) | `margin/index.html` |
 | Profit & Break-Even ROAS Calculator (English) | [/margin/en.html](https://skythink1-collab.github.io/seller-tools/margin/en.html) | `margin/en.html` |
 | AI 상세페이지 X-Ray 진단 | [/xray/](https://skythink1-collab.github.io/seller-tools/xray/) | `xray/index.html` |
@@ -25,7 +25,7 @@
 | Shopify·DTC 마진 프레임워크 2026 | [/guides/shopify-dtc-margin-framework.html](https://skythink1-collab.github.io/seller-tools/guides/shopify-dtc-margin-framework.html) | `guides/shopify-dtc-margin-framework.html` |
 | Korea Pharmacy & Olive Young 2026 | [/guides/korea-pharmacy-oliveyoung-2026.html](https://skythink1-collab.github.io/seller-tools/guides/korea-pharmacy-oliveyoung-2026.html) | `guides/korea-pharmacy-oliveyoung-2026.html` |
 | Seoul & Busan K-Pop Pilgrimage 2026 | [/guides/seoul-busan-kpop-pilgrimage-2026.html](https://skythink1-collab.github.io/seller-tools/guides/seoul-busan-kpop-pilgrimage-2026.html) | `guides/seoul-busan-kpop-pilgrimage-2026.html` |
-| 롱테일 라이브러리 허브 (영문 30편 + 일본어 10편 + 한국어 2편 = 42편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
+| 롱테일 라이브러리 허브 (영문 31편 + 일본어 11편 + 한국어 2편 = 44편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
 | K-뷰티 소싱 10편 (PDRN·올리브영 어워즈 2편·약국 2편·레티날·선크림·헤트라스·무신사·두쫀쿠) | `/p/pdrn-serum-korea-sourcing.html` 등 | `../pseo-generator/pages/kbeauty_a.py`·`kbeauty_b.py` |
 | K-Pop 성지순례 6편 (성수·홍대·강남·부산·티머니·폐업) | `/p/seoul-seongsu-kpop-spots.html` 등 | `../pseo-generator/pages/kpop.py` |
 | K-Pop 티켓팅·공연장 2편 (NOL World·Melon·YES24 비교 / 서울·싱가포르 공연장 동선·반입 규정) | [/p/kpop-concert-tickets-foreigners-2027.html](https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027.html) · [/p/kpop-concert-venues-seoul-singapore.html](https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore.html) | `../pseo-generator/pages/tickets.py` |
