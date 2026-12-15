@@ -54,9 +54,9 @@
 
 ## 롱테일 라이브러리 (`/p/`) — 2026-12-15
 
-영문 pSEO 30편 + 일본어 10편 + 한국어 2편, 모두 42편입니다. 한국어 2편(단위단가 기준표·가짜 할인 판별)은 Gumroad 결제 버튼 대신 무료 도구(`/unit-calc/`·`/deals/`)로 연결됩니다. 페이지마다 고유 `<title>`·`<meta description>`·`canonical`·`og:*`·Twitter 카드, JSON-LD `Article`+`FAQPage`+`BreadcrumbList`, 목차, 관련 내부 링크 3+1개, 출처·확인일 표, 그리고 Gumroad 상품으로 바로 이어지는 결제 버튼(`class="gumroad-button"`, `gumroad.com/js/gumroad.js` 오버레이)이 들어갑니다. 결제 버튼 옆에는 같은 URL을 새 탭으로 여는 직접 링크를 함께 두어 스크립트가 막혀도 전환이 끊기지 않습니다.
+영문 pSEO 31편 + 일본어 11편 + 한국어 2편, 모두 44편입니다. 한국어 2편(단위단가 기준표·가짜 할인 판별)은 Gumroad 결제 버튼 대신 무료 도구(`/unit-calc/`·`/deals/`)로 연결됩니다. 페이지마다 고유 `<title>`·`<meta description>`·`canonical`·`og:*`·Twitter 카드, JSON-LD `Article`+`FAQPage`+`BreadcrumbList`, 목차, 관련 내부 링크 3+1개, 출처·확인일 표, 그리고 Gumroad 상품으로 바로 이어지는 결제 버튼(`class="gumroad-button"`, `gumroad.com/js/gumroad.js` 오버레이)이 들어갑니다. 결제 버튼 옆에는 같은 URL을 새 탭으로 여는 직접 링크를 함께 두어 스크립트가 막혀도 전환이 끊기지 않습니다.
 
-- 생성: `python3 ../pseo-generator/build_pseo.py` → `p/*.html`, `p/index.html`, `sitemap.xml`(61 URL)을 다시 씁니다. 문구는 `../pseo-generator/pages/*.py`, 공통 렌더러·헬퍼는 `../pseo-generator/build_pseo.py`·`sitekit.py`.
+- 생성: `python3 ../pseo-generator/build_pseo.py` → `p/*.html`, `p/index.html`, `sitemap.xml`(63 URL)을 다시 씁니다. 문구는 `../pseo-generator/pages/*.py`, 공통 렌더러·헬퍼는 `../pseo-generator/build_pseo.py`·`sitekit.py`.
 - **손으로 유지하는 페이지**(성수 패션, 일본어 8편)는 생성기 밖 파일이지만 `build_pseo.py`의 `MANUAL_PAGES`·`MANUAL_GROUPS`·`JA_TWINS`에 등록되어 있어, 재생성해도 허브·사이트맵에서 빠지지 않고 en↔ja `hreflang`도 자동으로 붙습니다. 파일이 없으면 빌드가 실패하고, 빌드 뒤 `verify()`가 사이트맵 URL↔파일 불일치와 hreflang 누락을 검사합니다.
 - 성수 맛집 일본어 페이지는 `<html lang="ja">`, `hreflang="ja"`·`x-default`, JSON-LD `Article`+`ItemList`+`FAQPage`+`BreadcrumbList`, 같은 `pseo.css?v=20261214`를 씁니다. 내용 원본은 `../seongsu-gourmet-jp/`(유튜브 쇼츠·검증표)입니다.
 - OG 이미지: `python3 ../pseo-generator/make_pseo_og.py` (`../og-build/make_og.py`의 그리기 코드 재사용, 1200×630 4장) + 일본어 페이지용 `python3 ../pseo-generator/make_og_seongsu_jp.py` → `p/assets/og-seongsu-jp.png` (Noto Sans JP로 렌더).
