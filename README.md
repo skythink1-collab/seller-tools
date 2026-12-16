@@ -25,7 +25,7 @@
 | Shopify·DTC 마진 프레임워크 2026 | [/guides/shopify-dtc-margin-framework.html](https://skythink1-collab.github.io/seller-tools/guides/shopify-dtc-margin-framework.html) | `guides/shopify-dtc-margin-framework.html` |
 | Korea Pharmacy & Olive Young 2026 | [/guides/korea-pharmacy-oliveyoung-2026.html](https://skythink1-collab.github.io/seller-tools/guides/korea-pharmacy-oliveyoung-2026.html) | `guides/korea-pharmacy-oliveyoung-2026.html` |
 | Seoul & Busan K-Pop Pilgrimage 2026 | [/guides/seoul-busan-kpop-pilgrimage-2026.html](https://skythink1-collab.github.io/seller-tools/guides/seoul-busan-kpop-pilgrimage-2026.html) | `guides/seoul-busan-kpop-pilgrimage-2026.html` |
-| 롱테일 라이브러리 허브 (영문 34편 + 일본어 14편 + 한국어 2편 = 50편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
+| 롱테일 라이브러리 허브 (영문 35편 + 일본어 15편 + 한국어 2편 = 52편) | [/p/](https://skythink1-collab.github.io/seller-tools/p/) | `p/index.html` · `p/assets/pseo.css` · 생성기 `../pseo-generator/build_pseo.py` |
 | K-뷰티 소싱 10편 (PDRN·올리브영 어워즈 2편·약국 2편·레티날·선크림·헤트라스·무신사·두쫀쿠) | `/p/pdrn-serum-korea-sourcing.html` 등 | `../pseo-generator/pages/kbeauty_a.py`·`kbeauty_b.py` |
 | K-Pop 성지순례 6편 (성수·홍대·강남·부산·티머니·폐업) | `/p/seoul-seongsu-kpop-spots.html` 등 | `../pseo-generator/pages/kpop.py` |
 | K-Pop 티켓팅·공연장 2편 (NOL World·Melon·YES24 비교 / 서울·싱가포르 공연장 동선·반입 규정) | [/p/kpop-concert-tickets-foreigners-2027.html](https://skythink1-collab.github.io/seller-tools/p/kpop-concert-tickets-foreigners-2027.html) · [/p/kpop-concert-venues-seoul-singapore.html](https://skythink1-collab.github.io/seller-tools/p/kpop-concert-venues-seoul-singapore.html) | `../pseo-generator/pages/tickets.py` |
@@ -43,7 +43,7 @@
 
 ## 각 도구가 하는 일
 
-- **일본어 유입 허브 (`/jp.html`)** — 일본인 서울 여행객이 첫 화면으로 쓰는 진입점입니다. 실전 가이드 13선(성수 맛집 대기·성수 12월 팝업 75곳과 동선·올리브영 어워즈WEEK 가격·약국 연고/파스·북촌 17시 과태료·즉시 텍스리펀·K-POP 티켓 3사·서울·싱가포르 공연장·인천공항→서울·한국 지도·웨이팅 앱)을 숫자·확인일과 함께 요약하고, 각 카드에서 영문/일본어 상세 pSEO 페이지로 보냅니다. Gumroad 결제 오버레이 3개(`koreapharmacy` $17·`seoul-busan-kpop-pilgrimage` $19·`issue-01-preview` $0)를 연결했고, 한·영·일 세 진입점이 헤더에서 서로를 링크하며 `hreflang` ko/en/ja/x-default를 상호 표기합니다. 이 파일은 생성기가 만드는 페이지가 아니므로(`MANUAL_PAGES` 아님, 사이트맵 `SITEMAP_STATIC`에만 등록) 직접 고칩니다. 숫자는 `../new-6-kbeauty-pharma`, `../new-trend-weekly`, `../seongsu-gourmet-jp` 조사와 같은 출처이며, 바뀌면 원문 페이지와 함께 고칩니다.
+- **일본어 유입 허브 (`/jp.html`)** — 일본인 서울 여행객이 첫 화면으로 쓰는 진입점입니다. 실전 가이드 15선(성수 맛집 대기·성수 12월 팝업 75곳과 동선·올리브영 어워즈WEEK 가격·약국 연고/파스·북촌 17시 과태료·즉시 텍스리펀·K-POP 티켓 3사·서울·싱가포르 공연장·인천공항→서울·한국 지도·웨이팅 앱·서울 교통카드·eSIM·한국 환전·카드·DCC)을 숫자·확인일과 함께 요약하고, 각 카드에서 영문/일본어 상세 pSEO 페이지로 보냅니다. Gumroad 결제 오버레이 3개(`koreapharmacy` $17·`seoul-busan-kpop-pilgrimage` $19·`issue-01-preview` $0)를 연결했고, 한·영·일 세 진입점이 헤더에서 서로를 링크하며 `hreflang` ko/en/ja/x-default를 상호 표기합니다. 이 파일은 생성기가 만드는 페이지가 아니므로(`MANUAL_PAGES` 아님, 사이트맵 `SITEMAP_STATIC`에만 등록) 직접 고칩니다. 숫자는 `../new-6-kbeauty-pharma`, `../new-trend-weekly`, `../seongsu-gourmet-jp` 조사와 같은 출처이며, 바뀌면 원문 페이지와 함께 고칩니다.
 
 - **B2B 에이전시 (`/agency/`)** — 콜드메일을 받은 브랜드 대표와 해외 방문자가 보는 공식 소개·가격·상담 페이지. 3대 솔루션(상세페이지 전환 진단 15만/풀패키지 89만, AI 숏폼 광고소재 월 99만, 해외 크리에이터 공구 중개 세팅비 0원·순매출 10~20%, 리스팅 로컬라이징 월 79만), 가격표, 진행 절차, 사업자등록 전 거래 안내, FAQ, 문의 양식(메일 초안 생성)을 담았습니다. 문의 양식은 서버 없이 `mailto:` 초안만 만들고, 숏폼 파트에는 4컷 스토리보드(`agency/story/`)와 대행료 회수선 계산기(제안서 표와 같은 식)가 들어 있습니다. 텍스트는 `../track1-b2b-md-proposal.md`, `../new-shorts-factory-b2b/b2b-retainer-proposal.md`, `../new-global-localize-saas/sales-pack.md`, `../new-agency-kbrand-global/agency-blueprint.md`의 공개 조건과 맞춰 두었고, 가격·조건이 바뀌면 네 파일과 이 페이지를 함께 고칩니다. OG 이미지는 `../og-build/make_agency_og.py`.
 - **마진 계산기** — 판매가·매입원가·배송비·플랫폼 수수료·반품률·광고비를 넣으면 개당 순이익, 마진율, 손익분기 ROAS, 1건당 한계 광고비, 목표 월순익 달성 필요 판매량을 계산합니다. 스마트스토어·쿠팡·자사몰 수수료 프리셋 포함.
@@ -56,10 +56,10 @@
 
 ## 롱테일 라이브러리 (`/p/`) — 2026-12-15
 
-영문 pSEO 34편 + 일본어 14편 + 한국어 2편, 모두 50편입니다. 한국어 2편(단위단가 기준표·가짜 할인 판별)은 Gumroad 결제 버튼 대신 무료 도구(`/unit-calc/`·`/deals/`)로 연결됩니다. 페이지마다 고유 `<title>`·`<meta description>`·`canonical`·`og:*`·Twitter 카드, JSON-LD `Article`+`FAQPage`+`BreadcrumbList`, 목차, 관련 내부 링크 3+1개, 출처·확인일 표, 그리고 Gumroad 상품으로 바로 이어지는 결제 버튼(`class="gumroad-button"`, `gumroad.com/js/gumroad.js` 오버레이)이 들어갑니다. 결제 버튼 옆에는 같은 URL을 새 탭으로 여는 직접 링크를 함께 두어 스크립트가 막혀도 전환이 끊기지 않습니다.
+영문 pSEO 35편 + 일본어 15편 + 한국어 2편, 모두 52편입니다. 한국어 2편(단위단가 기준표·가짜 할인 판별)은 Gumroad 결제 버튼 대신 무료 도구(`/unit-calc/`·`/deals/`)로 연결됩니다. 페이지마다 고유 `<title>`·`<meta description>`·`canonical`·`og:*`·Twitter 카드, JSON-LD `Article`+`FAQPage`+`BreadcrumbList`, 목차, 관련 내부 링크 3+1개, 출처·확인일 표, 그리고 Gumroad 상품으로 바로 이어지는 결제 버튼(`class="gumroad-button"`, `gumroad.com/js/gumroad.js` 오버레이)이 들어갑니다. 결제 버튼 옆에는 같은 URL을 새 탭으로 여는 직접 링크를 함께 두어 스크립트가 막혀도 전환이 끊기지 않습니다.
 
-- 생성: `python3 ../pseo-generator/build_pseo.py` → `p/*.html`, `p/index.html`, `sitemap.xml`(67 URL)을 다시 씁니다. 문구는 `../pseo-generator/pages/*.py`, 공통 렌더러·헬퍼는 `../pseo-generator/build_pseo.py`·`sitekit.py`.
-- **손으로 유지하는 페이지**(성수 패션, 일본어 13편)는 생성기 밖 파일이지만 `build_pseo.py`의 `MANUAL_PAGES`·`MANUAL_GROUPS`·`JA_TWINS`에 등록되어 있어, 재생성해도 허브·사이트맵에서 빠지지 않고 en↔ja `hreflang`도 자동으로 붙습니다. 파일이 없으면 빌드가 실패하고, 빌드 뒤 `verify()`가 사이트맵 URL↔파일 불일치와 hreflang 누락을 검사합니다.
+- 생성: `python3 ../pseo-generator/build_pseo.py` → `p/*.html`, `p/index.html`, `sitemap.xml`(71 URL)을 다시 씁니다. 문구는 `../pseo-generator/pages/*.py`, 공통 렌더러·헬퍼는 `../pseo-generator/build_pseo.py`·`sitekit.py`.
+- **손으로 유지하는 페이지**(성수 패션, 일본어 15편)는 생성기 밖 파일이지만 `build_pseo.py`의 `MANUAL_PAGES`·`MANUAL_GROUPS`·`JA_TWINS`에 등록되어 있어, 재생성해도 허브·사이트맵에서 빠지지 않고 en↔ja `hreflang`도 자동으로 붙습니다. 파일이 없으면 빌드가 실패하고, 빌드 뒤 `verify()`가 사이트맵 URL↔파일 불일치와 hreflang 누락을 검사합니다.
 - 성수 맛집 일본어 페이지는 `<html lang="ja">`, `hreflang="ja"`·`x-default`, JSON-LD `Article`+`ItemList`+`FAQPage`+`BreadcrumbList`, 같은 `pseo.css?v=20261214`를 씁니다. 내용 원본은 `../seongsu-gourmet-jp/`(유튜브 쇼츠·검증표)입니다.
 - OG 이미지: `python3 ../pseo-generator/make_pseo_og.py` (`../og-build/make_og.py`의 그리기 코드 재사용, 1200×630 4장) + 일본어 페이지용 `python3 ../pseo-generator/make_og_seongsu_jp.py` → `p/assets/og-seongsu-jp.png` (Noto Sans JP로 렌더).
 - 새 페이지를 추가할 때: `pages/` 의 `PAGES`에 dict 하나를 넣고(필요하면 `pages/__init__.py`에 모듈 등록) `build_pseo.py`의 `NAV`에 짧은 제목을 추가한 뒤 재생성합니다. `ALL_PAGES`가 20편 미만이거나 slug가 중복되면 빌드가 실패합니다.
