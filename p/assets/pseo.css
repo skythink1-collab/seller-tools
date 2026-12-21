@@ -136,6 +136,14 @@ td strong{font-weight:700}
 .inline-cta p{margin:0; font-size:.92rem; color:var(--muted)}
 .inline-cta a{font-weight:700; font-size:14px; border:0; white-space:nowrap}
 
+/* compact top CTA (added 2026-12-22) */
+.cta.compact{padding:18px 22px; margin:18px 0 28px}
+.cta.compact h2{font-size:1.06rem; margin:0 0 6px}
+.cta.compact p{font-size:.92rem; margin:0 0 12px}
+.cta.compact .btns{gap:8px}
+.cta.compact .btn{font-size:13.5px; padding:9px 15px}
+.cta.compact .fine, .cta.compact .also{margin-top:10px; font-size:11.5px}
+
 /* related */
 .related{border-top:1px solid var(--line); margin-top:48px; padding-top:26px}
 .related h2{font-size:1rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 14px; font-weight:800}
