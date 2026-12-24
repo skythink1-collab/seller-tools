@@ -124,7 +124,39 @@
     h1{font-size:23px}
   }
   @media print{header.hero{background:#fff;color:#000}button{display:none}}
+  /* Gumroad overlay script restyles .gumroad-button as a black button with a wordmark; keep the .offer card look (the overlay still opens from the same href). */
+  a.gumroad-button.offer{display:flex !important; flex-direction:column !important; align-items:stretch !important; justify-content:flex-start !important; gap:6px !important; background:#fff !important; color:inherit !important; border:1px solid var(--line) !important; border-radius:14px !important; padding:14px !important; font-family:inherit !important; font-size:inherit !important; line-height:1.5 !important; text-decoration:none !important; transform:none !important; box-shadow:none !important}
+  a.gumroad-button.offer:hover{border-color:var(--accent) !important; background:#fff !important; color:inherit !important; transform:none !important; box-shadow:none !important}
+  a.gumroad-button .logo-full{display:none !important}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://skythink1-collab.github.io/seller-tools/kpop/#app",
+      "name": "K-Pop Comeback, Photocard & Concert Prep Tracker",
+      "url": "https://skythink1-collab.github.io/seller-tools/kpop/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "description": "A free fan tool: comeback countdown, photocard collection progress and a concert packing checklist — plus free, dated Korea guides for the trip. Everything stays in the browser.",
+      "isPartOf": { "@id": "https://skythink1-collab.github.io/seller-tools/#website" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["Comeback countdown", "Photocard collection progress", "Concert packing checklist", "Free K-Pop ticket, venue and Korea travel guides"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Seller Tools", "item": "https://skythink1-collab.github.io/seller-tools/" },
+        { "@type": "ListItem", "position": 2, "name": "K-Pop tracker", "item": "https://skythink1-collab.github.io/seller-tools/kpop/" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -237,20 +269,57 @@
         <span class="price">Read the guide →</span>
       </a>
     </div>
-    <p class="disc">Hongdae, Gangnam and Seongsu stops, T-money against the Climate Card, the tax-refund counter and 30 more are in <a href="../p/">all 35 free guides</a>. In Japanese: <a href="../jp.html" lang="ja">日本語ガイド</a> · more in English: <a href="../en.html">/en.html</a>. Guides and fees checked 15 December 2026.</p>
+    <p class="disc">Hongdae, Gangnam and Seongsu stops, T-money against the Climate Card, the tax-refund counter and dozens more are in <a href="../p/">all 124 free guides</a> (71 English, 51 Japanese, 2 Korean). In Japanese: <a href="../jp.html" lang="ja">日本語ガイド</a> · more in English: <a href="../en.html">/en.html</a>. Guides and fees checked 15 December 2026; the five guides below 16–20 December 2026.</p>
+  </section>
+
+  <section class="section" id="moreguides">
+    <h2>More Korea guides for the trip</h2>
+    <p class="lede">Five more free, dated guides for the days around the show — palaces, luggage, eating alone, a Busan run and a Jeju loop. Every figure carries the day it was checked.</p>
+    <div class="readfirst">
+      <a class="offer" href="../p/seoul-royal-palaces-hanbok-free-entry-2026.html">
+        <span class="tag">Free guide · palaces</span>
+        <strong>Seoul's royal palaces in December 2026</strong>
+        <span class="desc">Gyeongbokgung and Jongmyo shut Tuesday, the other three Monday. The ₩6,000 five-palace ticket covers ₩9,000 of entry; hanbok is free at all five, and the ₩5,000 Secret Garden needs a booking six days ahead.</span>
+        <span class="price">Read the guide →</span>
+      </a>
+      <a class="offer" href="../p/seoul-luggage-storage-delivery-2026.html">
+        <span class="tag">Free guide · luggage</span>
+        <strong>Luggage storage and delivery in Seoul</strong>
+        <span class="desc">T-Locker from ₩2,000 for three hours, the 12:00 cutoff for same-day Incheon delivery (T1 from 15:30, T2 from 16:30) and ZimCarry from ₩5,000.</span>
+        <span class="price">Read the guide →</span>
+      </a>
+      <a class="offer" href="../p/seoul-solo-dining-guide-2026.html">
+        <span class="tag">Free guide · solo dining</span>
+        <strong>Seoul solo dining: what to order alone</strong>
+        <span class="desc">혼밥 barbecue set ₩9,900, gukbap ₩9,000–10,000, gimbap ₩2,500–3,000 — and the two-serving rule that decides where you can sit.</span>
+        <span class="price">Read the guide →</span>
+      </a>
+      <a class="offer" href="../p/busan-1-2-day-itinerary-guide-2026.html">
+        <span class="tag">Free guide · Busan</span>
+        <strong>Busan in one or two days: the 2026 route</strong>
+        <span class="desc">Haeundae Light Festival free to 10 January 2027 (18:00–23:00), Line 1 ₩1,600, Beach Train ₩16,000, Sky Capsule ₩50,000 and the Gwangalli drone show on Saturdays.</span>
+        <span class="price">Read the guide →</span>
+      </a>
+      <a class="offer" href="../p/jeju-island-2-3-day-itinerary-guide-2026.html">
+        <span class="tag">Free guide · Jeju</span>
+        <strong>Jeju Island in two or three days</strong>
+        <span class="desc">Bus ₩1,150 on a card, Seongsan Ilchulbong ₩5,000, Udo ferry ₩11,000 return, Hallasan's 11:30 winter last entry and the rental-car permits.</span>
+        <span class="price">Read the guide →</span>
+      </a>
+    </div>
   </section>
 
   <section class="section" id="shopSec">
     <h2>Trip toolkit</h2>
     <p class="lede">Everything else the trip needs. One of these is ours; the rest are partner links, and the price you pay is the same either way.</p>
     <div class="shop">
-      <a class="offer" data-aff="guide" href="https://skywhisper723.gumroad.com/l/seoul-busan-kpop-pilgrimage?utm_source=kpop_hub&amp;utm_medium=tool&amp;utm_campaign=seoul-busan-kpop-pilgrimage&amp;utm_content=kpop-tracker" target="_blank" rel="noopener sponsored">
+      <a class="offer gumroad-button" data-gumroad-single-product="true" data-aff="guide" href="https://skywhisper723.gumroad.com/l/seoul-busan-kpop-pilgrimage?utm_source=kpop_hub&amp;utm_medium=tool&amp;utm_campaign=seoul-busan-kpop-pilgrimage&amp;utm_content=kpop-tracker" target="_blank" rel="noopener sponsored">
         <span class="tag">Our guide</span>
         <strong>Seoul &amp; Busan: The K-Pop Pilgrimage</strong>
         <span class="desc">37 verified places, station exits, opening days, and the two venues that have already closed.</span>
         <span class="price">$19 · instant PDF</span>
       </a>
-      <a class="offer" data-aff="preview" href="https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=kpop_hub&amp;utm_medium=tool&amp;utm_campaign=issue-01-preview&amp;utm_content=kpop-tracker" target="_blank" rel="noopener sponsored">
+      <a class="offer gumroad-button" data-gumroad-single-product="true" data-aff="preview" href="https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=kpop_hub&amp;utm_medium=tool&amp;utm_campaign=issue-01-preview&amp;utm_content=kpop-tracker" target="_blank" rel="noopener sponsored">
         <span class="tag">Free</span>
         <strong>Korea Trend &amp; Sourcing Weekly — Issue 01</strong>
         <span class="desc">The free three-page preview: the seven numbers behind the Korean shelf this month, and one full product entry with its real price spread. No card needed.</span>
@@ -293,6 +362,7 @@
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 
 <script>
 (function () {

@@ -218,6 +218,12 @@
   .result{scroll-margin-top:12px}
   @media print{ body::before{display:none} .result{position:static} .actions,.offers,.topbar .top-note{display:none} }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+  /* The Gumroad overlay script restyles .gumroad-button as a black button with a wordmark; keep this page's own button look (the overlay still opens from the same href). */
+  a.gumroad-button{font-family:inherit !important; font-size:13px !important; line-height:1.2 !important; padding:10px 14px !important; border-radius:11px !important; gap:0 !important; transform:none !important; box-shadow:none !important}
+  a.gumroad-button:hover{transform:none !important; box-shadow:none !important}
+  a.gumroad-button:not(.primary){background:#fff !important; color:var(--ink) !important; border:1px solid var(--line-2) !important}
+  a.gumroad-button:not(.primary):hover{background:#f8fafc !important; color:var(--ink) !important}
+  a.gumroad-button .logo-full{display:none !important}
 </style>
 </head>
 <body>
@@ -404,7 +410,7 @@
       <h3>The PDP Profit Kit — plan the page before you design it</h3>
       <p>If the numbers work and the page still doesn't convert, the problem is what you say, in what order. A 12-block product page framework, 60 AI copy prompts, a planning worksheet and this same margin sheet.</p>
       <p><span class="price">From $19</span> · Basic $19 / Standard $29 / Pro $49 · instant download</p>
-      <a class="btn primary cta" id="linkKit" href="https://skywhisper723.gumroad.com/l/pdp-profit-kit?utm_source=margin_calc_en&amp;utm_medium=tool" data-link="kit" rel="noopener">See what's inside →</a>
+      <a class="btn primary cta gumroad-button" id="linkKit" data-gumroad-single-product="true" href="https://skywhisper723.gumroad.com/l/pdp-profit-kit?utm_source=margin_calc_en&amp;utm_medium=tool&amp;utm_content=margin-en" data-link="kit" rel="noopener">See what's inside →</a>
     </article>
 
     <article class="offer b2b">
@@ -418,7 +424,7 @@
       <span class="tag">Free report</span>
       <h3>What Korea is buying this month</h3>
       <p>Issue 01 of Korea Trend &amp; Sourcing Weekly — 10 products that actually sold in Korea this month, the minimum order quantity, and the landed cost. Leave your email and get the PDF free.</p>
-      <a class="btn cta" id="linkAff" href="https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=margin_calc_en&amp;utm_medium=tool" data-link="aff" rel="noopener">Get the free PDF →</a>
+      <a class="btn cta gumroad-button" id="linkAff" data-gumroad-single-product="true" href="https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=margin_calc_en&amp;utm_medium=tool&amp;utm_content=margin-en" data-link="aff" rel="noopener">Get the free PDF →</a>
       <p class="disclosure">No payment. Gumroad emails you the file.</p>
     </article>
   </section>
@@ -471,9 +477,9 @@
      UTM parameters are kept so referrals can be measured.
      ═══════════════════════════════════════════════════════════ */
   var LINKS = {
-    kit: "https://skywhisper723.gumroad.com/l/pdp-profit-kit?utm_source=margin_calc_en&utm_medium=tool",
+    kit: "https://skywhisper723.gumroad.com/l/pdp-profit-kit?utm_source=margin_calc_en&utm_medium=tool&utm_content=margin-en",
     b2b: "../agency/en.html",  // B2B teardown request -> the agency page with pricing
-    aff: "https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=margin_calc_en&utm_medium=tool"
+    aff: "https://skywhisper723.gumroad.com/l/issue-01-preview?utm_source=margin_calc_en&utm_medium=tool&utm_content=margin-en"
   };
 
   /* CORE:START */
@@ -832,5 +838,6 @@
   update();
 })();
 </script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>

@@ -248,6 +248,10 @@
   .result-empty{color:var(--muted); font-size:13px; text-align:center; padding:26px 10px}
   @media print{ body::before{display:none} .result{position:static} .actions,.waitlist,.top-note{display:none} }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+  /* Gumroad 오버레이 스크립트가 .gumroad-button을 검은 버튼+워드마크로 덮어쓰지 않도록 이 페이지의 .btn 모양을 유지한다(클릭은 같은 href로 오버레이가 열림) */
+  a.gumroad-button{display:inline-block !important; font-family:inherit !important; padding:10px 14px !important; border-radius:11px !important; line-height:1.5 !important; gap:0 !important; transform:none !important; box-shadow:none !important; background:#fff !important; color:var(--ink) !important; border:1px solid var(--line-2) !important}
+  a.gumroad-button:hover{background:#f8fafc !important; color:var(--ink) !important; transform:none !important; box-shadow:none !important}
+  a.gumroad-button .logo-full{display:none !important}
 </style>
 </head>
 <body>
@@ -430,7 +434,7 @@
             <button type="button" class="btn big" id="wlBtn">얼리버드 대기 등록</button>
           </div>
           <p class="wl-note" id="wlNote">출시 시 얼리버드 할인 + 잠금 해제 알림. 지금 입력한 이메일은 이 안내 외에 쓰지 않습니다.</p>
-          <p style="margin:6px 0 0"><a class="btn" id="linkPro" data-link="pro" href="https://skywhisper723.gumroad.com/l/profit-roas-master-kit?utm_source=xray" target="_blank" rel="noopener sponsored" style="font-size:12.5px">Pro 대신 지금 바로 — Profit·ROAS Master Kit 받기 →</a></p>
+          <p style="margin:6px 0 0"><a class="btn gumroad-button" id="linkPro" data-gumroad-single-product="true" data-link="pro" href="https://skywhisper723.gumroad.com/l/profit-roas-master-kit?utm_source=xray&amp;utm_content=xray" target="_blank" rel="noopener sponsored" style="font-size:12.5px">Pro 대신 지금 바로 — Profit·ROAS Master Kit 받기 →</a></p>
         </div>
       </section>
     </div>
@@ -493,7 +497,7 @@
      링크 설정 — 배포 전에 아래 주소를 실제 URL로 바꾸세요.
      ═══════════════════════════════════════════════════════════ */
   var LINKS = {
-    pro:  "https://skywhisper723.gumroad.com/l/profit-roas-master-kit?utm_source=xray",   // Gumroad 4번 상품(Profit·ROAS Master Kit) — 1개 상품 결제로 연결
+    pro:  "https://skywhisper723.gumroad.com/l/profit-roas-master-kit?utm_source=xray&utm_content=xray",   // Gumroad 4번 상품(Profit·ROAS Master Kit) — 1개 상품 결제로 연결
     calc: "../margin/index.html"  // 무료 마진 계산기
   };
 
@@ -1061,5 +1065,6 @@
   } catch (e) { /* node 없는 환경에서도 화면 동작에는 지장 없음 */ }
 })();
 </script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>
