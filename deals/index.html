@@ -58,10 +58,26 @@
   .disclosure b{color:var(--ink)}
   .disclosure p{margin:0 0 6px}
   .disclosure p:last-child{margin-bottom:0}
-  .cross{margin:12px auto 0}
+  .cross{margin:12px auto 0; display:flex; flex-wrap:wrap; gap:8px}
   .cross a{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:800; color:var(--brand);
     background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px}
   .cross a:hover{border-color:var(--brand2); background:var(--soft)}
+  .top3strip{margin:14px auto 4px; padding:13px 14px; border:1px solid var(--brand2); border-radius:14px; background:var(--card)}
+  .top3strip-hd{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 9px; font-size:12.5px; font-weight:900; color:var(--brand)}
+  .top3strip-hd span{font-size:11.5px; font-weight:700; color:var(--sub)}
+  .top3grid{display:grid; grid-template-columns:1fr; gap:8px}
+  @media (min-width:680px){ .top3grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .top3item{display:flex; flex-direction:column; gap:3px; text-align:left; font-family:inherit; cursor:pointer;
+    padding:10px 11px; border-radius:11px; border:1px solid var(--line); background:var(--bg); transition:border-color .15s, transform .15s}
+  .top3item:hover{border-color:var(--brand2); transform:translateY(-1px)}
+  .top3item .t1{display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:900; color:var(--hot)}
+  .top3item .t1 em{font-style:normal; color:var(--sub); font-weight:700}
+  .top3item .t2{font-size:12.5px; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .top3item .t3{font-size:12px; font-weight:900; color:var(--brand)}
+  .sub-ctas{position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
+  .sub-ctas a{flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; padding:7px 9px;
+    border-radius:8px; border:1px solid var(--line); background:var(--bg); font-size:11.5px; font-weight:800; color:var(--sub)}
+  .sub-ctas a:hover{border-color:var(--brand2); color:var(--brand); background:var(--soft)}
 
   .controls{position:sticky; top:0; z-index:9; padding:14px 0 10px; background:var(--bg);
     background:color-mix(in srgb, var(--bg) 94%, transparent);
@@ -199,7 +215,11 @@
     <p><b>제휴 링크 현황</b> — 쿠팡파트너스(AF2556338)·지마켓 큐레이터(링크루)·네이버 브랜드커넥트/쇼핑커넥트 3사 제휴 계정은 등록되어 있으나 상품별 단축링크는 아직 발급 전입니다. 그래서 지금은 가격 비교·실측 출처·상품 검색 페이지로 연결되어 수수료가 발생하지 않는 카드가 있습니다(<b>[제휴 링크 준비중]</b>·<b>[단축링크 발급 후 삽입]</b> 표시). 단축링크가 발급되면 그 카드의 버튼만 제휴 링크로 바뀝니다.</p>
     <p><b>영상 고유번호</b> — 유튜브·인스타 쇼츠 화면의 <b>[#NNN]</b>·<b>[P-001]</b> 번호가 이 페이지 카드의 번호입니다. 검색창에 <code>005</code>·<code>#005</code>·<code>P-001</code>·<code>p001</code>을 넣거나 주소 끝에 <code>#005</code>·<code>?id=005</code>·<code>#P-001</code>·<code>?id=P-001</code>을 붙이면 해당 카드로 바로 이동합니다.</p>
   </div>
-  <p class="cross"><a href="../unit-calc/">🧮 묶음이 달라 헷갈릴 때 — 단가 계산기로 4개까지 비교 (1매·100ml·단백질 1g당) →</a><a href="unit-trap/">📉 큰 용량이 더 비쌀 때 — 단위단가 역전 랭킹 허브 (실측 5건 + 즉석 계산기) →</a><a href="../silson/">🩺 내 실손 전환 손익 계산기 (/silson/) — 17만 6,982원 → 21,620원, 단 3년 →</a></p>
+  <p class="cross"><a href="seollal-trap/">🎁 2027 설 선물·새해 식단 묶음 역전 허브 ([A-002]·[A-003]) — 2개 묶음 20,360원 역전 + 계산기 →</a><a href="../unit-calc/">🧮 묶음이 달라 헷갈릴 때 — 단가 계산기로 4개까지 비교 (1매·100ml·단백질 1g당) →</a><a href="unit-trap/">📉 큰 용량이 더 비쌀 때 — 단위단가 역전 랭킹 허브 (실측 5건 + 즉석 계산기) →</a><a href="../silson/">🩺 내 실손 전환 손익 계산기 (/silson/) — 17만 6,982원 → 21,620원, 단 3년 →</a></p>
+  <section class="top3strip" id="top3strip" hidden aria-label="오늘 최대 차액 TOP 3">
+    <div class="top3strip-hd">🔥 오늘 실부담 최대 차액 TOP 3 (클릭 시 1초 이동) <span id="top3sum"></span></div>
+    <div class="top3grid" id="top3grid"></div>
+  </section>
 </div>
 
 <main class="wrap">
@@ -340,8 +360,8 @@ const codeKey = v => {
     .replace(/^\[#?/, "").replace(/^#/, "").replace(/\]$/, "")
     .replace(/[\s_-]+/g, "");
   if (/^\d{1,4}$/.test(s)) return s.padStart(3, "0");
-  const m = /^p0*(\d{1,4})$/.exec(s);
-  if (m) return "p" + m[1].padStart(3, "0");
+  const m = /^([amdp])0*(\d{1,4})$/.exec(s);
+  if (m) return m[1] + m[2].padStart(3, "0");
   return s;
 };
 const codeText = c => /^\d+$/.test(String(c)) ? `[#${c}]` : `[${c}]`;
@@ -374,6 +394,33 @@ function resolveUrl(deal) {
   return deal.url;
 }
 
+function multiMallButtons(deal) {
+  const q = encodeURIComponent(deal.title || "");
+  const items = [
+    {
+      key: "naver",
+      label: "네이버 비교",
+      url: (CONFIG.affiliate.naver && CONFIG.affiliate.naver.enabled && CONFIG.affiliate.naver.links[deal.id])
+        || `https://search.shopping.naver.com/search/all?query=${q}`
+    },
+    {
+      key: "gmarket_curator",
+      label: "G마켓 비교",
+      url: (CONFIG.affiliate.gmarket_curator && CONFIG.affiliate.gmarket_curator.enabled && CONFIG.affiliate.gmarket_curator.links[deal.id])
+        || `https://browse.gmarket.co.kr/search?keyword=${q}`
+    },
+    {
+      key: "coupang",
+      label: "쿠팡 비교",
+      url: (CONFIG.affiliate.coupang && CONFIG.affiliate.coupang.enabled && CONFIG.affiliate.coupang.links[deal.id])
+        || `https://www.coupang.com/np/search?q=${q}`
+    }
+  ];
+  return `<div class="sub-ctas" aria-label="3사 멀티 경로 비교">${items.map(it =>
+    `<a href="${it.url}" target="_blank" rel="nofollow sponsored noopener">${it.label}</a>`
+  ).join("")}</div>`;
+}
+
 let state = { cat: "all", badge: "all", q: "", sort: "rank" };
 
 /* 헤더 */
@@ -391,6 +438,40 @@ let state = { cat: "all", badge: "all", q: "", sort: "rank" };
   document.getElementById("statSpread").textContent = ms.won ? `${won(ms.won)}원` : "—";
   document.getElementById("howTracked").textContent =
     DEALS.filter(x => radarOf(x).bestTotal != null).length;
+})();
+
+/* 상단 오늘 최대 차액 TOP 3 결론 스트립 (매일 DEALS 데이터 기반 자동 갱신) */
+(function initTop3Strip() {
+  const strip = document.getElementById("top3strip");
+  const grid = document.getElementById("top3grid");
+  const sumEl = document.getElementById("top3sum");
+  if (!strip || !grid) return;
+  const picks = DEALS
+    .filter(d => {
+      const r = radarOf(d);
+      return r.badge !== "wait" && (r.spread || 0) > 0 && r.bestTotal != null;
+    })
+    .slice()
+    .sort((a, b) => (radarOf(b).spread || 0) - (radarOf(a).spread || 0))
+    .slice(0, 3);
+  if (!picks.length) return;
+  const totalSpread = picks.reduce((acc, d) => acc + (radarOf(d).spread || 0), 0);
+  if (sumEl) sumEl.textContent = `3종 합산 최대 ${won(totalSpread)}원 차액`;
+  const medals = ["🥇 1위 최대 차액", "🥈 2위 차액", "🥉 3위 차액"];
+  picks.forEach((d, idx) => {
+    const r = radarOf(d);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "top3item";
+    btn.innerHTML = `
+      <span class="t1">${medals[idx]} · -${won(r.spread)}원 <em>${d.code ? codeText(d.code) : "#" + String(d.rank).padStart(2, "0")}</em></span>
+      <span class="t2">${d.title}</span>
+      <span class="t3">${r.bestPlatform || "최저"} ${won(r.bestTotal)}원</span>
+    `;
+    btn.addEventListener("click", () => focusDeal(d));
+    grid.appendChild(btn);
+  });
+  strip.hidden = false;
 })();
 
 /* 배지(가짜할인 감별) 필터 */
@@ -575,6 +656,7 @@ function card(deal) {
     ${sources}
     <div class="meta">${rating}<span>확인 ${timeLabel(deal.verifiedAt)}</span>${affil}</div>
     <a class="cta" href="${resolveUrl(deal)}" target="_blank" rel="nofollow sponsored noopener">${deal.urlLabel || "가격 확인"} <span class="arw">→</span></a>
+    ${multiMallButtons(deal)}
   `;
   return el;
 }
@@ -596,7 +678,7 @@ function render() {
   document.getElementById("count").textContent = `${list.length} / ${DEALS.length}개 표시`;
 }
 
-/* ── [#NNN] 번호·검색·딥링크(#003 · ?id=003) ───────────────────────── */
+/* ── [#NNN] 번호·검색·딥링크(#003 · ?id=003 · ?v=003) ───────────────────────── */
 function applyQuery(q) {
   state.q = q;
   state.badge = "all";
@@ -645,7 +727,7 @@ function focusDeal(deal) {
 
 function handleDeepLink() {
   const params = new URLSearchParams(location.search);
-  const raw = params.get("id") || params.get("code") ||
+  const raw = params.get("id") || params.get("code") || params.get("v") ||
     (location.hash ? decodeURIComponent(location.hash.slice(1)) : "");
   if (!raw) return;
   const deal = lookupDeal(raw);
