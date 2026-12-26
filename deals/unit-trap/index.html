@@ -149,7 +149,8 @@
   .cross a:hover{border-color:var(--brand2); background:var(--soft)}
 
   .kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:18px 0 0}
-  @media (min-width:760px){ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (min-width:760px){ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (min-width:980px){ .kpis{grid-template-columns:repeat(5,minmax(0,1fr))} }
   .kpi{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:var(--shadow)}
   .kpi .k{font-size:11.5px; color:var(--sub); font-weight:700; letter-spacing:.02em}
   .kpi .v{font-size:clamp(20px,4.6vw,26px); font-weight:900; letter-spacing:-.02em; margin-top:4px; color:var(--brand)}
@@ -310,6 +311,7 @@
     <div class="kpi"><div class="k">최대 단위단가 역전</div><div class="v hot">+37.4%</div><div class="s">베베숲 30팩 · 3,000매 vs 10팩 · 1,000매</div></div>
     <div class="kpi"><div class="k">최대 손해액</div><div class="v hot">15,050원</div><div class="s">베베숲 30팩 · 3,000매 vs 10팩 · 1,000매</div></div>
     <div class="kpi"><div class="k">최대 총액 함정</div><div class="v hot">+1,530원</div><div class="s">30개 · 15L 18,360원 &gt; 40개 · 20L 16,830원</div></div>
+    <div class="kpi"><div class="k">기준일 · 출처</div><div class="v">2026.12.26</div><div class="s">에누리 가격비교(가격 갱신일 당일)</div></div>
   </section>
 
   <section class="block" id="calc" aria-labelledby="calcTitle">
