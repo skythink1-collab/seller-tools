@@ -91,6 +91,11 @@
   .b2b-body span{font-size:13px; color:#a9c8c1; line-height:1.5; word-break:keep-all; overflow-wrap:break-word}
   .b2b-cta{flex:none; background:#0f766e; color:#fff; font-weight:700; font-size:14px;
     padding:10px 16px; border-radius:10px; white-space:nowrap}
+  /* 오늘의 새 허브 링크 */
+  .hubs{display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; justify-content:center; margin:0 0 24px; font-size:13px; color:var(--sub)}
+  .hubs span{font-weight:800; color:var(--brand)}
+  .hubs a{display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--brand); background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:6px 12px}
+  .hubs a:hover{border-color:var(--brand-2)}
   @media (max-width:700px){
     .b2b{flex-wrap:wrap; gap:10px 12px; padding:16px 16px}
     .b2b-body{flex:1 1 100%; order:2}
@@ -130,6 +135,13 @@
     </span>
     <span class="b2b-cta">MD 브리지 보기 →</span>
   </a>
+
+  <nav class="hubs" aria-label="오늘의 새 허브">
+    <span>오늘의 새 허브</span>
+    <a href="./deals/">🛒 실부담 레이더</a>
+    <a href="./deals/unit-trap/">📉 단위단가 역전 허브</a>
+    <a href="./silson/">🩺 내 실손 전환 손익 계산기</a>
+  </nav>
 
   <main>
     <div class="grid">

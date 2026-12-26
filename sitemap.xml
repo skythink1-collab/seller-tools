@@ -123,8 +123,20 @@
   </url>
   <url>
     <loc>https://skythink1-collab.github.io/seller-tools/deals/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skythink1-collab.github.io/seller-tools/deals/unit-trap/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skythink1-collab.github.io/seller-tools/silson/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
