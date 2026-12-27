@@ -201,7 +201,7 @@
       <div class="kpi"><div class="k">최종 실측 확인</div><div class="v ok">2026-12-27</div></div>
     </div>
     <div class="disclosure">
-      <b>공정위 경제적 이해관계 안내</b> — 이 페이지는 <b>쿠팡 파트너스(AF2556338), 네이버 쇼핑 커넥트(tongdori7), G마켓 큐레이터(링크루·skythink)</b> 제휴 활동의 일환으로, 링크를 통한 구매 발생 시 일정액의 수수료를 제공받을 수 있습니다. 단축링크 미발급 항목은 가격비교·검색 원본으로 연결되며, 구매 가격은 달라지지 않습니다.
+      <b>공정위 경제적 이해관계 안내</b> — 이 페이지는 쿠팡 파트너스, 네이버 쇼핑 커넥트, G마켓 큐레이터(링크루) 제휴 활동의 일환으로, 링크를 통해 구매가 이루어지면 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않습니다. 제휴 단축링크가 발급된 상품에만 제휴 버튼이 보이며, 나머지 버튼은 가격비교·검색 원본으로 연결됩니다.
     </div>
     <nav class="cross" aria-label="관련 도구">
       <a href="../">← 실부담 레이더 메인 (13개 상품)</a>
@@ -262,14 +262,9 @@
   <p><a href="../">실부담 레이더</a> · <a href="https://blog.naver.com/tongdori7" target="_blank" rel="noopener">네이버 블로그(tongdori7)</a> · © 2026 @실부담체크</p>
 </footer>
 
+<script src="../affiliate-links.js"></script>
 <script>
-const CONFIG = {
-  affiliate: {
-    naver: { enabled: false, account: "tongdori7", links: {} },
-    coupang: { enabled: true, afId: "AF2556338", links: {} },
-    gmarket_curator: { enabled: false, account: "skythink", links: {} }
-  }
-};
+const AFF = window.SILBUDAM_AFF || { get: () => null };
 
 const CASES = [
   {
@@ -353,9 +348,7 @@ const CASES = [
 ];
 
 function resolveLink(caseId, link) {
-  const cfg = CONFIG.affiliate[link.network];
-  if (cfg && cfg.enabled && cfg.links && cfg.links[caseId]) return cfg.links[caseId];
-  return link.url;
+  return AFF.get("seollal:" + caseId, link.network) || link.url;
 }
 
 const grid = document.getElementById("casesGrid");
@@ -378,7 +371,7 @@ CASES.forEach(c => {
       <tbody>${c.rows.map(r => `<tr class="${r.cls}"><td>${r.label}</td><td>${r.unit}</td><td>${r.total}</td></tr>`).join("")}</tbody>
     </table>
     <p class="note">${c.note}</p>
-    <div class="meta"><span>${c.checkedAt}</span><span>[제휴 링크 준비중 · 원본 비교 연결]</span></div>
+    <div class="meta"><span>${c.checkedAt}</span></div>
     <div class="btns">
       ${c.links.map(l => `<a class="${l.primary ? "primary" : ""}" href="${resolveLink(c.id, l)}" target="_blank" rel="nofollow sponsored noopener">${l.label}<small>${l.sub}</small></a>`).join("")}
     </div>

@@ -290,6 +290,9 @@
   footer a{color:var(--brand); font-weight:600}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 
+  .aff-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .aff-row[hidden]{display:none}
+  .aff-btn{display:inline-flex; align-items:center; padding:7px 11px; border-radius:10px; font-size:12px; font-weight:800; text-decoration:none; background:#111; color:#fff}
 </style>
 </head>
 <body>
@@ -312,9 +315,9 @@
 
 <div class="wrap">
   <div class="disclosure">
-    <p><b>대가성 안내</b> — 이 페이지의 구매 링크는 제휴(어필리에이트) 링크입니다. 링크를 거쳐 구매하시면 판매처가 저에게 일정 수수료를 지급하며, <b>구매 가격은 달라지지 않습니다.</b> 수수료는 상품 선정·순서·판정에 영향을 주지 않습니다.</p>
+    <p><b>공정위 경제적 이해관계 안내</b> — 이 페이지는 쿠팡 파트너스, 네이버 쇼핑 커넥트, G마켓 큐레이터(링크루) 제휴 활동의 일환으로, 링크를 통해 구매가 이루어지면 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않습니다. 수수료는 상품 선정·순서·판정에 영향을 주지 않습니다.</p>
     <p><b>정직성 원칙</b> — ① 모든 가격은 에누리 가격비교 카탈로그를 직접 열어 확인한 최저가입니다(2026-12-27: 기존 5개 상품 16개 옵션 재실측 — 베베숲 05:07~05:08 · 나머지 4개 08:10~08:11, 신규 2개 상품 8개 옵션 12:08~12:14 KST 실측, 신규 1개 상품 4개 옵션 16:00~16:03 KST 실측·16:58~16:59 KST 재확인, 전 페이지 가격 갱신일 2026.12.27). ② <b>실부담 = 상품가 + 배송비</b>, <b>단위단가 = 실부담 ÷ 총량(용량 × 수량)</b>. ③ 카드 할인가·쿠폰가·멤버십 적립은 현금이 아니므로 넣지 않았습니다. ④ 역전이 확인되지 않은 품목은 억지로 넣지 않았습니다.</p>
-    <p><b>제휴 링크 현황</b> — 쿠팡파트너스(AF2556338)·지마켓 큐레이터(링크루)·네이버 브랜드커넥트/쇼핑커넥트 제휴 계정은 등록되어 있으나 상품별 단축링크는 아직 발급 전입니다. 그래서 각 카드의 버튼은 <b>[단축링크 발급 후 삽입]</b>으로 표시하고, 지금은 에누리 실측 출처 URL로 연결합니다(수수료 발생 없음). 단축링크가 발급되면 버튼만 제휴 링크로 바뀝니다.</p>
+    <p><b>제휴 링크 안내</b> — 제휴 단축링크가 발급된 사례에만 제휴 버튼이 보입니다. 나머지는 에누리 실측 출처로 연결되며, 이때는 수수료가 발생하지 않습니다.</p>
   </div>
   <div class="cross">
     <a href="../">← 실부담 레이더 전체 상품 보기</a>
@@ -411,7 +414,7 @@
   <div class="card-actions">
     <a class="cta" href="https://price.enuri.com/catalog/102470847" target="_blank" rel="noopener">3개 실측 출처 보기 →</a>
     <button type="button" class="btn2 preset" data-case="downy">🧮 이 사례로 계산기 채우기</button>
-    <span class="pending">[단축링크 발급 후 삽입]</span>
+    <span class="aff-row" data-aff="unit:downy" hidden></span>
   </div>
   <div class="linkrow"><a href="../">🔗 실부담 레이더 전체 상품 보기</a><span>·</span><span>확인 2026-12-27 · 에누리 가격비교(가격 갱신일 2026.12.27)</span></div>
 </article>
@@ -438,7 +441,7 @@
   <div class="card-actions">
     <a class="cta" href="https://price.enuri.com/catalog/104784662" target="_blank" rel="noopener">10팩 실측 출처 보기 →</a>
     <button type="button" class="btn2 preset" data-case="bebesup">🧮 이 사례로 계산기 채우기</button>
-    <span class="pending">[단축링크 발급 후 삽입]</span>
+    <span class="aff-row" data-aff="unit:bebesup" hidden></span>
   </div>
   <div class="linkrow"><a href="../">🔗 실부담 레이더 전체 상품 보기</a><span>·</span><span>확인 2026-12-27 · 에누리 가격비교(가격 갱신일 2026.12.27)</span></div>
 </article>
@@ -465,7 +468,7 @@
   <div class="card-actions">
     <a class="cta" href="https://price.enuri.com/catalog/148167811" target="_blank" rel="noopener">2개 실측 출처 보기 →</a>
     <button type="button" class="btn2 preset" data-case="persil">🧮 이 사례로 계산기 채우기</button>
-    <span class="pending">[단축링크 발급 후 삽입]</span>
+    <span class="aff-row" data-aff="unit:persil" hidden></span>
   </div>
   <div class="linkrow"><a href="../">🔗 실부담 레이더 전체 상품 보기</a><span>·</span><span>확인 2026-12-27 · 에누리 가격비교(가격 갱신일 2026.12.27)</span></div>
 </article>
@@ -492,7 +495,7 @@
   <div class="card-actions">
     <a class="cta" href="https://price.enuri.com/catalog/68302995" target="_blank" rel="noopener">2팩 실측 출처 보기 →</a>
     <button type="button" class="btn2 preset" data-case="kitchen">🧮 이 사례로 계산기 채우기</button>
-    <span class="pending">[단축링크 발급 후 삽입]</span>
+    <span class="aff-row" data-aff="unit:kitchen" hidden></span>
   </div>
   <div class="linkrow"><a href="../">🔗 실부담 레이더 전체 상품 보기</a><span>·</span><span>확인 2026-12-27 · 에누리 가격비교(가격 갱신일 2026.12.27)</span></div>
 </article>
@@ -519,7 +522,7 @@
   <div class="card-actions">
     <a class="cta" href="https://price.enuri.com/catalog/19371582" target="_blank" rel="noopener">4개 실측 출처 보기 →</a>
     <button type="button" class="btn2 preset" data-case="maxim">🧮 이 사례로 계산기 채우기</button>
-    <span class="pending">[단축링크 발급 후 삽입]</span>
+    <span class="aff-row" data-aff="unit:maxim" hidden></span>
   </div>
   <div class="linkrow"><a href="../">🔗 실부담 레이더 전체 상품 보기</a><span>·</span><span>확인 2026-12-27 · 에누리 가격비교(가격 갱신일 2026.12.27)</span></div>
 </article>
@@ -546,7 +549,7 @@
   <div class="card-actions">
     <a class="cta" href="https://price.enuri.com/catalog/123401674" target="_blank" rel="noopener">3개 실측 출처 보기 →</a>
     <button type="button" class="btn2 preset" data-case="beat">🧮 이 사례로 계산기 채우기</button>
-    <span class="pending">[단축링크 발급 후 삽입]</span>
+    <span class="aff-row" data-aff="unit:beat" hidden></span>
   </div>
   <div class="linkrow"><a href="../">🔗 실부담 레이더 전체 상품 보기</a><span>·</span><span>확인 2026-12-27 · 에누리 가격비교(가격 갱신일 2026.12.27)</span></div>
 </article>
@@ -573,7 +576,7 @@
   <div class="card-actions">
     <a class="cta" href="https://price.enuri.com/catalog/70000107" target="_blank" rel="noopener">40개 실측 출처 보기 →</a>
     <button type="button" class="btn2 preset" data-case="samdasu">🧮 이 사례로 계산기 채우기</button>
-    <span class="pending">[단축링크 발급 후 삽입]</span>
+    <span class="aff-row" data-aff="unit:samdasu" hidden></span>
   </div>
   <div class="linkrow"><a href="../">🔗 실부담 레이더 전체 상품 보기</a><span>·</span><span>확인 2026-12-27 · 에누리 가격비교(가격 갱신일 2026.12.27)</span></div>
 </article>
@@ -600,7 +603,7 @@
   <div class="card-actions">
     <a class="cta" href="https://price.enuri.com/catalog/12752060" target="_blank" rel="noopener">에누리 102mm 2팩 최저가 보기 →</a>
     <button type="button" class="btn2 preset" data-case="p001">🧮 이 사례로 계산기 채우기</button>
-    <span class="pending">[단축링크 발급 후 삽입]</span>
+    <span class="aff-row" data-aff="unit:p001" hidden></span>
   </div>
   <div class="linkrow"><a href="../#P-001">🔗 실부담 레이더 P-001 카드 바로 열기</a><span>·</span><span>확인 2026-12-27 · 에누리 가격비교(가격 갱신일 2026.12.27)</span></div>
 </article>
@@ -906,5 +909,7 @@
 })();
 
 </script>
+<script src="../affiliate-links.js"></script>
+<script>window.SILBUDAM_AFF && window.SILBUDAM_AFF.fill(document);</script>
 </body>
 </html>
