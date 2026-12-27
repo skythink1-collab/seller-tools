@@ -1,0 +1,19 @@
+name: Multi-Agent QA Gate
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  qa-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run automated QA audit (404s, placeholders, JSON, sitemap, hub sync)
+        run: python3 scripts/qa_audit.py
