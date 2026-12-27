@@ -100,7 +100,10 @@
     }
   }
 
-  var API = { updated: "2026-12-27", networks: NETWORKS, disclosure: DISCLOSURE, items: items, alias: ALIAS,
+  /* GA4 측정 ID (예: "G-XXXXXXXXXX") — 여기 1곳에 입력하면 전 허브 클릭 추적이 자동 ON */
+  var GA4_ID = "";
+
+  var API = { updated: "2026-12-27", ga4Id: GA4_ID, networks: NETWORKS, disclosure: DISCLOSURE, items: items, alias: ALIAS,
               valid: valid, get: get, available: available, map: map, track: track, fill: fill };
   root.SILBUDAM_AFF = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
