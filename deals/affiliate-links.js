@@ -25,17 +25,18 @@
     "이 페이지는 쿠팡 파트너스, 네이버 쇼핑 커넥트, G마켓 큐레이터(링크루) 제휴 활동의 일환으로, " +
     "링크를 통해 구매가 이루어지면 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않습니다.";
 
-  /* 발급 우선순위: P1 단위단가 역전 TOP 7 → P2 설 선물 4종 → P3 레이더 카드
+  /* 발급 우선순위: P1 단위단가 역전 TOP 8 → P2 설 선물 4종 → P3 레이더 카드
      키 규칙: 레이더 카드 = deal.id / 역전 허브 = "unit:<case>" / 설 허브 = "seollal:<case-id>" */
   var items = {
-    /* ── P1 단위단가 역전 TOP 7 (/deals/unit-trap/) ── */
-    "unit:downy":   { prio: "P1-1", name: "다우니 초고농축 섬유유연제 리필 2.6L (3개 구성)", coupang: "", naver: "", gmarket_curator: "" },
-    "unit:bebesup": { prio: "P1-2", name: "베베숲 오리진 물티슈 캡형 100매 (10팩)",       coupang: "", naver: "", gmarket_curator: "" },
-    "unit:persil":  { prio: "P1-3", name: "퍼실 디스크 캡슐세제 30개입 (2개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
-    "unit:kitchen": { prio: "P1-4", name: "크리넥스 안심 3겹 키친타월 120매 12입 (2팩)",   coupang: "", naver: "", gmarket_curator: "" },
-    "unit:maxim":   { prio: "P1-5", name: "맥심 모카골드 마일드 250T (4개 구성)",          coupang: "", naver: "", gmarket_curator: "" },
-    "unit:beat":    { prio: "P1-6", name: "비트 진드기 침투세탁 리필 2L (3개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
-    "unit:samdasu": { prio: "P1-7", name: "제주 삼다수 그린 무라벨 500ml (40개)",          coupang: "", naver: "", gmarket_curator: "" },
+    /* ── P1 단위단가 역전 TOP 8 (/deals/unit-trap/) ── */
+    "unit:jinramyun": { prio: "P1-1", name: "오뚜기 진라면 매운맛 120g (40개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
+    "unit:downy":   { prio: "P1-2", name: "다우니 초고농축 섬유유연제 리필 2.6L (3개 구성)", coupang: "", naver: "", gmarket_curator: "" },
+    "unit:bebesup": { prio: "P1-3", name: "베베숲 오리진 물티슈 캡형 100매 (10팩)",       coupang: "", naver: "", gmarket_curator: "" },
+    "unit:persil":  { prio: "P1-4", name: "퍼실 디스크 캡슐세제 30개입 (2개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
+    "unit:kitchen": { prio: "P1-5", name: "크리넥스 안심 3겹 키친타월 120매 12입 (2팩)",   coupang: "", naver: "", gmarket_curator: "" },
+    "unit:maxim":   { prio: "P1-6", name: "맥심 모카골드 마일드 250T (4개 구성)",          coupang: "", naver: "", gmarket_curator: "" },
+    "unit:beat":    { prio: "P1-7", name: "비트 진드기 침투세탁 리필 2L (3개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
+    "unit:samdasu": { prio: "P1-8", name: "제주 삼다수 그린 무라벨 500ml (40개)",          coupang: "", naver: "", gmarket_curator: "" },
 
     /* ── P2 설 선물·새해 식단 4종 (/deals/seollal-trap/) ── */
     "seollal:case-harim":            { prio: "P2-1", name: "하림 닭가슴살 100g 30팩",                 coupang: "", naver: "", gmarket_curator: "" },
@@ -103,7 +104,7 @@
   /* GA4 측정 ID (예: "G-XXXXXXXXXX") — 여기 1곳에 입력하면 전 허브 클릭 추적이 자동 ON */
   var GA4_ID = "";
 
-  var API = { updated: "2026-12-27", ga4Id: GA4_ID, networks: NETWORKS, disclosure: DISCLOSURE, items: items, alias: ALIAS,
+  var API = { updated: "2026-12-28", ga4Id: GA4_ID, networks: NETWORKS, disclosure: DISCLOSURE, items: items, alias: ALIAS,
               valid: valid, get: get, available: available, map: map, track: track, fill: fill };
   root.SILBUDAM_AFF = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
