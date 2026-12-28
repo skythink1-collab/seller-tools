@@ -30,7 +30,7 @@
   var items = {
     /* ── P1 단위단가 역전 TOP 10 (/deals/unit-trap/) — NO.10 p001은 아래 P3 키와 ALIAS 공유 ── */
     "unit:jinramyun": { prio: "P1-1", name: "오뚜기 진라면 매운맛 120g (40개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
-    "unit:buldk":   { prio: "P1-2", name: "삼양 불닭볶음면 140g (40개 구성)",              coupang: "", naver: "", gmarket_curator: "" },
+    "unit:buldak":   { prio: "P1-2", name: "삼양 불닭볶음면 140g (40개 구성)",              coupang: "", naver: "", gmarket_curator: "" },
     "unit:downy":    { prio: "P1-3", name: "다우니 초고농축 섬유유연제 리필 2.6L (3개 구성)", coupang: "", naver: "", gmarket_curator: "" },
     "unit:bebesup":  { prio: "P1-4", name: "베베숲 오리진 물티슈 캡형 100매 (10팩)",       coupang: "", naver: "", gmarket_curator: "" },
     "unit:persil":   { prio: "P1-5", name: "퍼실 디스크 캡슐세제 30개입 (2개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
