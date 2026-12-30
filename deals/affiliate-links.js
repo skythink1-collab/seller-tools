@@ -25,29 +25,30 @@
     "이 페이지는 쿠팡 파트너스, 네이버 쇼핑 커넥트, G마켓 큐레이터(링크루) 제휴 활동의 일환으로, " +
     "링크를 통해 구매가 이루어지면 일정액의 수수료를 제공받습니다. 구매 가격은 달라지지 않습니다.";
 
-  /* 발급 우선순위: P1 단위단가 역전 TOP 20 → P2 설 선물 4종 → P3 레이더 카드
+  /* 발급 우선순위: P1 단위단가 역전 TOP 21 → P2 설 선물 4종 → P3 레이더 카드
      키 규칙: 레이더 카드 = deal.id / 역전 허브 = "unit:<case>" / 설 허브 = "seollal:<case-id>" */
   var items = {
-    /* ── P1 단위단가 역전 TOP 20 (/deals/unit-trap/) — NO.20 p001은 아래 P3 키와 ALIAS 공유 ── */
+    /* ── P1 단위단가 역전 TOP 21 (/deals/unit-trap/) — NO.21 p001은 아래 P3 키와 ALIAS 공유 ── */
     "unit:canola":   { prio: "P1-1", name: "CJ제일제당 백설 카놀라유 900ml (12개 구성)", coupang: "", naver: "", gmarket_curator: "" },
     "unit:haetban":  { prio: "P1-2", name: "CJ제일제당 햇반 백미 210g (18개 구성)", coupang: "", naver: "", gmarket_curator: "" },
     "unit:isis":     { prio: "P1-3", name: "롯데칠성음료 아이시스 2L 무라벨 (24개 구성)",     coupang: "", naver: "", gmarket_curator: "" },
-    "unit:jinramyun": { prio: "P1-4", name: "오뚜기 진라면 매운맛 120g (40개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
-    "unit:buldak":   { prio: "P1-5", name: "삼양 불닭볶음면 140g (40개 구성)",              coupang: "", naver: "", gmarket_curator: "" },
-    "unit:jjapagetti": { prio: "P1-6", name: "농심 올리브 짜파게티 140g (40개 구성)",      coupang: "", naver: "", gmarket_curator: "" },
-    "unit:bibigo-sagol": { prio: "P1-7", name: "CJ제일제당 비비고 사골곰탕 500g (18개 구성)", coupang: "", naver: "", gmarket_curator: "" },
-    "unit:huggies":  { prio: "P1-8", name: "유한킴벌리 하기스 2025 맥스드라이 팬티형 4단계-남아용 (208매 구성)", coupang: "", naver: "", gmarket_curator: "" },
-    "unit:dove-whitepeach": { prio: "P1-9", name: "도브 화이트피치 리밸런싱 바디워시 1000ml (2개 구성)", coupang: "", naver: "", gmarket_curator: "" },
-    "unit:downy":    { prio: "P1-10", name: "다우니 초고농축 섬유유연제 리필 2.6L (3개 구성)", coupang: "", naver: "", gmarket_curator: "" },
-    "unit:bebesup":  { prio: "P1-11", name: "베베숲 오리진 물티슈 캡형 100매 (10팩)",       coupang: "", naver: "", gmarket_curator: "" },
-    "unit:pongpong": { prio: "P1-12", name: "LG생활건강 퐁퐁 베이킹소다 주방세제 3L (4개 구성)", coupang: "", naver: "", gmarket_curator: "" },
-    "unit:persil":   { prio: "P1-13", name: "퍼실 디스크 캡슐세제 30개입 (2개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
-    "unit:tuna":     { prio: "P1-14", name: "동원 라이트 스탠다드 참치 150g (12개 구성)",     coupang: "", naver: "", gmarket_curator: "" },
-    "unit:headshoulders": { prio: "P1-15", name: "헤드앤숄더 가려운 두피케어 샴푸 850ml (2개 구성)", coupang: "", naver: "", gmarket_curator: "" },
-    "unit:kitchen":  { prio: "P1-16", name: "크리넥스 안심 3겹 키친타월 120매 12입 (2팩)",   coupang: "", naver: "", gmarket_curator: "" },
-    "unit:maxim":    { prio: "P1-17", name: "맥심 모카골드 마일드 250T (4개 구성)",          coupang: "", naver: "", gmarket_curator: "" },
-    "unit:beat":     { prio: "P1-18", name: "비트 진드기 침투세탁 리필 2L (3개 구성)",       coupang: "", naver: "", gmarket_curator: "" },
-    "unit:samdasu":  { prio: "P1-19", name: "제주 삼다수 그린 무라벨 500ml (40개)",         coupang: "", naver: "", gmarket_curator: "" },
+    "unit:ketchup":  { prio: "P1-4", name: "오뚜기 토마토케찹 500g (20개 구성)", coupang: "", naver: "", gmarket_curator: "" },
+    "unit:jinramyun": { prio: "P1-5", name: "오뚜기 진라면 매운맛 120g (40개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
+    "unit:buldak":   { prio: "P1-6", name: "삼양 불닭볶음면 140g (40개 구성)",              coupang: "", naver: "", gmarket_curator: "" },
+    "unit:jjapagetti": { prio: "P1-7", name: "농심 올리브 짜파게티 140g (40개 구성)",      coupang: "", naver: "", gmarket_curator: "" },
+    "unit:bibigo-sagol": { prio: "P1-8", name: "CJ제일제당 비비고 사골곰탕 500g (18개 구성)", coupang: "", naver: "", gmarket_curator: "" },
+    "unit:huggies":  { prio: "P1-9", name: "유한킴벌리 하기스 2025 맥스드라이 팬티형 4단계-남아용 (208매 구성)", coupang: "", naver: "", gmarket_curator: "" },
+    "unit:dove-whitepeach": { prio: "P1-10", name: "도브 화이트피치 리밸런싱 바디워시 1000ml (2개 구성)", coupang: "", naver: "", gmarket_curator: "" },
+    "unit:downy":    { prio: "P1-11", name: "다우니 초고농축 섬유유연제 리필 2.6L (3개 구성)", coupang: "", naver: "", gmarket_curator: "" },
+    "unit:bebesup":  { prio: "P1-12", name: "베베숲 오리진 물티슈 캡형 100매 (10팩)",       coupang: "", naver: "", gmarket_curator: "" },
+    "unit:pongpong": { prio: "P1-13", name: "LG생활건강 퐁퐁 베이킹소다 주방세제 3L (4개 구성)", coupang: "", naver: "", gmarket_curator: "" },
+    "unit:persil":   { prio: "P1-14", name: "퍼실 디스크 캡슐세제 30개입 (2개 구성)",        coupang: "", naver: "", gmarket_curator: "" },
+    "unit:tuna":     { prio: "P1-15", name: "동원 라이트 스탠다드 참치 150g (12개 구성)",     coupang: "", naver: "", gmarket_curator: "" },
+    "unit:headshoulders": { prio: "P1-16", name: "헤드앤숄더 가려운 두피케어 샴푸 850ml (2개 구성)", coupang: "", naver: "", gmarket_curator: "" },
+    "unit:kitchen":  { prio: "P1-17", name: "크리넥스 안심 3겹 키친타월 120매 12입 (2팩)",   coupang: "", naver: "", gmarket_curator: "" },
+    "unit:maxim":    { prio: "P1-18", name: "맥심 모카골드 마일드 250T (4개 구성)",          coupang: "", naver: "", gmarket_curator: "" },
+    "unit:beat":     { prio: "P1-19", name: "비트 진드기 침투세탁 리필 2L (3개 구성)",       coupang: "", naver: "", gmarket_curator: "" },
+    "unit:samdasu":  { prio: "P1-20", name: "제주 삼다수 그린 무라벨 500ml (40개)",         coupang: "", naver: "", gmarket_curator: "" },
 
     /* ── P2 설 선물·새해 식단 4종 (/deals/seollal-trap/) ── */
     "seollal:case-harim":            { prio: "P2-1", name: "하림 닭가슴살 100g 30팩",                 coupang: "", naver: "", gmarket_curator: "" },
@@ -56,13 +57,13 @@
     "seollal:case-everytime-soft":   { prio: "P2-4", name: "정관장 에브리타임 소프트 30포 (2개 세트)", coupang: "", naver: "", gmarket_curator: "" },
 
     /* ── P3 실부담 레이더 카드 (/deals/) — 키 = deal.id ── */
-    "kleenex-deco-soft-30m-24roll-102mm": { prio: "P3", code: "P-001", name: "크리넥스 데코앤소프트 30m 24롤 (역전 허브 NO.20 겸용)", coupang: "", naver: "", gmarket_curator: "" },
+    "kleenex-deco-soft-30m-24roll-102mm": { prio: "P3", code: "P-001", name: "크리넥스 데코앤소프트 30m 24롤 (역전 허브 NO.21 겸용)", coupang: "", naver: "", gmarket_curator: "" },
     "shinil-ptc-heater-seh-t2000kp":      { prio: "P3", code: "004", name: "신일 PTC 온풍기 SEH-T2000KP", coupang: "", naver: "", gmarket_curator: "" },
     "dyson-supersonic-hd15-nickel-copper":{ prio: "P3", code: "005", name: "다이슨 슈퍼소닉 HD15",        coupang: "", naver: "", gmarket_curator: "" },
     "winix-humidifier-wlte750":           { prio: "P3", code: "003", name: "위닉스 가습기 WLTE750",      coupang: "", naver: "", gmarket_curator: "" },
     "samsung-eb-p4520":                   { prio: "P3", code: "001", name: "삼성 45W 보조배터리 EB-P4520", coupang: "", naver: "", gmarket_curator: "" }
   };
-  /* 역전 허브 NO.20 은 레이더 P-001 과 같은 상품 → 링크 하나로 공유 */
+  /* 역전 허브 NO.21 은 레이더 P-001 과 같은 상품 → 링크 하나로 공유 */
   var ALIAS = { "unit:p001": "kleenex-deco-soft-30m-24roll-102mm" };
 
   /* 발급된 진짜 링크만 통과: https:// 로 시작, 공백·대괄호·'발급'·'준비중' 없음 */
